@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1200" height="740" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1200 740" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1200" height="740"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-740)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1200" height="740" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(1%,3%,4%); fill-rule: evenodd;"/>
+			<text x="48" y="688.0" style="font-family: Archo; font-size: 17px;fill: rgb(84%,74%,54%); stroke:none;" transform="translate(0,1376) scale(1,-1)">MATERIAL MATTERS / REPRESENTATIVE PATH</text>
+			<text x="48" y="635.0" style="font-family: ArchoBold; font-size: 34px;fill: rgb(95%,95%,93%); stroke:none;" transform="translate(0,1270) scale(1,-1)">From copper to the grid.</text>
+			<rect x="48" y="340" width="248" height="150" rx="3" ry="0" style="stroke: rgb(25%,31%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,12%,16%); fill-rule: evenodd;"/>
+			<text x="70" y="454.0" style="font-family: ArchoBold; font-size: 23px;fill: rgb(95%,95%,93%); stroke:none;" transform="translate(0,908) scale(1,-1)">MATERIAL</text>
+			<text x="70" y="417.0" style="font-family: Archo; font-size: 19px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,834) scale(1,-1)">Ore processing /</text>
+			<text x="70" y="391.35" style="font-family: Archo; font-size: 19px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,782) scale(1,-1)">recovered copper</text>
+			<polyline points="296 415, 328 415" style="stroke: rgb(83%,60%,43%); stroke-linecap: butt; stroke-width: 2.4; fill: None; fill-rule: evenodd;"/>
+			<polygon points="328 415, 317 420, 317 410" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(83%,60%,43%); fill-rule: evenodd;"/>
+			<rect x="333" y="340" width="248" height="150" rx="3" ry="0" style="stroke: rgb(25%,31%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,12%,16%); fill-rule: evenodd;"/>
+			<text x="355" y="454.0" style="font-family: ArchoBold; font-size: 22.72214064284549px;fill: rgb(95%,95%,93%); stroke:none;" transform="translate(0,908) scale(1,-1)">REFINED METAL</text>
+			<text x="355" y="417.0" style="font-family: Archo; font-size: 19px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,834) scale(1,-1)">Suitable input</text>
+			<text x="355" y="391.35" style="font-family: Archo; font-size: 19px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,782) scale(1,-1)">for fabrication</text>
+			<polyline points="581 415, 613 415" style="stroke: rgb(83%,60%,43%); stroke-linecap: butt; stroke-width: 2.4; fill: None; fill-rule: evenodd;"/>
+			<polygon points="613 415, 602 420, 602 410" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(83%,60%,43%); fill-rule: evenodd;"/>
+			<rect x="618" y="340" width="248" height="150" rx="3" ry="0" style="stroke: rgb(25%,31%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,12%,16%); fill-rule: evenodd;"/>
+			<text x="640" y="454.0" style="font-family: ArchoBold; font-size: 23px;fill: rgb(95%,95%,93%); stroke:none;" transform="translate(0,908) scale(1,-1)">COMPONENT</text>
+			<text x="640" y="417.0" style="font-family: Archo; font-size: 19px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,834) scale(1,-1)">Copper windings</text>
+			<text x="640" y="391.35" style="font-family: Archo; font-size: 19px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,782) scale(1,-1)">+ electrical steel</text>
+			<polyline points="866 415, 898 415" style="stroke: rgb(83%,60%,43%); stroke-linecap: butt; stroke-width: 2.4; fill: None; fill-rule: evenodd;"/>
+			<polygon points="898 415, 887 420, 887 410" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(83%,60%,43%); fill-rule: evenodd;"/>
+			<rect x="903" y="340" width="248" height="150" rx="3" ry="0" style="stroke: rgb(25%,31%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,12%,16%); fill-rule: evenodd;"/>
+			<text x="925" y="454.0" style="font-family: ArchoBold; font-size: 23px;fill: rgb(95%,95%,93%); stroke:none;" transform="translate(0,908) scale(1,-1)">EQUIPMENT</text>
+			<text x="925" y="417.0" style="font-family: Archo; font-size: 18.647266235215355px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,834) scale(1,-1)">Accepted transformer</text>
+			<text x="925" y="391.8261905824593" style="font-family: Archo; font-size: 18.647266235215355px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,783) scale(1,-1)">+ production slot</text>
+			<rect x="340" y="145" width="520" height="110" rx="3" ry="0" style="stroke: rgb(25%,31%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,12%,16%); fill-rule: evenodd;"/>
+			<text x="362" y="219.0" style="font-family: ArchoBold; font-size: 23px;fill: rgb(95%,95%,93%); stroke:none;" transform="translate(0,438) scale(1,-1)">DELIVERED, INSTALLED &amp; TESTED</text>
+			<text x="362" y="182.0" style="font-family: Archo; font-size: 19px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,364) scale(1,-1)">Equipment becomes part of the operating asset.</text>
+			<polyline points="1027 340, 1027 200, 860 200" style="stroke: rgb(83%,60%,43%); stroke-linecap: butt; stroke-width: 2.4; fill: None; fill-rule: evenodd;"/>
+			<polygon points="860 200, 871 195, 871 205" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(83%,60%,43%); fill-rule: evenodd;"/>
+			<text x="48" y="82.0" style="font-family: Archo; font-size: 20px;fill: rgb(95%,95%,93%); stroke:none;" transform="translate(0,164) scale(1,-1)">Other materials and production routes are not shown.</text>
+			<text x="48" y="37.0" style="font-family: Archo; font-size: 17px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,74) scale(1,-1)">Original ARCHO schematic based on USGS [5] and DOE [6]; not a fabrication drawing.</text>
+		</g>
+	</g>
+</svg>

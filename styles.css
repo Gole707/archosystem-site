@@ -249,3 +249,8 @@
     white-space: nowrap;
   }
 }
+
+/* Issue 01 magazine integration */
+.magazine-arrival{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:8vw;padding:85px var(--gutter);border-top:1px solid var(--line);background:#071018}.magazine-arrival h2{font-size:clamp(38px,4.8vw,76px);line-height:1.03;letter-spacing:-.04em}.magazine-arrival .lede{font-size:clamp(21px,2vw,29px);margin:26px 0 18px}.magazine-arrival p:not(.eyebrow){max-width:56ch;line-height:1.7}.magazine-arrival .magazine-note{color:#b8c0c6;font-size:13px;margin-top:28px}.magazine-cover{display:block;max-width:360px;justify-self:center}.magazine-cover img{display:block;width:100%;height:auto;box-shadow:0 20px 65px #0009}
+@media(min-width:821px) and (max-width:1240px){:root{--header:72px}.site-header .menu-toggle{display:block}.site-header .header-tools{margin-left:auto}.site-header #site-nav{display:none;position:fixed;inset:var(--header) 0 0;background:#03080c;padding:28px var(--gutter);overflow:auto;flex-direction:column;align-items:stretch;gap:0;white-space:normal}.site-header #site-nav.open{display:flex}.site-header #site-nav a,.site-header #site-nav a[href="/technology/"]{font-size:28px;border-bottom:1px solid var(--line);padding:20px 0;text-align:left}.site-header #site-nav a[aria-current=page]:after{bottom:10px;right:auto;width:60px}}
+@media(max-width:760px){.magazine-arrival{grid-template-columns:1fr;gap:36px;padding:60px var(--gutter)}.magazine-arrival .scene-actions{align-items:flex-start;flex-wrap:wrap}.magazine-cover{width:75%;max-width:310px}.magazine-arrival h2{font-size:clamp(38px,9vw,62px)}}

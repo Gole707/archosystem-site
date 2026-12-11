@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1200" height="740" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1200 740" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1200" height="740"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-740)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1200" height="740" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(1%,3%,4%); fill-rule: evenodd;"/>
+			<text x="48" y="688.0" style="font-family: Archo; font-size: 17px;fill: rgb(84%,74%,54%); stroke:none;" transform="translate(0,1376) scale(1,-1)">WORLD IN FOCUS / ORIGINAL ARCHO FRAMEWORK</text>
+			<text x="48" y="635.0" style="font-family: ArchoBold; font-size: 34px;fill: rgb(95%,95%,93%); stroke:none;" transform="translate(0,1270) scale(1,-1)">A service becomes a system.</text>
+			<rect x="48" y="425" width="340" height="132" rx="3" ry="0" style="stroke: rgb(25%,31%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,12%,16%); fill-rule: evenodd;"/>
+			<text x="70" y="521.0" style="font-family: ArchoBold; font-size: 23px;fill: rgb(95%,95%,93%); stroke:none;" transform="translate(0,1042) scale(1,-1)">POWER</text>
+			<text x="70" y="484.0" style="font-family: Archo; font-size: 18.601043264805156px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,968) scale(1,-1)">Load profile · service conditions</text>
+			<text x="70" y="458.888591592513" style="font-family: Archo; font-size: 18.601043264805156px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,917) scale(1,-1)">Connection and availability</text>
+			<rect x="812" y="425" width="340" height="132" rx="3" ry="0" style="stroke: rgb(25%,31%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,12%,16%); fill-rule: evenodd;"/>
+			<text x="834" y="521.0" style="font-family: ArchoBold; font-size: 23px;fill: rgb(95%,95%,93%); stroke:none;" transform="translate(0,1042) scale(1,-1)">COOLING &amp; WATER</text>
+			<text x="834" y="484.0" style="font-family: Archo; font-size: 19px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,968) scale(1,-1)">Heat removal · source quality</text>
+			<text x="834" y="458.35" style="font-family: Archo; font-size: 19px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,916) scale(1,-1)">Losses and return route</text>
+			<rect x="425" y="256" width="350" height="130" rx="3" ry="0" style="stroke: rgb(25%,31%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,12%,16%); fill-rule: evenodd;"/>
+			<text x="447" y="350.0" style="font-family: ArchoBold; font-size: 23px;fill: rgb(95%,95%,93%); stroke:none;" transform="translate(0,700) scale(1,-1)">COMPUTING SERVICE</text>
+			<text x="447" y="313.0" style="font-family: Archo; font-size: 19px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,626) scale(1,-1)">Equipment in a real place</text>
+			<text x="447" y="287.35" style="font-family: Archo; font-size: 19px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,574) scale(1,-1)">An intended operating date</text>
+			<rect x="48" y="93" width="340" height="122" rx="3" ry="0" style="stroke: rgb(25%,31%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,12%,16%); fill-rule: evenodd;"/>
+			<text x="70" y="179.0" style="font-family: ArchoBold; font-size: 20.241343617483054px;fill: rgb(95%,95%,93%); stroke:none;" transform="translate(0,358) scale(1,-1)">MATERIALS &amp; EQUIPMENT</text>
+			<text x="70" y="142.0" style="font-family: Archo; font-size: 19px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,284) scale(1,-1)">Specification · manufacture</text>
+			<text x="70" y="116.35" style="font-family: Archo; font-size: 19px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,232) scale(1,-1)">Delivery and testing</text>
+			<rect x="812" y="93" width="340" height="122" rx="3" ry="0" style="stroke: rgb(25%,31%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,12%,16%); fill-rule: evenodd;"/>
+			<text x="834" y="179.0" style="font-family: ArchoBold; font-size: 22.493803339517626px;fill: rgb(95%,95%,93%); stroke:none;" transform="translate(0,358) scale(1,-1)">PEOPLE &amp; OPERATIONS</text>
+			<text x="834" y="142.0" style="font-family: Archo; font-size: 18.727463700957678px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,284) scale(1,-1)">Utility · owner · operator</text>
+			<text x="834" y="116.71792400370714" style="font-family: Archo; font-size: 18.727463700957678px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,233) scale(1,-1)">Community and responsibilities</text>
+			<polyline points="388 490, 470 490, 470 386" style="stroke: rgb(84%,74%,54%); stroke-linecap: butt; stroke-width: 2.4; fill: None; fill-rule: evenodd;"/>
+			<polygon points="470 386, 475 397, 465 397" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(84%,74%,54%); fill-rule: evenodd;"/>
+			<polyline points="812 490, 730 490, 730 386" style="stroke: rgb(84%,74%,54%); stroke-linecap: butt; stroke-width: 2.4; fill: None; fill-rule: evenodd;"/>
+			<polygon points="730 386, 735 397, 725 397" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(84%,74%,54%); fill-rule: evenodd;"/>
+			<polyline points="388 155, 470 155, 470 256" style="stroke: rgb(84%,74%,54%); stroke-linecap: butt; stroke-width: 2.4; fill: None; fill-rule: evenodd;"/>
+			<polygon points="470 256, 465 245, 475 245" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(84%,74%,54%); fill-rule: evenodd;"/>
+			<polyline points="812 155, 730 155, 730 256" style="stroke: rgb(84%,74%,54%); stroke-linecap: butt; stroke-width: 2.4; fill: None; fill-rule: evenodd;"/>
+			<polygon points="730 256, 725 245, 735 245" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(84%,74%,54%); fill-rule: evenodd;"/>
+			<text x="48" y="38.0" style="font-family: Archo; font-size: 18px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,76) scale(1,-1)">Relationships to coordinate, not measured flows or an engineering design.</text>
+		</g>
+	</g>
+</svg>

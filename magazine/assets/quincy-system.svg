@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1200" height="740" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1200 740" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1200" height="740"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-740)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1200" height="740" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(1%,3%,4%); fill-rule: evenodd;"/>
+			<text x="48" y="688.0" style="font-family: Archo; font-size: 17px;fill: rgb(84%,74%,54%); stroke:none;" transform="translate(0,1376) scale(1,-1)">IN PRACTICE / WASHINGTON, UNITED STATES</text>
+			<text x="48" y="635.0" style="font-family: ArchoBold; font-size: 34px;fill: rgb(95%,95%,93%); stroke:none;" transform="translate(0,1270) scale(1,-1)">Quincy: a utility behind the cloud.</text>
+			<rect x="80" y="360" width="400" height="150" rx="3" ry="0" style="stroke: rgb(25%,31%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,12%,16%); fill-rule: evenodd;"/>
+			<text x="102" y="474.0" style="font-family: ArchoBold; font-size: 23px;fill: rgb(95%,95%,93%); stroke:none;" transform="translate(0,948) scale(1,-1)">DATA CENTER COOLING</text>
+			<text x="102" y="437.0" style="font-family: Archo; font-size: 19px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,874) scale(1,-1)">Water performs a cooling duty.</text>
+			<text x="102" y="411.35" style="font-family: Archo; font-size: 19px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,822) scale(1,-1)">Blowdown leaves the loop.</text>
+			<rect x="720" y="360" width="400" height="150" rx="3" ry="0" style="stroke: rgb(25%,31%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,12%,16%); fill-rule: evenodd;"/>
+			<text x="742" y="474.0" style="font-family: ArchoBold; font-size: 23px;fill: rgb(95%,95%,93%); stroke:none;" transform="translate(0,948) scale(1,-1)">REUSE TREATMENT</text>
+			<text x="742" y="437.0" style="font-family: Archo; font-size: 19px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,874) scale(1,-1)">Water quality is managed.</text>
+			<text x="742" y="411.35" style="font-family: Archo; font-size: 19px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,822) scale(1,-1)">Residuals need a separate route.</text>
+			<polyline points="480 460, 720 460" style="stroke: rgb(56%,72%,80%); stroke-linecap: butt; stroke-width: 2.4; fill: None; fill-rule: evenodd;"/>
+			<polygon points="720 460, 709 465, 709 455" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(56%,72%,80%); fill-rule: evenodd;"/>
+			<text x="565" y="490.0" style="font-family: Archo; font-size: 18px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,980) scale(1,-1)">Blowdown</text>
+			<polyline points="720 395, 480 395" style="stroke: rgb(56%,72%,80%); stroke-linecap: butt; stroke-width: 2.4; fill: None; fill-rule: evenodd;"/>
+			<polygon points="480 395, 491 390, 491 400" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(56%,72%,80%); fill-rule: evenodd;"/>
+			<text x="535" y="355.0" style="font-family: Archo; font-size: 17px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,710) scale(1,-1)">Returned water</text>
+			<rect x="80" y="140" width="400" height="105" rx="3" ry="0" style="stroke: rgb(25%,31%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,12%,16%); fill-rule: evenodd;"/>
+			<text x="102" y="209.0" style="font-family: ArchoBold; font-size: 23px;fill: rgb(95%,95%,93%); stroke:none;" transform="translate(0,418) scale(1,-1)">MAKE-UP SUPPLY</text>
+			<text x="102" y="172.0" style="font-family: Archo; font-size: 19px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,344) scale(1,-1)">Replaces water lost from the system.</text>
+			<rect x="720" y="140" width="400" height="105" rx="3" ry="0" style="stroke: rgb(25%,31%,35%); stroke-linecap: butt; stroke-width: 1; fill: rgb(6%,12%,16%); fill-rule: evenodd;"/>
+			<text x="742" y="209.0" style="font-family: ArchoBold; font-size: 20.749864814867518px;fill: rgb(95%,95%,93%); stroke:none;" transform="translate(0,418) scale(1,-1)">OPERATING RESPONSIBILITIES</text>
+			<text x="742" y="172.0" style="font-family: Archo; font-size: 18.716159671415735px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,344) scale(1,-1)">Utility · customer · maintenance team</text>
+			<polyline points="280 245, 280 360" style="stroke: rgb(56%,72%,80%); stroke-linecap: butt; stroke-width: 2.4; fill: None; fill-rule: evenodd;"/>
+			<polygon points="280 360, 275 349, 285 349" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(56%,72%,80%); fill-rule: evenodd;"/>
+			<text x="48" y="85.0" style="font-family: Archo; font-size: 20px;fill: rgb(95%,95%,93%); stroke:none;" transform="translate(0,170) scale(1,-1)">Simplified relationship, not the treatment sequence or a site map.</text>
+			<text x="48" y="37.0" style="font-family: Archo; font-size: 17px;fill: rgb(72%,75%,77%); stroke:none;" transform="translate(0,74) scale(1,-1)">Original ARCHO diagram. Sources: EPA case study [8]; municipal record [10].</text>
+		</g>
+	</g>
+</svg>

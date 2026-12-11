@@ -53,7 +53,7 @@ if (typeof document !== "undefined") (() => {
       }
     });
     nav?.addEventListener("click",event=>{if(event.target.closest("a")) closeMenu();});
-    window.matchMedia("(min-width:821px)").addEventListener?.("change",event=>{if(event.matches)closeMenu();});
+    window.matchMedia("(min-width:1241px)").addEventListener?.("change",event=>{if(event.matches)closeMenu();});
   }
   function setupMedia() {
     const dialog=document.getElementById("media-dialog");
