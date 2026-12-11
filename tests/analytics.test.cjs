@@ -48,7 +48,7 @@ function setup(options = {}) {
   if (options.preview) context.ARCHO_PREVIEW_PAGES = {};
   if (options.optOut) preferences.set('skipgc', 't');
   vm.createContext(context);
-  const source = options.inactive ? adapter : adapter.replace('const ENABLED = false;', 'const ENABLED = true;');
+  const source = options.inactive ? adapter.replace('const ENABLED = true;', 'const ENABLED = false;') : adapter;
   const run = () => vm.runInContext(source, context);
   run();
   const load = () => { vm.runInContext(sdk, context); scripts[0].onload(); };
@@ -63,7 +63,7 @@ function setup(options = {}) {
   return {requests, scripts, context, document, preferences, load, click, dispatch, run};
 }
 
-test('prepared configuration is inactive until the account is verified', () => {
+test('the rollback switch stops SDK loading and collection', () => {
   const env = setup({inactive: true});
   assert.equal(env.scripts.length, 0);
   assert.equal(env.requests.length, 0);

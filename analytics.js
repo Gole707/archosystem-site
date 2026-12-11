@@ -2,8 +2,8 @@
 (() => {
   'use strict';
 
-  // Activation is held until Goran has created and verified this account.
-  const ENABLED = false;
+  // Archo-owned account confirmed on 11 December 2026; dashboard is private.
+  const ENABLED = true;
   const ENDPOINT = 'https://archosystem.goatcounter.com/count';
   const HOSTS = ['archosystem.com', 'www.archosystem.com'];
   if (!ENABLED || window.__archoMeasurementStarted ||

@@ -1,10 +1,13 @@
 # Archo website measurement
 
-Status: prepared and tested; **activation held** until the owner creates and
-verifies the GoatCounter account. Do not merge with `ENABLED = false` expecting
-reports, or enable an account that has not been verified as Archo's.
+Status: enabled for production. The Archo-owned account and exact count endpoint
+were confirmed on 11 December 2026. The dashboard is private (logged-in users
+only). Deployment and live event verification follow the checks below.
 
-Account owner: goran@archosystem.com. Requested account name: `archosystem`.
+Account owner: goran@archosystem.com. Account name: `archosystem`.
+Dashboard: https://archosystem.goatcounter.com/
+Collection settings: sessions and referrers enabled; individual pageviews,
+browser/OS, screen sizes, country, region and languages disabled.
 No password or API key belongs in this repository.
 
 ## Activation
