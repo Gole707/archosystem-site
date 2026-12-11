@@ -1,0 +1,78 @@
+[
+  {
+    "file": "archo-logo.png",
+    "sha256": "8c625457e8a53305848f4fa471a5bc551c2c0ab18c42e1403f2230d29453dad8",
+    "source": "https://archosystem.com/assets/archo-logo.png",
+    "accessed": "2026-12-11",
+    "usage": "Internal publication design proof and Archo brand reference",
+    "pixels": [
+      192,
+      164
+    ],
+    "classification": "Existing Archo brand symbol; preserve original aspect ratio."
+  },
+  {
+    "file": "earth-horizon.webp",
+    "sha256": "e1a86864d50d6c7e2f4768b5b37600d77160ee9110f534af6b5e1364d440b03c",
+    "source": "https://archosystem.com/assets/earth-horizon-20261030.webp",
+    "accessed": "2026-12-11",
+    "usage": "Internal publication design proof and Archo brand reference",
+    "pixels": [
+      1672,
+      941
+    ],
+    "classification": "Generated illustrative orbital artwork; not a satellite observation or geographic dataset. See EARTH_SOURCES.txt."
+  },
+  {
+    "file": "intelligence-earth.png",
+    "sha256": "f8b635d301b5aa094b16bc283f5bef9b41f8f4d26f1c89ce07f973725bd0f743",
+    "source": "https://archosystem.com/assets/intelligence-connected-earth-blue-hour-v1.png",
+    "accessed": "2026-12-11",
+    "usage": "Internal publication design proof and Archo brand reference",
+    "pixels": [
+      1672,
+      941
+    ],
+    "classification": "Illustrative environment identified as such on the Intelligence page; no specific facility is depicted."
+  },
+  {
+    "file": "people.webp",
+    "sha256": "3a202cbb9276c1274218d62205a56468274aaefeae91167dde9a5923bef86d39",
+    "source": "https://archosystem.com/assets/people-cinematic.webp",
+    "accessed": "2026-12-11",
+    "usage": "Internal publication design proof and Archo brand reference",
+    "pixels": [
+      1672,
+      941
+    ],
+    "classification": "Website brand reference asset; not used as documentary evidence in this proof."
+  },
+  {
+    "file": "materials.webp",
+    "sha256": "e56c5bdd67cf37556910a1ec21c6c444561cb556a611cf354b44d850737bf7ff",
+    "source": "https://archosystem.com/assets/materials-cinematic.webp",
+    "accessed": "2026-12-11",
+    "usage": "Internal publication design proof and Archo brand reference",
+    "pixels": [
+      1672,
+      941
+    ],
+    "classification": "Website brand reference asset; not used as documentary evidence in this proof."
+  },
+  {
+    "file": "ArchoSans.ttf",
+    "sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+    "source": "https://archosystem.com/assets/DejaVuSans.ttf",
+    "accessed": "2026-12-11",
+    "usage": "Internal publication design proof and Archo brand reference",
+    "classification": "DejaVu Sans font, served by the website as ArchoSans. See FONT_LICENSE.txt."
+  },
+  {
+    "file": "ArchoSans-Bold.ttf",
+    "sha256": "5c1247acef7f2b8522a31742c76d6adcb5569bacc0be7ceaa4dc39dd252ce895",
+    "source": "https://archosystem.com/assets/DejaVuSans-Bold.ttf",
+    "accessed": "2026-12-11",
+    "usage": "Internal publication design proof and Archo brand reference",
+    "classification": "DejaVu Sans font, served by the website as ArchoSans. See FONT_LICENSE.txt."
+  }
+]
