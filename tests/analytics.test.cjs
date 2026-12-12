@@ -101,6 +101,23 @@ test('known LinkedIn campaign labels survive and arbitrary campaign text does no
   assert.equal(unknown.requests[0].searchParams.has('q'), false);
 });
 
+test('scheduled Issue 01 posts preserve attribution while rejecting unknown content', () => {
+  for (const content of ['quincy_diagram', 'decision_desk_guide', 'power_article',
+    'water_explainer', 'pearl_street_connection']) {
+    const env = setup({url: issue + '?utm_source=linkedin&utm_medium=organic_social&utm_campaign=archo_issue_01&utm_content=' + content + '&email=private@example.com'});
+    env.load(); env.click();
+    for (const request of env.requests) {
+      const query = new URLSearchParams(request.searchParams.get('q'));
+      assert.equal(query.get('utm_content'), content);
+      assert.equal(query.size, 4);
+      assert.doesNotMatch(request.href, /private|email/);
+    }
+  }
+  const env = setup({url: issue + '?utm_content=private@example.com'});
+  env.load();
+  assert.equal(env.requests[0].searchParams.has('q'), false);
+});
+
 test('primary, keyboard and middle PDF activations count separately without blocking links', () => {
   const env = setup(); env.load();
   env.click(); env.click(pdf, 'click', 0, {detail: 0}); env.click(pdf, 'auxclick', 1);

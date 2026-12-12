@@ -29,7 +29,8 @@
     utm_source: ['linkedin'],
     utm_medium: ['organic_social'],
     utm_campaign: ['archo_issue_01'],
-    utm_content: ['launch_carousel']
+    utm_content: ['launch_carousel', 'quincy_diagram', 'decision_desk_guide',
+      'power_article', 'water_explainer', 'pearl_street_connection']
   };
   const query = new URLSearchParams(location.search);
   const campaign = new URLSearchParams();
