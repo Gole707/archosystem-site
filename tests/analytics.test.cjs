@@ -109,6 +109,7 @@ test('scheduled Issue 01 posts preserve attribution while rejecting unknown cont
     for (const request of env.requests) {
       const query = new URLSearchParams(request.searchParams.get('q'));
       assert.equal(query.get('utm_content'), content);
+      assert.equal(query.get('utm_campaign'), 'archo_issue_01__' + content);
       assert.equal(query.size, 4);
       assert.doesNotMatch(request.href, /private|email/);
     }
@@ -116,6 +117,14 @@ test('scheduled Issue 01 posts preserve attribution while rejecting unknown cont
   const env = setup({url: issue + '?utm_content=private@example.com'});
   env.load();
   assert.equal(env.requests[0].searchParams.has('q'), false);
+});
+
+test('a content tag alone cannot invent an issue campaign', () => {
+  const env = setup({url: issue + '?utm_content=quincy_diagram&utm_campaign=private@example.com'});
+  env.load();
+  const query = new URLSearchParams(env.requests[0].searchParams.get('q'));
+  assert.equal(query.has('utm_campaign'), false);
+  assert.equal(query.get('utm_content'), 'quincy_diagram');
 });
 
 test('primary, keyboard and middle PDF activations count separately without blocking links', () => {

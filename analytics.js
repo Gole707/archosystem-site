@@ -39,6 +39,14 @@
     if (values.includes(value)) campaign.set(key, value);
   }
 
+  // GoatCounter groups by campaign, not utm_content. Translate only the known
+  // follow-up tags to named subcampaigns so individual posts are distinguishable.
+  const postContent = campaign.get('utm_content');
+  if (campaign.get('utm_campaign') === 'archo_issue_01' && postContent &&
+      postContent !== 'launch_carousel') {
+    campaign.set('utm_campaign', 'archo_issue_01__' + postContent);
+  }
+
   let referrer = '';
   try {
     const from = new URL(document.referrer);
