@@ -1,0 +1,30 @@
+{
+  "issue": "02",
+  "title": "The Hidden Resource",
+  "editorial_revision": "R02",
+  "editorial_status": "approved_locked",
+  "approved_on": "2026-12-12",
+  "approved_commit": "1b864f71f3055b572609226f30dc166a2017c490",
+  "target_publication": "2027-01-01",
+  "release_status": "prepared_hold_for_council_check",
+  "publicly_published": false,
+  "linkedin_scheduled": false,
+  "locked_files": {
+    "magazine/production/issue-02/content.py": "9ba232e9ab6ba143903c0842a1fa1439afb3bc1d1f79fb5b5ec83359e7134505",
+    "magazine/production/issue-02/source-register.json": "ce3d875afeea8ab41921a72556f25fe4d932bd6f12dd3f9ea64bd184b138e25a",
+    "magazine/assets/issue-02/hidden-resource-cover.png": "8042c2f3ea07442d9cb207cd207fc1f417d1096383db883bf829ed88cb655a69",
+    "magazine/assets/issue-02/heat-and-the-city.png": "f241f1146066dfd183c77caa5d2fec93fab5d20cbbbdf125c82418ba07d134ea",
+    "magazine/assets/issue-02/heat-boundary.svg": "7db406b3f54554f35da826267a75883282e0c00cdcb76be315be865d785a6db0",
+    "magazine/assets/issue-02/biomass-route.svg": "05f04a92744f8830d20c157e186ba42e8c695693137e799f45699ea8dae7e2dc",
+    "magazine/assets/issue-02/last-connection.svg": "855c16fa9a0e48a93a0b6d09f5851dd254d3927a1eb19ba28137c5da7abca113"
+  },
+  "release_gate": {
+    "status": "pending",
+    "action": "Check December 15, 2026 Vancouver Council record and any revised report before publication. Keep 79% labeled a forecast unless measured final data is available.",
+    "reference": "https://council.vancouver.ca/20261215/documents/r1e.pdf",
+    "reminder_local_date": "2026-12-16",
+    "reminder_period": "morning",
+    "timezone": "America/New_York"
+  },
+  "change_policy": "Preserve R02 editorial content and approved visuals. Record any necessary evidence correction or production fix before release."
+}

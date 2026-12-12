@@ -3,7 +3,7 @@
 **The Hidden Resource**
 Water, heat and materials—and the value we overlook.
 
-Status: complete editorial release preview R02; not published or scheduled. Target: January 1, 2027. All proposed times are Eastern. Company page only: ArchoSystem.
+Status: R02 editorial content approved and locked on 12 December 2026. Release files prepared; publication held for the Vancouver Council check. Not published or scheduled. Target: January 1, 2027. All proposed times are Eastern. Company page only: ArchoSystem.
 
 ## Release assets
 
@@ -15,9 +15,9 @@ Status: complete editorial release preview R02; not published or scheduled. Targ
 
 ## Release sequence
 
-1. Review this complete issue and approve the publisher note and package.
-2. Recheck the Vancouver December 15 Council record before release. The current issue cites a November 18 staff report and does not claim adoption of its proposals. Its 2026 performance figure remains a forecast unless a final result is available.
-3. Generate the release PDF with `python magazine/production/issue-02/build.py --release`, replacing the small R02 cover label. Re-run layout/link checks after any changes.
+1. COMPLETE: R02, including the publisher note and closing page, approved and locked on 12 December 2026. Editorial baseline: commit 1b864f71f3055b572609226f30dc166a2017c490; see release-lock.json.
+2. PENDING: Recheck the Vancouver December 15 Council record before release. A reminder is set for the morning of December 16, Eastern time. The current issue cites a November 18 staff report and does not claim adoption of its proposals. Its 2026 performance figure remains a forecast unless a final result is available.
+3. COMPLETE: Release PDF generated without the R02 preview label. Rebuild only with `python magazine/production/issue-02/build.py --release`; re-run layout/link checks after an evidence correction. Preserve the approved editorial baseline.
 4. Publish website files and verify the public issue, article, source and PDF URLs. Preview URLs must not be used in LinkedIn captions.
 5. Publish or schedule the company-page launch document after the public reading/download paths work. Target January 1, 2027, 9:00 a.m. ET; this is the chosen release date, not a claim about optimal holiday reach.
 6. Schedule the two prepared follow-ups. Existing December Issue 01 posts remain unchanged.

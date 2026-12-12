@@ -1,6 +1,6 @@
 from pathlib import Path
 from urllib.parse import urlsplit,unquote
-import json,hashlib
+import json,hashlib,subprocess
 from bs4 import BeautifulSoup
 import fitz,pikepdf
 ROOT=Path(__file__).resolve().parents[3];OUT=ROOT/'magazine/downloads';P=Path(__file__).parent
@@ -38,8 +38,17 @@ for name,n in [('ARCHO_Issue_02_The_Hidden_Resource.pdf',17),('ARCHO_Issue_02_Li
   if not tagged or lang!='en':errors.append(f'{name}: missing tags or language')
  pdfs.append(dict(file=name,pages=len(d),bytes=f.stat().st_size,tagged=tagged,language=lang,bookmarks=len(d.get_toc()),links=sum(len(x.get_links()) for x in d),sha256=hashlib.sha256(f.read_bytes()).hexdigest()))
 # Confirm issued material did not change.
-old=ROOT.parent/'archosystem-site/magazine/downloads/ARCHO_Issue_01_The_World_Behind_AI.pdf'
-assert hashlib.sha256(old.read_bytes()).digest()==hashlib.sha256((OUT/old.name).read_bytes()).digest()
+old_name='magazine/downloads/ARCHO_Issue_01_The_World_Behind_AI.pdf'
+baseline=subprocess.check_output(['git','show','1b864f71f3055b572609226f30dc166a2017c490:'+old_name],cwd=ROOT)
+assert hashlib.sha256(baseline).digest()==hashlib.sha256((ROOT/old_name).read_bytes()).digest()
+lock_path=P/'release-lock.json'
+if lock_path.exists():
+ lock=json.loads(lock_path.read_text())
+ for path,expected in lock['locked_files'].items():
+  if hashlib.sha256((ROOT/path).read_bytes()).hexdigest()!=expected:errors.append('Editorial lock mismatch: '+path)
+ issue=fitz.open(OUT/'ARCHO_Issue_02_The_Hidden_Resource.pdf')
+ if 'PREVIEW R02' in issue[0].get_text() or 'Preview' in issue.metadata.get('title',''):errors.append('Release PDF still has preview label')
+
 report=dict(status='pass' if not errors else 'fail',web_pages=len(files),local_links_checked=links,pdfs=pdfs,issue_01_pdf_unchanged=True,errors=errors,limits=['Independent PDF/UA certification not performed.','Public Issue 02 URLs are pending deployment.','Vancouver December 15 Council outcome needs a pre-release check.'])
 (P/'validation.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
 if errors:raise SystemExit(1)
