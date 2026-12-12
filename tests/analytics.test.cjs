@@ -209,5 +209,22 @@ test('all public HTML pages are wired once, PDF targets exist, and CSP remains n
       assert.ok(fs.existsSync(path.join(root, match[1])), match[1]);
     }
   }
-  assert.equal(html.length, 51);
+  assert.equal(html.length, 60);
+});
+
+
+test('Issue 02 campaigns stay separate and its PDF events are distinct', () => {
+  const issue2 = 'https://archosystem.com/magazine/issue-02/';
+  for (const content of ['launch_carousel', 'false_creek_heat', 'resource_connection', 'matched_hours', 'one_last_connection']) {
+    const env = setup({url: issue2 + '?utm_source=linkedin&utm_medium=organic_social&utm_campaign=archo_issue_02&utm_content=' + content, canonical: issue2});
+    env.load();
+    const q = new URLSearchParams(env.requests[0].searchParams.get('q'));
+    assert.equal(q.get('utm_campaign'), content === 'launch_carousel' ? 'archo_issue_02' : 'archo_issue_02__' + content);
+    assert.equal(env.requests[0].searchParams.get('p'), '/magazine/issue-02/');
+  }
+  const env = setup({url: issue2, canonical: issue2}); env.load();
+  env.click('/magazine/downloads/ARCHO_Issue_02_The_Hidden_Resource.pdf');
+  env.click('/magazine/downloads/ARCHO_Issue_02_Decision_Desk_Worksheet.pdf');
+  env.click('/magazine/downloads/ARCHO_Issue_02_LinkedIn_Carousel.pdf');
+  assert.deepEqual(env.requests.slice(1).map(url => url.searchParams.get('p')), ['pdf-download:issue-02','pdf-download:issue-02-decision-desk','pdf-download:issue-02-linkedin-carousel']);
 });

@@ -1,0 +1,33 @@
+[
+  {
+    "id": "launch_carousel",
+    "date": "2027-01-01",
+    "time": "09:00",
+    "timezone": "America/New_York",
+    "status": "draft_not_scheduled",
+    "format": "PDF document",
+    "asset": "ARCHO_Issue_02_LinkedIn_Carousel.pdf",
+    "title": "ARCHO Issue 02 — The Hidden Resource",
+    "caption": "A warm drain. An industrial residue. A useful connection waiting to be examined.\n\nARCHO Issue 02 — The Hidden Resource is now available.\n\nWe follow sewage heat into Vancouver’s False Creek utility, then look at selected exchanges of energy, water and materials in Kalundborg, Denmark.\n\nWhat makes those connections useful? The issue examines the equipment, the boundaries, the operating responsibilities—and the hours when a resource is actually needed.\n\nInside: two cases, original diagrams, a worked example and the ARCHO Decision Desk worksheet.\n\nRead or download the issue:\nhttps://archosystem.com/magazine/issue-02/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=archo_issue_02&utm_content=launch_carousel\n\n#Infrastructure #DistrictEnergy #IndustrialSymbiosis"
+  },
+  {
+    "id": "false_creek_heat",
+    "date": "2027-01-04",
+    "time": "09:00",
+    "timezone": "America/New_York",
+    "status": "draft_not_scheduled",
+    "format": "Image",
+    "asset": "ARCHO_Issue_02_False_Creek.png",
+    "caption": "Your shower ends. The heat keeps moving.\n\nVancouver’s False Creek utility captures heat from sewage to help supply buildings with heating and hot water.\n\nThe key distinction: heat crosses equipment boundaries. The sewage, district water and domestic water remain separate.\n\nOur new issue follows that connection and explains the role of electricity, heat exchangers, building interfaces and backup.\n\nRead the case:\nhttps://archosystem.com/magazine/issue-02/the-heat-we-send-down-the-drain/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=archo_issue_02&utm_content=false_creek_heat\n\nSource: City of Vancouver. The graphic is an original, simplified ARCHO explanation.\n\n#Infrastructure #DistrictEnergy"
+  },
+  {
+    "id": "matched_hours",
+    "date": "2027-01-07",
+    "time": "09:00",
+    "timezone": "America/New_York",
+    "status": "draft_not_scheduled",
+    "format": "Image",
+    "asset": "ARCHO_Issue_02_Matched_Hours.png",
+    "caption": "A useful resource needs a useful time.\n\nIn this hypothetical example, a 1 MW heating connection delivers 2,000 MWh when supply and demand overlap for 2,000 hours. With only 1,000 matched hours, it delivers 1,000 MWh.\n\nSame output capacity. Different annual use.\n\nThat is why a resource assessment needs time-aligned source and demand records, not just annual totals.\n\nThe ARCHO Decision Desk includes the worked example and a blank worksheet:\nhttps://archosystem.com/magazine/issue-02/decision-desk/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=archo_issue_02&utm_content=matched_hours\n\nIllustrative figures, not Vancouver or Kalundborg measurements. No payback or savings is implied.\n\n#Infrastructure #EnergyEfficiency"
+  }
+]

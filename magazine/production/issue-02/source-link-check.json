@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "status": "unverified",
+    "error": "HTTP Error 403: Forbidden",
+    "url": "https://vancouver.ca/home-property-development/sewage-heat-recovery-expansion-project.aspx",
+    "editorial_review": "Opened and read through web research on 12 December 2026.",
+    "note": "Direct terminal request did not verify this host; the cited page was retrieved through web research. Do not report a terminal HTTP pass."
+  },
+  {
+    "id": 2,
+    "status": "unverified",
+    "error": "HTTP Error 403: Forbidden",
+    "url": "https://vancouver.ca/news-calendar/energy-centre-expansion-complete-oct-2025.aspx",
+    "editorial_review": "Opened and read through web research on 12 December 2026.",
+    "note": "Direct terminal request did not verify this host; the cited page was retrieved through web research. Do not report a terminal HTTP pass."
+  },
+  {
+    "id": 3,
+    "status": "unverified",
+    "error": "HTTP Error 403: Forbidden",
+    "url": "https://vancouver.ca/files/cov/neighbourhood-energy-utility-heat-pump.pdf",
+    "editorial_review": "Opened and read through web research on 12 December 2026.",
+    "note": "Direct terminal request did not verify this host; the cited page was retrieved through web research. Do not report a terminal HTTP pass."
+  },
+  {
+    "id": 4,
+    "status": "unverified",
+    "error": "HTTP Error 403: Forbidden",
+    "url": "https://council.vancouver.ca/20261215/documents/r1e.pdf",
+    "editorial_review": "Opened and read through web research on 12 December 2026.",
+    "note": "Direct terminal request did not verify this host; the cited page was retrieved through web research. Do not report a terminal HTTP pass."
+  },
+  {
+    "id": 5,
+    "status": "unverified",
+    "error": "HTTP Error 403: Forbidden",
+    "url": "https://council.vancouver.ca/20241203/documents/spec1e.pdf",
+    "editorial_review": "Opened and read through web research on 12 December 2026.",
+    "note": "Direct terminal request did not verify this host; the cited page was retrieved through web research. Do not report a terminal HTTP pass."
+  },
+  {
+    "id": 6,
+    "status": 200,
+    "url": "https://www.symbiosis.dk/en/okosystem-bag-kalundborg-symbiose/",
+    "editorial_review": "Opened and read through web research on 12 December 2026."
+  },
+  {
+    "id": 7,
+    "status": 200,
+    "url": "https://www.symbiosis.dk/en/kalundborg-bioenergi/",
+    "editorial_review": "Opened and read through web research on 12 December 2026."
+  },
+  {
+    "id": 8,
+    "status": 200,
+    "url": "https://www.symbiosis.dk/en/orsted/",
+    "editorial_review": "Opened and read through web research on 12 December 2026."
+  },
+  {
+    "id": 9,
+    "status": 200,
+    "url": "https://www.symbiosis.dk/en/kalundborg-forsyning/",
+    "editorial_review": "Opened and read through web research on 12 December 2026."
+  },
+  {
+    "id": 10,
+    "status": 200,
+    "url": "https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/heat-pumps/heat-pump-basics.html",
+    "editorial_review": "Opened and read through web research on 12 December 2026."
+  },
+  {
+    "id": 11,
+    "status": 200,
+    "url": "https://www.symbiosis.dk/en/kalundborg-symbiose/",
+    "editorial_review": "Opened and read through web research on 12 December 2026."
+  }
+]
