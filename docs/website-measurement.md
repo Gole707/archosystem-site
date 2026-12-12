@@ -104,3 +104,7 @@ Official references:
 Set `ENABLED = false` and redeploy; this stops SDK loading and collection without
 changing magazine links. If analytics is removed permanently, update the
 privacy page and remove the endpoint from CSP.
+
+## Issue 01 follow-up posts — 12 December 2026
+
+The scheduled company-page batch uses the existing `linkedin` / `organic_social` / `archo_issue_01` campaign and five additional allowlisted content values: `quincy_diagram`, `decision_desk_guide`, `power_article`, `water_explainer`, and `pearl_street_connection`. Unknown query values continue to be discarded. These labels identify arrivals from individual post links; they do not establish that a reader completed an article or download.
