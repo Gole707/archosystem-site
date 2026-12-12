@@ -1,27 +1,27 @@
 {
   "status": "pass",
   "web_pages": 10,
-  "local_links_checked": 187,
+  "local_links_checked": 194,
   "pdfs": [
     {
       "file": "ARCHO_Issue_02_The_Hidden_Resource.pdf",
       "pages": 17,
-      "bytes": 4601838,
+      "bytes": 4623417,
       "tagged": true,
       "language": "en",
       "bookmarks": 17,
-      "links": 48,
-      "sha256": "474ce3b77e21682e7a57032e84949bc1af3c8a62565461d88a406b2f2a301778"
+      "links": 58,
+      "sha256": "a5274c4f57de605633541f6d792b1e5a9a162a3a5dfe918968d9f4ab7ce4e9e0"
     },
     {
       "file": "ARCHO_Issue_02_LinkedIn_Carousel.pdf",
       "pages": 6,
-      "bytes": 2004640,
+      "bytes": 2004618,
       "tagged": true,
       "language": "en",
       "bookmarks": 11,
       "links": 5,
-      "sha256": "31967468585d46aef13943b53561235ca8dfbc480ea283dce0db5a74bac5b7fe"
+      "sha256": "f76a847f9ccac9c56812fa5f74f39f8a305ad5623b1b5d6bec08428775a67c2c"
     },
     {
       "file": "ARCHO_Issue_02_Decision_Desk_Worksheet.pdf",

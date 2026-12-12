@@ -49,19 +49,19 @@
   },
   {
     "id": 7,
-    "author": "Kalundborg Symbiosis",
-    "title": "Kalundborg Bioenergy",
-    "date": "Undated participant profile; accessed 12 December 2026",
-    "url": "https://www.symbiosis.dk/en/kalundborg-bioenergi/",
-    "boundary": "Biomass inputs, biogas upgrading, biomethane destinations, fertilizer route and ownership. Participant reporting, not an independent audit."
+    "author": "Bigadan",
+    "title": "Kalundborg Bioenergy: turning insulin waste into energy",
+    "date": "Undated operator case; accessed 12 December 2026",
+    "url": "https://bigadan.com/cases/kalundborg-bioenergy",
+    "boundary": "Operator account of residues, pilot testing in 2015, gas upgrading and fertilizer distribution. No audited annual performance is inferred."
   },
   {
     "id": 8,
     "author": "Kalundborg Symbiosis",
-    "title": "Ørsted",
+    "title": "Saint-Gobain Gyproc",
     "date": "Undated participant profile; accessed 12 December 2026",
-    "url": "https://www.symbiosis.dk/en/orsted/",
-    "boundary": "Asnæs steam, electricity, district heat and refinery water relationship. The profile uses the legacy name Novozymes; this issue avoids inferring a new contract."
+    "url": "https://www.symbiosis.dk/en/saint-gobain-gyproc/",
+    "boundary": "Historical refinery-gas and Asnæs-gypsum exchanges are described as ended. Records the shift from manufacturing to sales and logistics."
   },
   {
     "id": 9,
@@ -77,7 +77,7 @@
     "title": "Heat pump basics",
     "date": "Web explainer; accessed 12 December 2026",
     "url": "https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/heat-pumps/heat-pump-basics.html",
-    "boundary": "Basic heat-transfer principle. ARCHO’s numerical examples and refrigerator analogy are explanatory, not equipment-selection guidance."
+    "boundary": "Heat-transfer principle. ARCHO’s numerical balances are explicitly hypothetical; they are not plant measurements."
   },
   {
     "id": 11,
@@ -86,5 +86,21 @@
     "date": "Undated organizational overview; accessed 12 December 2026",
     "url": "https://www.symbiosis.dk/en/kalundborg-symbiose/",
     "boundary": "The organization dates its industrial collaboration to 1972. Its history does not establish that every historical exchange remains active."
+  },
+  {
+    "id": 12,
+    "author": "Saint-Gobain Denmark A/S",
+    "title": "Annual report 2024 — subsequent events, note 25",
+    "date": "Approved 15 May 2025; Danish original",
+    "url": "https://regnskaber.cvrapi.dk/61038995/amNsb3VkczovLzAzL2IzLzIyL2IzLzJhLzc4MjQtNDcwMS1hNmZhLWNmNzliOTdjOWI4YQ.pdf",
+    "boundary": "Page 29: final Gyproc production in Kalundborg closed in April 2025. Company-authored report hosted by a registry-data service; ARCHO paraphrase in English."
+  },
+  {
+    "id": 13,
+    "author": "Martin Zogg / Swiss Federal Office of Energy support",
+    "title": "History of Heat Pumps",
+    "date": "May 2008; file last modified 16 November 2021",
+    "url": "https://zogg-engineering.ch/publi/HistoryHP.pdf",
+    "boundary": "Section 5.2.1, printed pp. 24–26: Zürich Rathaus, 1938, River Limmat source and electric drive. Historical account, not a present-day operating assessment."
   }
 ]

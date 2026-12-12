@@ -1,6 +1,6 @@
 # ARCHO Issue 02 production
 
-The Hidden Resource. Target release January 1, 2027. Current state: R01 review, not public.
+The Hidden Resource. Target release January 1, 2027. Current state: R02 review, not public.
 
 ## Rebuild
 
@@ -14,7 +14,7 @@ python magazine/production/issue-02/verify.py
 node --test tests/analytics.test.cjs
 ```
 
-After editorial approval and the pre-release source check, `build.py --release` removes the small R01 cover label and preview wording in the PDF title. Recheck the resulting PDF. No script deploys, posts or schedules anything.
+After editorial approval and the pre-release source check, `build.py --release` removes the small R02 cover label and preview wording in the PDF title. Recheck the resulting PDF. No script deploys, posts or schedules anything.
 
 `content.py` is the editable editorial source. `source-register.json` records attribution and evidence boundaries. Generated `.html.source` files are print/review masters, not public HTML entry points. `private-review.html.source` belongs only in the owner-private review Site. The company site navigation uses its existing routes.
 

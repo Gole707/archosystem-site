@@ -3,7 +3,7 @@
 **The Hidden Resource**
 Water, heat and materials—and the value we overlook.
 
-Status: complete editorial release preview R01; not published or scheduled. Target: January 1, 2027. All proposed times are Eastern. Company page only: ArchoSystem.
+Status: complete editorial release preview R02; not published or scheduled. Target: January 1, 2027. All proposed times are Eastern. Company page only: ArchoSystem.
 
 ## Release assets
 
@@ -17,7 +17,7 @@ Status: complete editorial release preview R01; not published or scheduled. Targ
 
 1. Review this complete issue and approve the publisher note and package.
 2. Recheck the Vancouver December 15 Council record before release. The current issue cites a November 18 staff report and does not claim adoption of its proposals. Its 2026 performance figure remains a forecast unless a final result is available.
-3. Generate the release PDF with `python magazine/production/issue-02/build.py --release`, replacing the small R01 cover label. Re-run layout/link checks after any changes.
+3. Generate the release PDF with `python magazine/production/issue-02/build.py --release`, replacing the small R02 cover label. Re-run layout/link checks after any changes.
 4. Publish website files and verify the public issue, article, source and PDF URLs. Preview URLs must not be used in LinkedIn captions.
 5. Publish or schedule the company-page launch document after the public reading/download paths work. Target January 1, 2027, 9:00 a.m. ET; this is the chosen release date, not a claim about optimal holiday reach.
 6. Schedule the two prepared follow-ups. Existing December Issue 01 posts remain unchanged.
@@ -43,9 +43,9 @@ ARCHO Issue 02 — The Hidden Resource is now available.
 
 We follow sewage heat into Vancouver’s False Creek utility, then look at selected exchanges of energy, water and materials in Kalundborg, Denmark.
 
-What makes those connections useful? The issue examines the equipment, the boundaries, the operating responsibilities—and the hours when a resource is actually needed.
+What makes those connections useful? The issue examines the equipment, the boundaries, the operating responsibilities—and the hours when a resource is actually needed. We also follow what happens when an industrial relationship changes.
 
-Inside: two cases, original diagrams, a worked example and the ARCHO Decision Desk worksheet.
+Inside: two cases, original diagrams, a worked example, the ARCHO Decision Desk—and a final connection to Zürich in 1938.
 
 Read or download the issue:
 https://archosystem.com/magazine/issue-02/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=archo_issue_02&utm_content=launch_carousel
