@@ -209,7 +209,7 @@ test('all public HTML pages are wired once, PDF targets exist, and CSP remains n
       assert.ok(fs.existsSync(path.join(root, match[1])), match[1]);
     }
   }
-  assert.equal(html.length, 60);
+  assert.equal(html.length, 62);
 });
 
 
