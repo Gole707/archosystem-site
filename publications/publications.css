@@ -1,0 +1,570 @@
+main.catalog {
+  margin: 0;
+  font:
+    16px/1.48 Arial,
+    Helvetica,
+    sans-serif;
+  color: #122333;
+  background: #f7f6f1;
+  --brass: #8b5e29;
+  --gold: #f0c98e;
+  --rule: 1px solid #c5c9c8;
+  --muted: #455766;
+  color-scheme: light;
+}
+.catalog :where(h1, h2, h3, p, ul, ol) {
+  margin: 0;
+}
+main.catalog :where(h1, h2, h3) {
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+.catalog h1 {
+  font-size: clamp(46px, 5.4vw, 86px);
+  letter-spacing: -0.05em;
+}
+.catalog h2 {
+  font-size: clamp(34px, 3.1vw, 49px);
+}
+main.catalog h3 {
+  font-size: 26px;
+}
+.catalog a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.catalog :focus-visible {
+  outline: 3px solid #ab6714;
+  outline-offset: 4px;
+}
+.catalog .eyebrow {
+  margin: 0;
+}
+.catalog .wrap {
+  width: min(90%, 1270px);
+  margin-inline: auto;
+}
+.links,
+.micro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+}
+.micro {
+  justify-content: space-between;
+}
+.hero {
+  background:
+    linear-gradient(90deg, #040b12 0%, #060e16ef 25%, #060e1666 58%, #040b1205 90%),
+    url("/assets/earth-horizon-20261030.webp") 50% 46% / cover;
+  color: #fdfbf5;
+}
+.hero .wrap {
+  padding: clamp(36px, 4.15vw, 65px) 0 clamp(38px, 4.6vw, 70px);
+}
+.catalog .eyebrow,
+.micro {
+  font:
+    600 11px/1.5 Arial,
+    sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.hero .eyebrow,
+.ink .eyebrow {
+  color: var(--gold);
+}
+.hero h1 {
+  margin: 15px 0;
+}
+.lead {
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.5;
+  max-width: 44ch;
+  color: #e2eaf1;
+  text-wrap: pretty;
+}
+.spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-block: 46px 54px;
+}
+.feature:first-child {
+  padding-right: clamp(24px, 3vw, 56px);
+  border-right: var(--rule);
+}
+.feature:last-child {
+  padding-left: clamp(24px, 3vw, 56px);
+}
+.micro {
+  border-top: 1px solid #889298;
+  padding: 15px 0 25px;
+  gap: 8px;
+}
+.micro span:last-child {
+  color: var(--muted);
+  letter-spacing: 0.07em;
+  font-size: 10px;
+}
+.item {
+  display: grid;
+  grid-template-columns: 39% 1fr;
+  gap: clamp(18px, 2vw, 34px);
+  align-items: start;
+}
+.cover {
+  display: flex;
+  justify-content: center;
+  min-height: 1px;
+}
+.cover img {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  box-shadow:
+    1px 3px 5px #0002,
+    7px 13px 22px #13223329;
+}
+.cover.book img {
+  width: 86.27%;
+}
+.copy {
+  align-self: center;
+}
+.copy :is(h1, h2) {
+  font-family: Georgia, serif;
+  font-size: clamp(31px, 2.8vw, 44px);
+}
+.copy p {
+  margin-top: 14px;
+  font-size: 16px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.copy .author {
+  font-size: 14px;
+  margin-top: 8px;
+}
+.copy .links {
+  margin-top: 21px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.btn,
+.line {
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.btn {
+  display: inline-block;
+  padding: 12px 17px;
+  background: #0c273d;
+  color: white;
+  border-radius: 3px;
+}
+.btn:hover {
+  background: #124e73;
+  text-decoration: none;
+}
+.line {
+  display: inline-block;
+  border-bottom: 1px solid #9ca7a8;
+  padding-bottom: 2px;
+}
+.line:hover {
+  border-color: currentColor;
+  text-decoration: none;
+}
+.line span,
+.btn span {
+  margin-left: 7px;
+}
+.ink {
+  background: #0a1a27;
+  color: #f8f7f2;
+}
+.ink .wrap {
+  padding-block: 50px;
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  gap: 8%;
+  align-items: center;
+}
+.ink h2,
+.bottom h2 {
+  font-family: Georgia, serif;
+  line-height: 1.1;
+  margin: 13px 0 17px;
+  text-wrap: balance;
+}
+.ink p:not(.eyebrow) {
+  color: #cddae1;
+  max-width: 52ch;
+  font-size: 17px;
+}
+.ink .line {
+  margin-top: 22px;
+  color: #f7daae;
+  border-color: #b79d76;
+}
+.flow {
+  border-left: 1px solid #354653;
+  padding-left: 9%;
+}
+.flow .readout {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  margin-top: 18px;
+}
+.flow output {
+  color: #ffdaab;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.flow > strong {
+  display: block;
+  font:
+    clamp(30px, 3.3vw, 48px)/1.1 Georgia,
+    serif;
+  color: white;
+  margin-top: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.flow input {
+  margin: 18px 0 8px;
+  width: 100%;
+  accent-color: #efc58b;
+  cursor: pointer;
+}
+.flow p.hint {
+  font-size: 13px;
+  color: #b2c4d1;
+  margin-top: 8px;
+}
+.bottom {
+  padding-block: 58px;
+}
+.intro {
+  max-width: 64ch;
+  color: var(--muted);
+  font-size: 17px;
+}
+.books {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px 27px;
+  padding: 0;
+  margin-top: 30px;
+}
+.books li {
+  border-top: var(--rule);
+  padding: 18px 0 14px;
+}
+.books h3 {
+  font-family: Georgia, serif;
+  margin-bottom: 10px;
+}
+.books h3 em {
+  color: var(--brass);
+  font: 12px monospace;
+  letter-spacing: 0.08em;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+.books p {
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 31ch;
+}
+.books .line {
+  margin-top: 8px;
+}
+.reader {
+  max-width: 840px;
+  margin: auto;
+  padding: 48px 0 60px;
+}
+.reader .sample {
+  border-top: var(--rule);
+  margin-top: 38px;
+  padding: 36px 0 10px;
+}
+.reader .sample h2 {
+  font:
+    clamp(35px, 5vw, 52px) Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  margin: 12px 0 27px;
+}
+.reading {
+  max-width: 62ch;
+  font:
+    clamp(19px, 2vw, 22px)/1.65 Georgia,
+    serif;
+}
+.reading p {
+  margin: 0 0 1em;
+}
+.reading p:last-child {
+  font-style: italic;
+  font-size: 1.16em;
+}
+.reader details {
+  margin: 20px 0 30px;
+  padding: 20px 0;
+  border-top: var(--rule);
+  border-bottom: var(--rule);
+}
+summary {
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 600;
+}
+ol {
+  padding-left: 24px;
+  columns: 2;
+  column-gap: 44px;
+  color: var(--muted);
+  margin-top: 16px;
+}
+ol li {
+  padding: 4px;
+  break-inside: avoid;
+}
+.reader .links {
+  margin-top: 16px;
+}
+.reader .feature {
+  padding: 0;
+  border: 0;
+}
+.reader .item {
+  grid-template-columns: min(33%, 215px) 1fr;
+  gap: 6%;
+}
+.reader .copy h1 {
+  font-size: clamp(38px, 5vw, 62px);
+  margin-top: 10px;
+}
+.reader .copy .links {
+  flex-direction: row;
+  align-items: center;
+}
+.reader .line {
+  margin-bottom: 12px;
+}
+@media (min-width: 1500px) {
+  .hero {
+    background-position: center 42%;
+  }
+}
+@media (max-width: 1100px) {
+  .item {
+    grid-template-columns: 36% 1fr;
+  }
+  .copy p {
+    font-size: 15px;
+  }
+  .micro {
+    padding-bottom: 18px;
+  }
+  .copy .links {
+    margin-top: 14px;
+    gap: 10px;
+  }
+  .feature .btn {
+    padding: 10px 12px;
+  }
+  .feature .btn,
+  .feature .line {
+    font-size: 13px;
+  }
+  .hero .lead {
+    max-width: 40ch;
+  }
+}
+@media (max-width: 965px) {
+  .spread {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    max-width: 720px;
+  }
+  .feature:first-child,
+  .feature:last-child {
+    padding-inline: 0;
+    border-right: 0;
+  }
+  .spread .item {
+    grid-template-columns: 32% 1fr;
+    gap: 6%;
+  }
+  .spread .copy :is(h1, h2) {
+    font-size: clamp(30px, 5vw, 43px);
+  }
+  .copy p {
+    font-size: 17px;
+  }
+  .ink .wrap {
+    gap: 5%;
+  }
+  .books {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 690px) {
+  .ink .wrap {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-block: 38px;
+  }
+  .flow {
+    padding: 22px 0 0;
+    border-left: 0;
+    border-top: 1px solid #354653;
+  }
+  .hero {
+    background-image:
+      linear-gradient(90deg, #040b12ed, #020b16aa 72%, #040b1244), url("/assets/earth-horizon-20261030.webp");
+  }
+  .hero .lead {
+    max-width: 27ch;
+  }
+  .spread {
+    padding-block: 30px 35px;
+  }
+  .item,
+  .spread .item,
+  .reader .item {
+    grid-template-columns: 33% 1fr;
+    gap: 5%;
+  }
+  .micro {
+    font-size: 10px;
+  }
+  .micro span:last-child {
+    font-size: 9px;
+  }
+  .copy p {
+    font-size: 15px;
+    margin-top: 10px;
+  }
+  .copy .links {
+    gap: 12px;
+  }
+  .reader .copy h1 {
+    font-size: 31px;
+  }
+  .reader .copy .links {
+    align-items: start;
+    flex-direction: column;
+  }
+  .books h3 {
+    font-size: 22px;
+  }
+  .books h3 em {
+    display: block;
+    margin-bottom: 10px;
+  }
+  .bottom {
+    padding-block: 40px;
+  }
+  .books {
+    gap: 6px 20px;
+  }
+  ol {
+    columns: 1;
+  }
+  .reader {
+    padding: 28px 0 36px;
+  }
+  .reader .sample {
+    padding-top: 26px;
+  }
+  .reader .eyebrow {
+    font-size: 10px;
+  }
+  .books p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 410px) {
+  .item .copy :is(h1, h2) {
+    font-size: 27px;
+  }
+  .item .copy p {
+    font-size: 14px;
+  }
+  .feature .btn,
+  .feature .line {
+    font-size: 12px;
+  }
+  .books {
+    grid-template-columns: 1fr;
+  }
+  .books h3 em {
+    display: inline;
+  }
+  .books p {
+    max-width: none;
+  }
+  .eyebrow {
+    font-size: 10px;
+  }
+}
+.catalog .hero h1 {
+  margin: 15px 0;
+}
+.catalog .hero .lead {
+  color: #e5edf2;
+}
+.catalog .reading p:last-child {
+  margin-bottom: 0;
+}
+.catalog .btn span,
+.catalog .line span {
+  font-variant-emoji: text;
+}
+.catalog .btn span {
+  color: white;
+}
+.catalog .reader h1 {
+  line-height: 1.13;
+}
+.catalog #rate {
+  min-height: 30px;
+}
+@media (max-width: 410px) {
+  .catalog .reader h1 {
+    font-size: 28px;
+  }
+}
+@media print {
+  .hero,
+  .ink {
+    background: white;
+    color: black;
+  }
+  .catalog .hero .lead,
+  .ink p,
+  .ink .eyebrow,
+  .hero .eyebrow,
+  .ink .line,
+  .flow > strong {
+    color: black;
+  }
+  .feature,
+  .reader details,
+  .flow {
+    break-inside: avoid;
+  }
+}
