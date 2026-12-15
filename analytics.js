@@ -28,9 +28,10 @@
   const permittedCampaign = {
     utm_source: ['linkedin'],
     utm_medium: ['organic_social'],
-    utm_campaign: ['archo_issue_01'],
+    utm_campaign: ['archo_issue_01', 'archo_issue_02'],
     utm_content: ['launch_carousel', 'quincy_diagram', 'decision_desk_guide',
-      'power_article', 'water_explainer', 'pearl_street_connection']
+      'power_article', 'water_explainer', 'pearl_street_connection',
+      'false_creek_heat', 'resource_connection', 'matched_hours', 'one_last_connection']
   };
   const query = new URLSearchParams(location.search);
   const campaign = new URLSearchParams();
@@ -42,9 +43,10 @@
   // GoatCounter groups by campaign, not utm_content. Translate only the known
   // follow-up tags to named subcampaigns so individual posts are distinguishable.
   const postContent = campaign.get('utm_content');
-  if (campaign.get('utm_campaign') === 'archo_issue_01' && postContent &&
+  const issueCampaign = campaign.get('utm_campaign');
+  if (['archo_issue_01', 'archo_issue_02'].includes(issueCampaign) && postContent &&
       postContent !== 'launch_carousel') {
-    campaign.set('utm_campaign', 'archo_issue_01__' + postContent);
+    campaign.set('utm_campaign', issueCampaign + '__' + postContent);
   }
 
   let referrer = '';
@@ -64,7 +66,13 @@
     '/magazine/downloads/ARCHO_Decision_Desk_Worksheet.pdf':
       ['pdf-download:decision-desk', 'PDF click: Decision Desk worksheet'],
     '/magazine/downloads/ARCHO_LinkedIn_Document_Excerpt.pdf':
-      ['pdf-download:linkedin-excerpt', 'PDF click: LinkedIn excerpt']
+      ['pdf-download:linkedin-excerpt', 'PDF click: LinkedIn excerpt'],
+    '/magazine/downloads/ARCHO_Issue_02_The_Hidden_Resource.pdf':
+      ['pdf-download:issue-02', 'PDF click: ARCHO Issue 02'],
+    '/magazine/downloads/ARCHO_Issue_02_Decision_Desk_Worksheet.pdf':
+      ['pdf-download:issue-02-decision-desk', 'PDF click: Issue 02 Decision Desk worksheet'],
+    '/magazine/downloads/ARCHO_Issue_02_LinkedIn_Carousel.pdf':
+      ['pdf-download:issue-02-linkedin-carousel', 'PDF click: Issue 02 LinkedIn carousel']
   };
   const pending = [];
   let ready = false;

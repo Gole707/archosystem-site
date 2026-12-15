@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1,
+    "author": "City of Vancouver",
+    "title": "Sewage heat recovery expansion project",
+    "date": "Undated project page; accessed 12 December 2026",
+    "url": "https://vancouver.ca/home-property-development/sewage-heat-recovery-expansion-project.aspx",
+    "boundary": "Equipment, thermal output, installation sequence and operating start. Capacity is not annual energy delivery."
+  },
+  {
+    "id": 2,
+    "author": "City of Vancouver",
+    "title": "City completes energy centre expansion",
+    "date": "16 October 2025",
+    "url": "https://vancouver.ca/news-calendar/energy-centre-expansion-complete-oct-2025.aspx",
+    "boundary": "Completion announcement, connected buildings and approximate project cost. Municipal reporting; figures belong to the stated period."
+  },
+  {
+    "id": 3,
+    "author": "City of Vancouver",
+    "title": "Neighbourhood Energy Utility heat pump",
+    "date": "Undated technical explainer; accessed 12 December 2026",
+    "url": "https://vancouver.ca/files/cov/neighbourhood-energy-utility-heat-pump.pdf",
+    "boundary": "Heat-transfer cycle and separate fluid loops. Its illustrative temperatures and COP are not used as current plant measurements."
+  },
+  {
+    "id": 4,
+    "author": "City of Vancouver, Engineering Services",
+    "title": "2027 False Creek Neighbourhood Energy Utility Customer Rates",
+    "date": "Report dated 18 November 2026; Council agenda 15 December 2026",
+    "url": "https://council.vancouver.ca/20261215/documents/r1e.pdf",
+    "boundary": "Pages 2–5 and Appendix B. The 79% figure is a 2026 forecast using multiple renewable sources. Proposed rates are not treated as adopted."
+  },
+  {
+    "id": 5,
+    "author": "City of Vancouver, Engineering Services",
+    "title": "2025 False Creek Neighbourhood Energy Utility Customer Rates",
+    "date": "Council report, 3 December 2024",
+    "url": "https://council.vancouver.ca/20241203/documents/spec1e.pdf",
+    "boundary": "Appendix B: utility equipment, energy transfer stations, customer systems and peaking/backup boilers. Historical operating description."
+  },
+  {
+    "id": 6,
+    "author": "Kalundborg Symbiosis",
+    "title": "The ecosystem behind Kalundborg Symbiosis",
+    "date": "Undated network map; accessed 12 December 2026",
+    "url": "https://www.symbiosis.dk/en/okosystem-bag-kalundborg-symbiose/",
+    "boundary": "Network categories and published streams. ARCHO shows selected relationships, not a comprehensive or geographically accurate network."
+  },
+  {
+    "id": 7,
+    "author": "Bigadan",
+    "title": "Kalundborg Bioenergy: turning insulin waste into energy",
+    "date": "Undated operator case; accessed 12 December 2026",
+    "url": "https://bigadan.com/cases/kalundborg-bioenergy",
+    "boundary": "Operator account of residues, pilot testing in 2015, gas upgrading and fertilizer distribution. No audited annual performance is inferred."
+  },
+  {
+    "id": 8,
+    "author": "Kalundborg Symbiosis",
+    "title": "Saint-Gobain Gyproc",
+    "date": "Undated participant profile; accessed 12 December 2026",
+    "url": "https://www.symbiosis.dk/en/saint-gobain-gyproc/",
+    "boundary": "Historical refinery-gas and Asnæs-gypsum exchanges are described as ended. Records the shift from manufacturing to sales and logistics."
+  },
+  {
+    "id": 9,
+    "author": "Kalundborg Symbiosis",
+    "title": "Kalundborg Utility",
+    "date": "Undated participant profile; accessed 12 December 2026",
+    "url": "https://www.symbiosis.dk/en/kalundborg-forsyning/",
+    "boundary": "District heating, industrial surface-water supply and wastewater services. No network-wide savings are inferred from the service description."
+  },
+  {
+    "id": 10,
+    "author": "Government of Canada",
+    "title": "Heat pump basics",
+    "date": "Web explainer; accessed 12 December 2026",
+    "url": "https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/heat-pumps/heat-pump-basics.html",
+    "boundary": "Heat-transfer principle. ARCHO’s numerical balances are explicitly hypothetical; they are not plant measurements."
+  },
+  {
+    "id": 11,
+    "author": "Kalundborg Symbiosis",
+    "title": "Kalundborg Symbiosis",
+    "date": "Undated organizational overview; accessed 12 December 2026",
+    "url": "https://www.symbiosis.dk/en/kalundborg-symbiose/",
+    "boundary": "The organization dates its industrial collaboration to 1972. Its history does not establish that every historical exchange remains active."
+  },
+  {
+    "id": 12,
+    "author": "Saint-Gobain Denmark A/S",
+    "title": "Annual report 2024 — subsequent events, note 25",
+    "date": "Approved 15 May 2025; Danish original",
+    "url": "https://regnskaber.cvrapi.dk/61038995/amNsb3VkczovLzAzL2IzLzIyL2IzLzJhLzc4MjQtNDcwMS1hNmZhLWNmNzliOTdjOWI4YQ.pdf",
+    "boundary": "Page 29: final Gyproc production in Kalundborg closed in April 2025. Company-authored report hosted by a registry-data service; ARCHO paraphrase in English."
+  },
+  {
+    "id": 13,
+    "author": "Martin Zogg / Swiss Federal Office of Energy support",
+    "title": "History of Heat Pumps",
+    "date": "May 2008; file last modified 16 November 2021",
+    "url": "https://zogg-engineering.ch/publi/HistoryHP.pdf",
+    "boundary": "Section 5.2.1, printed pp. 24–26: Zürich Rathaus, 1938, River Limmat source and electric drive. Historical account, not a present-day operating assessment."
+  }
+]
