@@ -568,3 +568,16 @@ ol li {
     break-inside: avoid;
   }
 }
+
+/* Eight-book series preview. Existing publication cards and excerpt stay unchanged. */
+.catalog .series-collection { padding-top: 0; }
+.catalog .series-note { margin-top: 12px; color: var(--muted); font-size: 14px; max-width: 78ch; }
+.catalog .series-books { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px clamp(18px, 3vw, 40px); }
+.catalog .series-books li { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding-top: 20px; }
+.catalog .series-cover { display: block; width: min(100%, 220px); height: auto; aspect-ratio: 2 / 3; margin: 0 auto 17px; box-shadow: 1px 3px 5px #0002, 6px 10px 22px #13223329; }
+.catalog .series-status { font: 600 10px/1.6 Arial,sans-serif; color: var(--brass); letter-spacing: .07em; text-transform: uppercase; margin-bottom: 7px; max-width: none; }
+.catalog .series-books h3 { font-size: clamp(21px, 2.2vw, 29px); overflow-wrap: anywhere; }
+.catalog .series-books .line { margin-top: 12px; }
+@media (max-width: 965px) { .catalog .series-books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; } }
+@media (max-width: 410px) { .catalog .series-books { gap: 18px 14px; } .catalog .series-status { font-size: 9px; } .catalog .series-books h3 { font-size: 20px; } }
+@media print { .catalog .series-books li { break-inside: avoid; } }
