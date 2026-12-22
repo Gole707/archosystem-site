@@ -52,6 +52,14 @@
       "provenance": "assets/EARTH_SOURCES.txt",
       "status": "existing-public-use",
       "sha256": "7d3b82ef6b3feb506fc06f02a744aed3d864e23e7417075005f4082a7ff935a4"
+    },
+    {
+      "id": "ocean-geometry",
+      "type": "public-open-data-candidate",
+      "path": "explore/data/ne_50m_ocean.geojson",
+      "provenance": "explore/data/ocean-provenance.json",
+      "status": "existing-public-use",
+      "truth": "generalized-cartographic-reference-not-area-calculation"
     }
   ],
   "approved_imports": []

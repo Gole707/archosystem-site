@@ -1,0 +1,14 @@
+{
+  "dataset": "Natural Earth ne_50m_ocean",
+  "release": "v5.1.2",
+  "dataset_version": "4.1.0",
+  "source": "https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_ocean.geojson",
+  "source_git_blob": "09ec7f4c65735e46badd82d42f3a0fdcdb7d8c33",
+  "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "rights": "Public domain",
+  "crs": "OGC CRS84 longitude latitude",
+  "scale": "1:50m",
+  "transformation": "2048x1024 equirectangular even-odd raster mask of second polygon; omit separate inland Caspian polygon; same UV as historical globe; no area derivation",
+  "reference": "https://science.nasa.gov/earth/facts/",
+  "qualification": "Candidate pending browser and visual review; eleven runtime raster control points."
+}

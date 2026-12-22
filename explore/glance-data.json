@@ -111,7 +111,7 @@
     "ocean": {
       "title": "Ocean coverage · ≈71%",
       "description": "Approximately 71% of Earth's surface is covered by the global ocean.",
-      "boundary": "Global surface-area fraction, not freshwater share. Approximate physical reference; existing public source checked 29 October 2026. Ocean geometry is not admitted; no map layer is drawn.",
+      "boundary": "Global surface-area fraction, not freshwater share. NASA approximate physical reference; not calculated from these polygons. Natural Earth 1:50m ocean geometry (v4.1.0, release v5.1.2), excluding the separate inland Caspian polygon. Generalized visualization, not survey-grade or live data.",
       "url": "https://science.nasa.gov/earth/facts/",
       "label": "NASA Science · Facts About Earth"
     },

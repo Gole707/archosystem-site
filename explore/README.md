@@ -26,3 +26,6 @@ The original two textures were recovered from the pinned upstream sources in EAR
 
 ## R03B Earth at a Glance
 Public reference projection from the existing site (pinned source in glance-data.json). Eighteen realm doors and three source-backed reference selections retain the observation viewport. This is not the private desktop implementation. Ocean geometry and regional data layers are not admitted. Realm links open the existing public Systems experience or prepared wastewater demonstration; no cross-page camera persistence is claimed. No private imports. Browser smoke tests extended; human and physical-device acceptance remain separate.
+
+## R03B.1 Ocean layer candidate
+Natural Earth source bytes retained at explore/data/ne_50m_ocean.geojson, with separate provenance. On ocean metric selection, generate a 2048x1024 mask, exclude the separate Caspian polygon, verify eleven control points, and apply the mask to the existing globe shader. Clear removes the mask without remounting. No other metric has a geographic layer. Browser and visual acceptance remain pending; no production authorization. Hover/focus preview and cross-page camera restoration remain deferred.
