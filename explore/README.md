@@ -41,3 +41,6 @@ QA05 passed 11 groups, but actual population-state mobile capture exceeded the v
 
 ## Public experience quality
 All further development is governed by [ARCHO-Q01](quality/ARCHO-Q01.md). The next consolidated reference review covers Earth, People and Matter. Automated pass does not authorize public release.
+
+## R03D public Matter recovery
+Four selected element journeys: Fe, Si, Ca from the existing public intelligence source, and Cu from the existing public magazine article. Original public material artwork reused. Four-stage explanatory pathways are newly authored educational summaries, not specifications or supply/demand models. No private Copper scenario data, Archopedia code, or manuscript copied. Shared Earth state stays unchanged; evidence opens locally and sources are linked. Full periodic table, broader source clearance and human review remain open. QA extended under ARCHO-Q01.

@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "origin": {
+    "commit": "a96e01dfedd498c1eac61bbfc837fffaa8e0c332",
+    "paths": [
+      "intelligence-public.js",
+      "magazine/issue-01/from-copper-to-the-grid/index.html"
+    ],
+    "status": "public-source recovery; authored pathway summaries pending editorial review"
+  },
+  "entries": [
+    {
+      "symbol": "Fe",
+      "number": 26,
+      "name": "Iron",
+      "material": "Steel",
+      "use": "Civil engineering & manufacturing",
+      "relation": "Steel is an iron-based alloy.",
+      "detail": "Carbon steels combine iron with carbon and other elements. The chosen grade determines the properties and suitable applications.",
+      "evidence": {
+        "title": "Iron → Steel",
+        "text": "The Royal Society of Chemistry identifies iron as element 26 and describes carbon steel as an alloy based on iron with carbon and other elements. This is general material knowledge. A specific part requires a material specification and its own evidence. Checked 30 October 2026.",
+        "links": [
+          {
+            "label": "Royal Society of Chemistry · Iron",
+            "url": "https://periodic-table.rsc.org/element/26/iron"
+          }
+        ]
+      },
+      "stages": [
+        "Iron-bearing feedstock or recovered steel",
+        "Iron-based alloy production and processing",
+        "Specified steel section or reinforcement",
+        "Structures and civil works"
+      ],
+      "boundary": "The Royal Society of Chemistry identifies iron as element 26 and describes carbon steel as an alloy based on iron with carbon and other elements. This is general material knowledge. A specific part requires a material specification and its own evidence. Checked 30 October 2026."
+    },
+    {
+      "symbol": "Si",
+      "number": 14,
+      "name": "Silicon",
+      "material": "Silica & glass",
+      "use": "Compounds used in the built world",
+      "relation": "Silica combines silicon and oxygen.",
+      "detail": "Silica-rich sand is a major raw material for glass. This is a connection through a compound, rather than a claim that glass is pure silicon.",
+      "evidence": {
+        "title": "Silicon → Silica → Glass",
+        "text": "The Royal Society of Chemistry identifies silicon as element 14 and describes silica-rich sand as a principal ingredient in glass manufacture. The connection passes through silicon compounds. Checked 30 October 2026.",
+        "links": [
+          {
+            "label": "Royal Society of Chemistry · Silicon",
+            "url": "https://periodic-table.rsc.org/element/14/silicon"
+          }
+        ]
+      },
+      "stages": [
+        "Silica-rich raw material",
+        "Glassmaking and forming",
+        "Specified glass product",
+        "Buildings and industrial equipment"
+      ],
+      "boundary": "The Royal Society of Chemistry identifies silicon as element 14 and describes silica-rich sand as a principal ingredient in glass manufacture. The connection passes through silicon compounds. Checked 30 October 2026."
+    },
+    {
+      "symbol": "Ca",
+      "number": 20,
+      "name": "Calcium",
+      "material": "Lime & cement",
+      "use": "Calcium compounds in construction",
+      "relation": "Calcium compounds connect limestone to cement.",
+      "detail": "Limestone contains calcium carbonate. Processing calcium-bearing raw materials is part of cement manufacture; the finished material is a mixture of compounds.",
+      "evidence": {
+        "title": "Calcium compounds → Cement",
+        "text": "The Royal Society of Chemistry identifies calcium as element 20 and describes limestone and calcium compounds in construction and cement. This simplified connection does not represent a cement recipe. Checked 30 October 2026.",
+        "links": [
+          {
+            "label": "Royal Society of Chemistry · Calcium",
+            "url": "https://periodic-table.rsc.org/element/20/Calcium"
+          }
+        ]
+      },
+      "stages": [
+        "Calcium-bearing raw material",
+        "Clinker production and cement manufacture",
+        "Cement as a constituent of concrete",
+        "Water and civil infrastructure"
+      ],
+      "boundary": "The Royal Society of Chemistry identifies calcium as element 20 and describes limestone and calcium compounds in construction and cement. This simplified connection does not represent a cement recipe. Checked 30 October 2026."
+    },
+    {
+      "symbol": "Cu",
+      "number": 29,
+      "name": "Copper",
+      "material": "Refined copper",
+      "use": "Electrical systems",
+      "relation": "Copper connects material production to electrical equipment.",
+      "detail": "Copper can form transformer windings; electrical steel can form the magnetic core. Availability of copper alone does not establish equipment readiness.",
+      "stages": [
+        "Ore processing or recovered copper",
+        "Refining and component manufacture",
+        "Transformer winding and qualified equipment",
+        "Delivery, installation and testing in a power system"
+      ],
+      "boundary": "Representative pathway, not a specific equipment design, supply forecast, or quantified demand estimate. Material availability is not equipment readiness.",
+      "evidence": {
+        "title": "Copper and grid equipment",
+        "text": "Original public ARCHO magazine synthesis, Issue 01, 11 December 2026. Source desk credits USGS and DOE; no source organization is represented as a partner or endorser.",
+        "links": [
+          {
+            "label": "USGS · Copper statistics and information",
+            "url": "https://www.usgs.gov/centers/national-minerals-information-center/copper-statistics-and-information/"
+          },
+          {
+            "label": "DOE · Grid equipment shortages",
+            "url": "https://www.energy.gov/oe/articles/innovative-solutions-grid-equipment-shortages"
+          }
+        ]
+      }
+    }
+  ]
+}
