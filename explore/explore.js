@@ -35,6 +35,8 @@ function selectView(next){
  const isGlobe=mode==='globe';
  cinema.setAttribute('aria-pressed',String(mode==='cinema'));geography.setAttribute('aria-pressed',String(geo));globe.setAttribute('aria-pressed',String(isGlobe));
  frame.hidden=isGlobe;globeFrame.hidden=!isGlobe;globeTools.hidden=!isGlobe;
+ document.querySelector('#orientation-controls').hidden=!isGlobe;
+ document.dispatchEvent(new CustomEvent('archo-view-change',{detail:next}));
  if(isGlobe){
   if(!canvas){canvas=document.createElement('canvas');canvas.dataset.earthGlobe='';canvas.dataset.poster=new URL('../assets/earth-cinematic.webp',location.href).href;document.querySelector('#globe-mount').append(canvas);
    const report=()=>{document.querySelector('#globe-status').textContent=canvas.dataset.earthRenderer==='webgl'&&canvas.dataset.earthState!=='fallback'?'Historical globe':canvas.dataset.earthRenderer==='cinematic'||canvas.dataset.earthState==='fallback'?'Illustrative fallback — WebGL unavailable':'Loading historical globe';};

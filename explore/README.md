@@ -29,3 +29,6 @@ Public reference projection from the existing site (pinned source in glance-data
 
 ## R03B.1 Ocean layer candidate
 Natural Earth source bytes retained at explore/data/ne_50m_ocean.geojson, with separate provenance. On ocean metric selection, generate a 2048x1024 mask, exclude the separate Caspian polygon, verify eleven control points, and apply the mask to the existing globe shader. Clear removes the mask without remounting. No other metric has a geographic layer. Browser and visual acceptance remain pending; no production authorization. Hover/focus preview and cross-page camera restoration remain deferred.
+
+## R03B.3 orientation and layer contract
+The existing renderer owns longitude and latitude. Manual input and eight presets pause motion, set center coordinates and retain the same canvas. Explicit selected camera and metric are saved in sessionStorage (same tab; not cross-device). The first versioned layer contract describes metric, geometry, legend and failure behavior; only ocean is implemented. Dedicated desktop/mobile tests sample actual center pixels and capture eight orientations each. These are point checks, not complete coastline/topology certification. No private imports or production deployment. Human review remains required.

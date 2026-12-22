@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "layers": [
+    {
+      "id": "ocean.global.v1",
+      "metric_id": "ocean",
+      "value": 71,
+      "approximate": true,
+      "unit": "percent of global surface area",
+      "scope": "global ocean",
+      "period": "general physical reference; not live",
+      "reference": {
+        "authority": "NASA Science",
+        "url": "https://science.nasa.gov/earth/facts/"
+      },
+      "geometry": {
+        "authority": "Natural Earth",
+        "dataset": "ne_50m_ocean",
+        "version": "4.1.0",
+        "release": "v5.1.2",
+        "scale": "1:50 million",
+        "crs": "CRS84",
+        "git_blob": "09ec7f4c65735e46badd82d42f3a0fdcdb7d8c33",
+        "url": "https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_ocean.geojson",
+        "rights": "Public domain"
+      },
+      "legend": {
+        "label": "Cyan — global ocean",
+        "color": "#14addb",
+        "note": "Land is subdued; inland Caspian polygon excluded."
+      },
+      "transform": "2048 × 1024 even-odd equirectangular mask; same geographic UV as globe",
+      "limitations": "NASA reference not calculated from geometry; generalized historical visualization, not survey-grade or live.",
+      "failure": "Preserve reference, hide legend, report layer unavailable",
+      "provenance": "./data/ocean-provenance.json"
+    }
+  ]
+}

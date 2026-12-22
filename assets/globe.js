@@ -15,6 +15,8 @@
     uniform sampler2D u_ocean;
     uniform float u_oceanActive;
     uniform float u_rotation;
+    uniform float u_latitude;
+    uniform float u_roll;
     uniform vec2 u_resolution;
     const float PI=3.14159265359;
     void main(){
@@ -31,8 +33,10 @@
       }
       vec3 n=vec3(p,sqrt(max(0.,1.-r2)));
       vec3 g=n;
-      float ct=cos(.12),st=sin(.12);
+      float ct=cos(u_roll),st=sin(u_roll);
       g.xy=mat2(ct,-st,st,ct)*g.xy;
+      float cp=cos(u_latitude),sp=sin(u_latitude);
+      g=vec3(g.x,cp*g.y+sp*g.z,-sp*g.y+cp*g.z);
       float c=cos(u_rotation),s=sin(u_rotation);
       g=vec3(c*g.x+s*g.z,g.y,-s*g.x+c*g.z);
       vec2 uv=vec2(fract(atan(g.x,g.z)/(2.*PI)+.5),asin(clamp(g.y,-1.,1.))/PI+.5);
@@ -87,7 +91,7 @@
     canvas.dataset.earthState = 'loading';
     canvas.dataset.earthFallbackReason = '';
     canvas.setAttribute('aria-hidden', 'true');
-    const state = {canvas: canvas, dead: false, ready: false, lost: false, visible: true, paused: media.matches, frame: 0, last: 0, painted: 0, rotation: -1.38, gl: null, resources: null, renderer: '', software: null, draws: 0};
+    const state = {canvas: canvas, dead: false, ready: false, lost: false, visible: true, paused: media.matches, frame: 0, last: 0, painted: 0, rotation: -1.38, latitude:0, roll:.12, gl: null, resources: null, renderer: '', software: null, draws: 0};
     states.add(state); mounted.set(canvas, state);
 
     function setupCinematic(reason) {
@@ -116,12 +120,15 @@
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.useProgram(r.program);
       gl.uniform1f(r.rotation, state.rotation);
+      gl.uniform1f(r.latitude,state.latitude);gl.uniform1f(r.roll,state.roll);
       gl.uniform1f(r.oceanActive, state.oceanActive ? 1 : 0);
       gl.uniform2f(r.resolution, canvas.width, canvas.height);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
       canvas.dataset.earthState = state.paused ? 'paused' : 'running';
       canvas.dataset.earthFrame=String(++state.draws);
       canvas.dataset.earthAngle=state.rotation.toFixed(5);
+      canvas.dataset.earthLongitude=String(Math.round((((state.rotation*180/Math.PI+180)%360+360)%360-180)*10)/10);
+      canvas.dataset.earthLatitude=String(Math.round(state.latitude*180/Math.PI*10)/10);
     }
     function frame(now) {
       state.frame = 0;
@@ -156,7 +163,7 @@
     function toggle() { if (!state.ready || state.lost) return; state.paused = !state.paused; updateButton(); draw(); sync(); }
     function reduced(event) { state.paused = event.matches; updateButton(); draw(); sync(); }
     function lost(event) {
-      event.preventDefault(); state.lost = true; stop();
+      event.preventDefault(); state.lost = true; stop();canvas.dataset.oceanLayer='unavailable';
       canvas.dataset.earthFallbackReason = 'webgl-context-lost';
       showRendered(false);if(scope)scope.dataset.earthMotionState='paused';canvas.dataset.earthState='fallback';updateButton();
     }
@@ -183,6 +190,8 @@
       states.delete(state); mounted.delete(canvas);
     }
     state.cleanup = cleanup;
+    state.setOrientation=function(lon,lat){if(!Number.isFinite(lon)||!Number.isFinite(lat)||lon< -180||lon>180||lat< -90||lat>90||state.dead||state.lost||!state.ready||state.renderer!=='webgl')return false;state.rotation=lon*Math.PI/180;state.latitude=lat*Math.PI/180;state.roll=0;state.paused=true;updateButton();draw();sync();return true;};
+    state.inspectCenter=function(){if(!state.ready||state.dead||state.lost||state.renderer!=='webgl'||!canvas.width||!canvas.height)return null;draw();const bytes=new Uint8Array(4);state.gl.readPixels(Math.floor(canvas.width/2),Math.floor(canvas.height/2),1,1,state.gl.RGBA,state.gl.UNSIGNED_BYTE,bytes);return Array.from(bytes);};
     state.setOceanMask=function(mask){if(!state.ready||state.dead||state.lost||state.renderer!=='webgl')return false;const gl=state.gl,r=state.resources;gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,r.oceanTexture);if(mask){gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,mask);}state.oceanActive=!!mask;canvas.dataset.oceanLayer=mask?'active':'off';draw();return true;};
     if (button) button.addEventListener('click', toggle);
     canvas.addEventListener('webglcontextlost', lost, false);
@@ -226,7 +235,7 @@
       });
       gl.uniform1i(gl.getUniformLocation(program, 'u_day'), 0); gl.uniform1i(gl.getUniformLocation(program, 'u_clouds'), 1);
       const oceanTexture=gl.createTexture();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,oceanTexture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.uniform1i(gl.getUniformLocation(program,'u_ocean'),2);textures.push(oceanTexture);
-      state.resources = {program: program, buffer: buffer, textures: textures, oceanTexture:oceanTexture,oceanActive:gl.getUniformLocation(program,'u_oceanActive'), rotation: gl.getUniformLocation(program, 'u_rotation'), resolution: gl.getUniformLocation(program, 'u_resolution')};
+      state.resources = {program: program, buffer: buffer, textures: textures, oceanTexture:oceanTexture,oceanActive:gl.getUniformLocation(program,'u_oceanActive'), rotation: gl.getUniformLocation(program, 'u_rotation'), latitude:gl.getUniformLocation(program,'u_latitude'),roll:gl.getUniformLocation(program,'u_roll'), resolution: gl.getUniformLocation(program, 'u_resolution')};
       state.ready = true; showRendered(true); updateButton(); resize(); sync();
     }).catch(function (error) {
       if (state.dead) return;
@@ -246,6 +255,6 @@
   function destroy(root) {
     Array.from(states).forEach(function (state) { if (!root || root === state.canvas || root.contains(state.canvas)) state.cleanup(); });
   }
-  window.ArchoGlobe = Object.freeze({init: init, destroy: destroy,setOceanMask:function(canvas,mask){const s=mounted.get(canvas);return !!s&&s.setOceanMask(mask);}});
+  window.ArchoGlobe = Object.freeze({init: init, destroy: destroy,setOceanMask:function(canvas,mask){const s=mounted.get(canvas);return !!s&&s.setOceanMask(mask);},setOrientation:function(canvas,lon,lat){const s=mounted.get(canvas);return !!s&&s.setOrientation(lon,lat);},inspectCenter:function(canvas){const s=mounted.get(canvas);return s?s.inspectCenter():null;}});
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { init(document); }, {once: true}); else init(document);
 }());
