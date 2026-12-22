@@ -1,0 +1,129 @@
+"""Browser qualification against a loopback-only server. No deployment."""
+import functools
+import hashlib
+import json
+import os
+import subprocess
+import threading
+import time
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from pathlib import Path
+from urllib.parse import urlsplit
+from playwright.sync_api import sync_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "explore/qa-output"
+OUT.mkdir(exist_ok=True)
+SIZES = [(1440,900),(1366,768),(768,1024),(390,844),(320,568),(844,390)]
+LENSES = ["earth","people","materials","systems","intelligence","technology"]
+HASHES = {
+    "assets/earth-day.jpg":"e47dbbf0e8b0603f25b963d7d74396e2554894ddbcbae5c21ef7045cc035e9ea",
+    "assets/earth-clouds.png":"7d3b82ef6b3feb506fc06f02a744aed3d864e23e7417075005f4082a7ff935a4",
+}
+receipt = {"commit": subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
+           "checks":[],"browser":None,"scope":"Chromium emulated viewports; software WebGL; not physical-device or human visual acceptance"}
+def check(name, fn):
+    try:
+        fn()
+        receipt["checks"].append({"name":name,"status":"PASS"})
+    except Exception as exc:
+        receipt["checks"].append({"name":name,"status":"FAIL","detail":str(exc)[:2500]})
+def require(condition, message):
+    if not condition: raise AssertionError(message)
+def screenshot(page, name):
+    page.screenshot(path=str(OUT / (name+".png")), full_page=True, animations="disabled")
+def main():
+    for path, digest in HASHES.items():
+        check("texture "+path,lambda p=path,d=digest:require(hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==d,"digest mismatch"))
+    server=ThreadingHTTPServer(("127.0.0.1",0),functools.partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    origin=f"http://127.0.0.1:{server.server_port}"
+    try:
+        with sync_playwright() as p:
+            browser=p.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader"])
+            receipt["browser"]=browser.version
+            for w,h in SIZES:
+                label=f"{w}x{h}"
+                context=browser.new_context(viewport={"width":w,"height":h}, reduced_motion="reduce",is_mobile=False,has_touch=w<=844)
+                external=[]; errors=[]; failed=[]
+                def route_handler(route):
+                    if route.request.url.startswith(origin+"/"): route.continue_()
+                    else:
+                        external.append(route.request.url)
+                        route.abort()
+                context.route("**/*",route_handler)
+                page=context.new_page()
+                page.on("pageerror",lambda error: errors.append(str(error)))
+                page.on("response",lambda response: failed.append(response.url) if response.status>=400 else None)
+                def exercise():
+                    page.goto(origin+"/explore/",wait_until="load")
+                    expect(page.locator("h1")).to_have_text("Welcome to Earth.")
+                    expect(page.locator('[data-lens="earth"]')).to_have_attribute("aria-current","location")
+                    screenshot(page,label+"-arrival")
+                    page.get_by_role("link",name="Enter observation deck").click()
+                    page.locator("#geography").click()
+                    page.locator("#zoom-in").click()
+                    expect(page.locator("#zoom-level")).to_have_text("150%")
+                    for lens in LENSES:
+                        page.locator('[data-lens="'+lens+'"]').click()
+                        expect(page.locator("#"+lens)).to_be_visible()
+                        expect(page.locator("#zoom-level")).to_have_text("150%")
+                        require(page.locator("#panels article:visible").count()==1,"multiple active perspectives")
+                    screenshot(page,label+"-capture")
+                    page.locator("#globe").click()
+                    canvas=page.locator("canvas[data-earth-globe]")
+                    expect(canvas).to_have_attribute("data-earth-renderer","webgl",timeout=15000)
+                    expect(canvas).to_have_attribute("data-earth-state","paused",timeout=10000)
+                    expect(canvas).to_have_css("opacity","1")
+                    require(canvas.evaluate("(c)=>Number(c.dataset.earthFrame)>0 && c.width>0 && c.height>0"),"no rendered globe frame")
+                    screenshot(page,label+"-globe")
+                    page.locator("#earth").count()
+                    page.locator('[data-lens="earth"]').click()
+                    expect(canvas).to_have_count(1)
+                    motion=page.locator("[data-earth-motion]")
+                    motion.click()
+                    expect(motion).to_have_text("Pause Earth motion")
+                    page.wait_for_function("Number(document.querySelector('canvas[data-earth-globe]').dataset.earthFrame)>1")
+                    motion.click()
+                    expect(motion).to_have_text("Play Earth motion")
+                    a=canvas.get_attribute("data-earth-frame")
+                    page.wait_for_timeout(300)
+                    require(canvas.get_attribute("data-earth-frame")==a,"paused globe still rendering")
+                    page.locator("#geography").click()
+                    expect(page.locator("#zoom-level")).to_have_text("150%")
+                    page.locator("#zoom-reset").click()
+                    expect(page.locator("#zoom-level")).to_have_text("100%")
+                    require(page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),"page horizontal overflow")
+                    require(not errors,"page errors: "+str(errors))
+                    require(not failed,"HTTP errors: "+str(failed))
+                    require(not external,"external requests: "+str(external))
+                check(label+" navigation / WebGL / persistence / motion / layout",exercise)
+                try:
+                    screenshot(page,label+"-final")
+                except Exception:
+                    pass
+                context.close()
+            context=browser.new_context(viewport={"width":390,"height":844},reduced_motion="reduce")
+            context.route("**/*",lambda route:route.continue_() if route.request.url.startswith(origin+"/") else route.abort())
+            page=context.new_page()
+            def fallback():
+                page.add_init_script("const g=HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl'?null:g.call(this,t,...a)};")
+                page.goto(origin+"/explore/")
+                page.locator("#globe").click()
+                expect(page.locator("#globe-status")).to_contain_text("fallback",timeout=15000)
+                expect(page.locator(".earth-poster")).to_be_visible()
+                screenshot(page,"390x844-forced-fallback")
+            check("forced WebGL unavailable",fallback)
+            context.close()
+            browser.close()
+    finally:
+        server.shutdown();server.server_close()
+if __name__=="__main__":
+    try: main()
+    except Exception as exc:
+        receipt["checks"].append({"name":"harness","status":"FAIL","detail":str(exc)})
+    finally:
+        receipt["result"]="PASS" if receipt["checks"] and all(x["status"]=="PASS" for x in receipt["checks"]) else "FAIL"
+        (OUT/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+        print(json.dumps(receipt,indent=2))
+    raise SystemExit(receipt["result"]!="PASS")

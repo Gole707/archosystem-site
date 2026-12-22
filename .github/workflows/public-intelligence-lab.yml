@@ -1,0 +1,34 @@
+name: Public Intelligence Lab browser qualification
+on:
+  push:
+    branches: ['web3/public-intelligence-lab']
+permissions:
+  contents: read
+concurrency:
+  group: archo-public-lab
+  cancel-in-progress: true
+jobs:
+  qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare browser
+        run: |
+          python3 -m venv /tmp/archo-qa-venv
+          /tmp/archo-qa-venv/bin/pip install playwright==1.51.0
+          /tmp/archo-qa-venv/bin/python -m playwright install --with-deps chromium
+      - name: Qualify exact checkout
+        run: |
+          python3 explore/validate.py
+          /tmp/archo-qa-venv/bin/python explore/qa/browser.py
+      - name: Retain review evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: archo-public-lab-${{ github.sha }}
+          path: explore/qa-output/
+          if-no-files-found: warn
+          retention-days: 14
