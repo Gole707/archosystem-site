@@ -1,0 +1,954 @@
+{
+  "schema_version": 1,
+  "authority": "IUPAC",
+  "reference": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+  "reference_release": "2022-05-04",
+  "reuse": "Independently transcribed factual names, symbols and atomic numbers; original Archo grid; no source artwork, atomic weights, properties or source text copied.",
+  "review": "Author transcription; independent comparison pending",
+  "elements": [
+    {
+      "id": "element.001",
+      "number": 1,
+      "symbol": "H",
+      "name": "Hydrogen",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "id": "element.002",
+      "number": 2,
+      "symbol": "He",
+      "name": "Helium",
+      "row": 1,
+      "column": 18
+    },
+    {
+      "id": "element.003",
+      "number": 3,
+      "symbol": "Li",
+      "name": "Lithium",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "id": "element.004",
+      "number": 4,
+      "symbol": "Be",
+      "name": "Beryllium",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "id": "element.005",
+      "number": 5,
+      "symbol": "B",
+      "name": "Boron",
+      "row": 2,
+      "column": 13
+    },
+    {
+      "id": "element.006",
+      "number": 6,
+      "symbol": "C",
+      "name": "Carbon",
+      "row": 2,
+      "column": 14
+    },
+    {
+      "id": "element.007",
+      "number": 7,
+      "symbol": "N",
+      "name": "Nitrogen",
+      "row": 2,
+      "column": 15
+    },
+    {
+      "id": "element.008",
+      "number": 8,
+      "symbol": "O",
+      "name": "Oxygen",
+      "row": 2,
+      "column": 16
+    },
+    {
+      "id": "element.009",
+      "number": 9,
+      "symbol": "F",
+      "name": "Fluorine",
+      "row": 2,
+      "column": 17
+    },
+    {
+      "id": "element.010",
+      "number": 10,
+      "symbol": "Ne",
+      "name": "Neon",
+      "row": 2,
+      "column": 18
+    },
+    {
+      "id": "element.011",
+      "number": 11,
+      "symbol": "Na",
+      "name": "Sodium",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "id": "element.012",
+      "number": 12,
+      "symbol": "Mg",
+      "name": "Magnesium",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "id": "element.013",
+      "number": 13,
+      "symbol": "Al",
+      "name": "Aluminium",
+      "row": 3,
+      "column": 13
+    },
+    {
+      "id": "element.014",
+      "number": 14,
+      "symbol": "Si",
+      "name": "Silicon",
+      "row": 3,
+      "column": 14
+    },
+    {
+      "id": "element.015",
+      "number": 15,
+      "symbol": "P",
+      "name": "Phosphorus",
+      "row": 3,
+      "column": 15
+    },
+    {
+      "id": "element.016",
+      "number": 16,
+      "symbol": "S",
+      "name": "Sulfur",
+      "row": 3,
+      "column": 16
+    },
+    {
+      "id": "element.017",
+      "number": 17,
+      "symbol": "Cl",
+      "name": "Chlorine",
+      "row": 3,
+      "column": 17
+    },
+    {
+      "id": "element.018",
+      "number": 18,
+      "symbol": "Ar",
+      "name": "Argon",
+      "row": 3,
+      "column": 18
+    },
+    {
+      "id": "element.019",
+      "number": 19,
+      "symbol": "K",
+      "name": "Potassium",
+      "row": 4,
+      "column": 1
+    },
+    {
+      "id": "element.020",
+      "number": 20,
+      "symbol": "Ca",
+      "name": "Calcium",
+      "row": 4,
+      "column": 2
+    },
+    {
+      "id": "element.021",
+      "number": 21,
+      "symbol": "Sc",
+      "name": "Scandium",
+      "row": 4,
+      "column": 3
+    },
+    {
+      "id": "element.022",
+      "number": 22,
+      "symbol": "Ti",
+      "name": "Titanium",
+      "row": 4,
+      "column": 4
+    },
+    {
+      "id": "element.023",
+      "number": 23,
+      "symbol": "V",
+      "name": "Vanadium",
+      "row": 4,
+      "column": 5
+    },
+    {
+      "id": "element.024",
+      "number": 24,
+      "symbol": "Cr",
+      "name": "Chromium",
+      "row": 4,
+      "column": 6
+    },
+    {
+      "id": "element.025",
+      "number": 25,
+      "symbol": "Mn",
+      "name": "Manganese",
+      "row": 4,
+      "column": 7
+    },
+    {
+      "id": "element.026",
+      "number": 26,
+      "symbol": "Fe",
+      "name": "Iron",
+      "row": 4,
+      "column": 8
+    },
+    {
+      "id": "element.027",
+      "number": 27,
+      "symbol": "Co",
+      "name": "Cobalt",
+      "row": 4,
+      "column": 9
+    },
+    {
+      "id": "element.028",
+      "number": 28,
+      "symbol": "Ni",
+      "name": "Nickel",
+      "row": 4,
+      "column": 10
+    },
+    {
+      "id": "element.029",
+      "number": 29,
+      "symbol": "Cu",
+      "name": "Copper",
+      "row": 4,
+      "column": 11
+    },
+    {
+      "id": "element.030",
+      "number": 30,
+      "symbol": "Zn",
+      "name": "Zinc",
+      "row": 4,
+      "column": 12
+    },
+    {
+      "id": "element.031",
+      "number": 31,
+      "symbol": "Ga",
+      "name": "Gallium",
+      "row": 4,
+      "column": 13
+    },
+    {
+      "id": "element.032",
+      "number": 32,
+      "symbol": "Ge",
+      "name": "Germanium",
+      "row": 4,
+      "column": 14
+    },
+    {
+      "id": "element.033",
+      "number": 33,
+      "symbol": "As",
+      "name": "Arsenic",
+      "row": 4,
+      "column": 15
+    },
+    {
+      "id": "element.034",
+      "number": 34,
+      "symbol": "Se",
+      "name": "Selenium",
+      "row": 4,
+      "column": 16
+    },
+    {
+      "id": "element.035",
+      "number": 35,
+      "symbol": "Br",
+      "name": "Bromine",
+      "row": 4,
+      "column": 17
+    },
+    {
+      "id": "element.036",
+      "number": 36,
+      "symbol": "Kr",
+      "name": "Krypton",
+      "row": 4,
+      "column": 18
+    },
+    {
+      "id": "element.037",
+      "number": 37,
+      "symbol": "Rb",
+      "name": "Rubidium",
+      "row": 5,
+      "column": 1
+    },
+    {
+      "id": "element.038",
+      "number": 38,
+      "symbol": "Sr",
+      "name": "Strontium",
+      "row": 5,
+      "column": 2
+    },
+    {
+      "id": "element.039",
+      "number": 39,
+      "symbol": "Y",
+      "name": "Yttrium",
+      "row": 5,
+      "column": 3
+    },
+    {
+      "id": "element.040",
+      "number": 40,
+      "symbol": "Zr",
+      "name": "Zirconium",
+      "row": 5,
+      "column": 4
+    },
+    {
+      "id": "element.041",
+      "number": 41,
+      "symbol": "Nb",
+      "name": "Niobium",
+      "row": 5,
+      "column": 5
+    },
+    {
+      "id": "element.042",
+      "number": 42,
+      "symbol": "Mo",
+      "name": "Molybdenum",
+      "row": 5,
+      "column": 6
+    },
+    {
+      "id": "element.043",
+      "number": 43,
+      "symbol": "Tc",
+      "name": "Technetium",
+      "row": 5,
+      "column": 7
+    },
+    {
+      "id": "element.044",
+      "number": 44,
+      "symbol": "Ru",
+      "name": "Ruthenium",
+      "row": 5,
+      "column": 8
+    },
+    {
+      "id": "element.045",
+      "number": 45,
+      "symbol": "Rh",
+      "name": "Rhodium",
+      "row": 5,
+      "column": 9
+    },
+    {
+      "id": "element.046",
+      "number": 46,
+      "symbol": "Pd",
+      "name": "Palladium",
+      "row": 5,
+      "column": 10
+    },
+    {
+      "id": "element.047",
+      "number": 47,
+      "symbol": "Ag",
+      "name": "Silver",
+      "row": 5,
+      "column": 11
+    },
+    {
+      "id": "element.048",
+      "number": 48,
+      "symbol": "Cd",
+      "name": "Cadmium",
+      "row": 5,
+      "column": 12
+    },
+    {
+      "id": "element.049",
+      "number": 49,
+      "symbol": "In",
+      "name": "Indium",
+      "row": 5,
+      "column": 13
+    },
+    {
+      "id": "element.050",
+      "number": 50,
+      "symbol": "Sn",
+      "name": "Tin",
+      "row": 5,
+      "column": 14
+    },
+    {
+      "id": "element.051",
+      "number": 51,
+      "symbol": "Sb",
+      "name": "Antimony",
+      "row": 5,
+      "column": 15
+    },
+    {
+      "id": "element.052",
+      "number": 52,
+      "symbol": "Te",
+      "name": "Tellurium",
+      "row": 5,
+      "column": 16
+    },
+    {
+      "id": "element.053",
+      "number": 53,
+      "symbol": "I",
+      "name": "Iodine",
+      "row": 5,
+      "column": 17
+    },
+    {
+      "id": "element.054",
+      "number": 54,
+      "symbol": "Xe",
+      "name": "Xenon",
+      "row": 5,
+      "column": 18
+    },
+    {
+      "id": "element.055",
+      "number": 55,
+      "symbol": "Cs",
+      "name": "Caesium",
+      "row": 6,
+      "column": 1
+    },
+    {
+      "id": "element.056",
+      "number": 56,
+      "symbol": "Ba",
+      "name": "Barium",
+      "row": 6,
+      "column": 2
+    },
+    {
+      "id": "element.057",
+      "number": 57,
+      "symbol": "La",
+      "name": "Lanthanum",
+      "row": 8,
+      "column": 4
+    },
+    {
+      "id": "element.058",
+      "number": 58,
+      "symbol": "Ce",
+      "name": "Cerium",
+      "row": 8,
+      "column": 5
+    },
+    {
+      "id": "element.059",
+      "number": 59,
+      "symbol": "Pr",
+      "name": "Praseodymium",
+      "row": 8,
+      "column": 6
+    },
+    {
+      "id": "element.060",
+      "number": 60,
+      "symbol": "Nd",
+      "name": "Neodymium",
+      "row": 8,
+      "column": 7
+    },
+    {
+      "id": "element.061",
+      "number": 61,
+      "symbol": "Pm",
+      "name": "Promethium",
+      "row": 8,
+      "column": 8
+    },
+    {
+      "id": "element.062",
+      "number": 62,
+      "symbol": "Sm",
+      "name": "Samarium",
+      "row": 8,
+      "column": 9
+    },
+    {
+      "id": "element.063",
+      "number": 63,
+      "symbol": "Eu",
+      "name": "Europium",
+      "row": 8,
+      "column": 10
+    },
+    {
+      "id": "element.064",
+      "number": 64,
+      "symbol": "Gd",
+      "name": "Gadolinium",
+      "row": 8,
+      "column": 11
+    },
+    {
+      "id": "element.065",
+      "number": 65,
+      "symbol": "Tb",
+      "name": "Terbium",
+      "row": 8,
+      "column": 12
+    },
+    {
+      "id": "element.066",
+      "number": 66,
+      "symbol": "Dy",
+      "name": "Dysprosium",
+      "row": 8,
+      "column": 13
+    },
+    {
+      "id": "element.067",
+      "number": 67,
+      "symbol": "Ho",
+      "name": "Holmium",
+      "row": 8,
+      "column": 14
+    },
+    {
+      "id": "element.068",
+      "number": 68,
+      "symbol": "Er",
+      "name": "Erbium",
+      "row": 8,
+      "column": 15
+    },
+    {
+      "id": "element.069",
+      "number": 69,
+      "symbol": "Tm",
+      "name": "Thulium",
+      "row": 8,
+      "column": 16
+    },
+    {
+      "id": "element.070",
+      "number": 70,
+      "symbol": "Yb",
+      "name": "Ytterbium",
+      "row": 8,
+      "column": 17
+    },
+    {
+      "id": "element.071",
+      "number": 71,
+      "symbol": "Lu",
+      "name": "Lutetium",
+      "row": 8,
+      "column": 18
+    },
+    {
+      "id": "element.072",
+      "number": 72,
+      "symbol": "Hf",
+      "name": "Hafnium",
+      "row": 6,
+      "column": 4
+    },
+    {
+      "id": "element.073",
+      "number": 73,
+      "symbol": "Ta",
+      "name": "Tantalum",
+      "row": 6,
+      "column": 5
+    },
+    {
+      "id": "element.074",
+      "number": 74,
+      "symbol": "W",
+      "name": "Tungsten",
+      "row": 6,
+      "column": 6
+    },
+    {
+      "id": "element.075",
+      "number": 75,
+      "symbol": "Re",
+      "name": "Rhenium",
+      "row": 6,
+      "column": 7
+    },
+    {
+      "id": "element.076",
+      "number": 76,
+      "symbol": "Os",
+      "name": "Osmium",
+      "row": 6,
+      "column": 8
+    },
+    {
+      "id": "element.077",
+      "number": 77,
+      "symbol": "Ir",
+      "name": "Iridium",
+      "row": 6,
+      "column": 9
+    },
+    {
+      "id": "element.078",
+      "number": 78,
+      "symbol": "Pt",
+      "name": "Platinum",
+      "row": 6,
+      "column": 10
+    },
+    {
+      "id": "element.079",
+      "number": 79,
+      "symbol": "Au",
+      "name": "Gold",
+      "row": 6,
+      "column": 11
+    },
+    {
+      "id": "element.080",
+      "number": 80,
+      "symbol": "Hg",
+      "name": "Mercury",
+      "row": 6,
+      "column": 12
+    },
+    {
+      "id": "element.081",
+      "number": 81,
+      "symbol": "Tl",
+      "name": "Thallium",
+      "row": 6,
+      "column": 13
+    },
+    {
+      "id": "element.082",
+      "number": 82,
+      "symbol": "Pb",
+      "name": "Lead",
+      "row": 6,
+      "column": 14
+    },
+    {
+      "id": "element.083",
+      "number": 83,
+      "symbol": "Bi",
+      "name": "Bismuth",
+      "row": 6,
+      "column": 15
+    },
+    {
+      "id": "element.084",
+      "number": 84,
+      "symbol": "Po",
+      "name": "Polonium",
+      "row": 6,
+      "column": 16
+    },
+    {
+      "id": "element.085",
+      "number": 85,
+      "symbol": "At",
+      "name": "Astatine",
+      "row": 6,
+      "column": 17
+    },
+    {
+      "id": "element.086",
+      "number": 86,
+      "symbol": "Rn",
+      "name": "Radon",
+      "row": 6,
+      "column": 18
+    },
+    {
+      "id": "element.087",
+      "number": 87,
+      "symbol": "Fr",
+      "name": "Francium",
+      "row": 7,
+      "column": 1
+    },
+    {
+      "id": "element.088",
+      "number": 88,
+      "symbol": "Ra",
+      "name": "Radium",
+      "row": 7,
+      "column": 2
+    },
+    {
+      "id": "element.089",
+      "number": 89,
+      "symbol": "Ac",
+      "name": "Actinium",
+      "row": 9,
+      "column": 4
+    },
+    {
+      "id": "element.090",
+      "number": 90,
+      "symbol": "Th",
+      "name": "Thorium",
+      "row": 9,
+      "column": 5
+    },
+    {
+      "id": "element.091",
+      "number": 91,
+      "symbol": "Pa",
+      "name": "Protactinium",
+      "row": 9,
+      "column": 6
+    },
+    {
+      "id": "element.092",
+      "number": 92,
+      "symbol": "U",
+      "name": "Uranium",
+      "row": 9,
+      "column": 7
+    },
+    {
+      "id": "element.093",
+      "number": 93,
+      "symbol": "Np",
+      "name": "Neptunium",
+      "row": 9,
+      "column": 8
+    },
+    {
+      "id": "element.094",
+      "number": 94,
+      "symbol": "Pu",
+      "name": "Plutonium",
+      "row": 9,
+      "column": 9
+    },
+    {
+      "id": "element.095",
+      "number": 95,
+      "symbol": "Am",
+      "name": "Americium",
+      "row": 9,
+      "column": 10
+    },
+    {
+      "id": "element.096",
+      "number": 96,
+      "symbol": "Cm",
+      "name": "Curium",
+      "row": 9,
+      "column": 11
+    },
+    {
+      "id": "element.097",
+      "number": 97,
+      "symbol": "Bk",
+      "name": "Berkelium",
+      "row": 9,
+      "column": 12
+    },
+    {
+      "id": "element.098",
+      "number": 98,
+      "symbol": "Cf",
+      "name": "Californium",
+      "row": 9,
+      "column": 13
+    },
+    {
+      "id": "element.099",
+      "number": 99,
+      "symbol": "Es",
+      "name": "Einsteinium",
+      "row": 9,
+      "column": 14
+    },
+    {
+      "id": "element.100",
+      "number": 100,
+      "symbol": "Fm",
+      "name": "Fermium",
+      "row": 9,
+      "column": 15
+    },
+    {
+      "id": "element.101",
+      "number": 101,
+      "symbol": "Md",
+      "name": "Mendelevium",
+      "row": 9,
+      "column": 16
+    },
+    {
+      "id": "element.102",
+      "number": 102,
+      "symbol": "No",
+      "name": "Nobelium",
+      "row": 9,
+      "column": 17
+    },
+    {
+      "id": "element.103",
+      "number": 103,
+      "symbol": "Lr",
+      "name": "Lawrencium",
+      "row": 9,
+      "column": 18
+    },
+    {
+      "id": "element.104",
+      "number": 104,
+      "symbol": "Rf",
+      "name": "Rutherfordium",
+      "row": 7,
+      "column": 4
+    },
+    {
+      "id": "element.105",
+      "number": 105,
+      "symbol": "Db",
+      "name": "Dubnium",
+      "row": 7,
+      "column": 5
+    },
+    {
+      "id": "element.106",
+      "number": 106,
+      "symbol": "Sg",
+      "name": "Seaborgium",
+      "row": 7,
+      "column": 6
+    },
+    {
+      "id": "element.107",
+      "number": 107,
+      "symbol": "Bh",
+      "name": "Bohrium",
+      "row": 7,
+      "column": 7
+    },
+    {
+      "id": "element.108",
+      "number": 108,
+      "symbol": "Hs",
+      "name": "Hassium",
+      "row": 7,
+      "column": 8
+    },
+    {
+      "id": "element.109",
+      "number": 109,
+      "symbol": "Mt",
+      "name": "Meitnerium",
+      "row": 7,
+      "column": 9
+    },
+    {
+      "id": "element.110",
+      "number": 110,
+      "symbol": "Ds",
+      "name": "Darmstadtium",
+      "row": 7,
+      "column": 10
+    },
+    {
+      "id": "element.111",
+      "number": 111,
+      "symbol": "Rg",
+      "name": "Roentgenium",
+      "row": 7,
+      "column": 11
+    },
+    {
+      "id": "element.112",
+      "number": 112,
+      "symbol": "Cn",
+      "name": "Copernicium",
+      "row": 7,
+      "column": 12
+    },
+    {
+      "id": "element.113",
+      "number": 113,
+      "symbol": "Nh",
+      "name": "Nihonium",
+      "row": 7,
+      "column": 13
+    },
+    {
+      "id": "element.114",
+      "number": 114,
+      "symbol": "Fl",
+      "name": "Flerovium",
+      "row": 7,
+      "column": 14
+    },
+    {
+      "id": "element.115",
+      "number": 115,
+      "symbol": "Mc",
+      "name": "Moscovium",
+      "row": 7,
+      "column": 15
+    },
+    {
+      "id": "element.116",
+      "number": 116,
+      "symbol": "Lv",
+      "name": "Livermorium",
+      "row": 7,
+      "column": 16
+    },
+    {
+      "id": "element.117",
+      "number": 117,
+      "symbol": "Ts",
+      "name": "Tennessine",
+      "row": 7,
+      "column": 17
+    },
+    {
+      "id": "element.118",
+      "number": 118,
+      "symbol": "Og",
+      "name": "Oganesson",
+      "row": 7,
+      "column": 18
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "origin": {
+    "commit": "39d7abeb22da571a3488eb06cfeab74ca2b460c7",
+    "path": "explore/data/matter.json"
+  },
+  "classification": "Educational class relationships only; no supplier, facility, specification, capacity or demand claims.",
+  "nodes": [
+    {
+      "id": "fe.natural_source",
+      "type": "natural_source",
+      "label": "Iron-bearing feedstock or recovered steel"
+    },
+    {
+      "id": "fe.transformation",
+      "type": "transformation",
+      "label": "Iron-based alloy production and processing"
+    },
+    {
+      "id": "fe.component",
+      "type": "component",
+      "label": "Specified steel section or reinforcement"
+    },
+    {
+      "id": "fe.infrastructure",
+      "type": "infrastructure",
+      "label": "Structures and civil works"
+    },
+    {
+      "id": "si.natural_source",
+      "type": "natural_source",
+      "label": "Silica-rich raw material"
+    },
+    {
+      "id": "si.transformation",
+      "type": "transformation",
+      "label": "Glassmaking and forming"
+    },
+    {
+      "id": "si.component",
+      "type": "component",
+      "label": "Specified glass product"
+    },
+    {
+      "id": "si.infrastructure",
+      "type": "infrastructure",
+      "label": "Buildings and industrial equipment"
+    },
+    {
+      "id": "ca.natural_source",
+      "type": "natural_source",
+      "label": "Calcium-bearing raw material"
+    },
+    {
+      "id": "ca.transformation",
+      "type": "transformation",
+      "label": "Clinker production and cement manufacture"
+    },
+    {
+      "id": "ca.component",
+      "type": "component",
+      "label": "Cement as a constituent of concrete"
+    },
+    {
+      "id": "ca.infrastructure",
+      "type": "infrastructure",
+      "label": "Water and civil infrastructure"
+    },
+    {
+      "id": "cu.natural_source",
+      "type": "natural_source",
+      "label": "Ore processing or recovered copper"
+    },
+    {
+      "id": "cu.transformation",
+      "type": "transformation",
+      "label": "Refining and component manufacture"
+    },
+    {
+      "id": "cu.component",
+      "type": "component",
+      "label": "Transformer winding and qualified equipment"
+    },
+    {
+      "id": "cu.infrastructure",
+      "type": "infrastructure",
+      "label": "Delivery, installation and testing in a power system"
+    }
+  ],
+  "edges": [
+    {
+      "id": "fe.relationship.1",
+      "from": "element.026",
+      "to": "fe.natural_source",
+      "type": "associated_feedstock",
+      "evidence_id": "fe.evidence.1"
+    },
+    {
+      "id": "fe.relationship.2",
+      "from": "fe.natural_source",
+      "to": "fe.transformation",
+      "type": "processed_through",
+      "evidence_id": "fe.evidence.2"
+    },
+    {
+      "id": "fe.relationship.3",
+      "from": "fe.transformation",
+      "to": "fe.component",
+      "type": "forms_or_contributes_to",
+      "evidence_id": "fe.evidence.3"
+    },
+    {
+      "id": "fe.relationship.4",
+      "from": "fe.component",
+      "to": "fe.infrastructure",
+      "type": "used_in",
+      "evidence_id": "fe.evidence.4"
+    },
+    {
+      "id": "si.relationship.1",
+      "from": "element.014",
+      "to": "si.natural_source",
+      "type": "associated_feedstock",
+      "evidence_id": "si.evidence.1"
+    },
+    {
+      "id": "si.relationship.2",
+      "from": "si.natural_source",
+      "to": "si.transformation",
+      "type": "processed_through",
+      "evidence_id": "si.evidence.2"
+    },
+    {
+      "id": "si.relationship.3",
+      "from": "si.transformation",
+      "to": "si.component",
+      "type": "forms_or_contributes_to",
+      "evidence_id": "si.evidence.3"
+    },
+    {
+      "id": "si.relationship.4",
+      "from": "si.component",
+      "to": "si.infrastructure",
+      "type": "used_in",
+      "evidence_id": "si.evidence.4"
+    },
+    {
+      "id": "ca.relationship.1",
+      "from": "element.020",
+      "to": "ca.natural_source",
+      "type": "associated_feedstock",
+      "evidence_id": "ca.evidence.1"
+    },
+    {
+      "id": "ca.relationship.2",
+      "from": "ca.natural_source",
+      "to": "ca.transformation",
+      "type": "processed_through",
+      "evidence_id": "ca.evidence.2"
+    },
+    {
+      "id": "ca.relationship.3",
+      "from": "ca.transformation",
+      "to": "ca.component",
+      "type": "forms_or_contributes_to",
+      "evidence_id": "ca.evidence.3"
+    },
+    {
+      "id": "ca.relationship.4",
+      "from": "ca.component",
+      "to": "ca.infrastructure",
+      "type": "used_in",
+      "evidence_id": "ca.evidence.4"
+    },
+    {
+      "id": "cu.relationship.1",
+      "from": "element.029",
+      "to": "cu.natural_source",
+      "type": "associated_feedstock",
+      "evidence_id": "cu.evidence.1"
+    },
+    {
+      "id": "cu.relationship.2",
+      "from": "cu.natural_source",
+      "to": "cu.transformation",
+      "type": "processed_through",
+      "evidence_id": "cu.evidence.2"
+    },
+    {
+      "id": "cu.relationship.3",
+      "from": "cu.transformation",
+      "to": "cu.component",
+      "type": "forms_or_contributes_to",
+      "evidence_id": "cu.evidence.3"
+    },
+    {
+      "id": "cu.relationship.4",
+      "from": "cu.component",
+      "to": "cu.infrastructure",
+      "type": "used_in",
+      "evidence_id": "cu.evidence.4"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "fe.evidence.1",
+      "classification": "general_material_knowledge",
+      "source_basis": [
+        "https://periodic-table.rsc.org/element/26/iron"
+      ],
+      "interpretation": "The Royal Society of Chemistry identifies iron as element 26 and describes carbon steel as an alloy based on iron with carbon and other elements. This is general material knowledge. A specific part requires a material specification and its own evidence. Checked 30 October 2026.",
+      "review": "author_candidate; edge-specific primary-source review pending"
+    },
+    {
+      "id": "fe.evidence.2",
+      "classification": "general_material_knowledge",
+      "source_basis": [
+        "https://periodic-table.rsc.org/element/26/iron"
+      ],
+      "interpretation": "The Royal Society of Chemistry identifies iron as element 26 and describes carbon steel as an alloy based on iron with carbon and other elements. This is general material knowledge. A specific part requires a material specification and its own evidence. Checked 30 October 2026.",
+      "review": "author_candidate; edge-specific primary-source review pending"
+    },
+    {
+      "id": "fe.evidence.3",
+      "classification": "general_material_knowledge",
+      "source_basis": [
+        "https://periodic-table.rsc.org/element/26/iron"
+      ],
+      "interpretation": "The Royal Society of Chemistry identifies iron as element 26 and describes carbon steel as an alloy based on iron with carbon and other elements. This is general material knowledge. A specific part requires a material specification and its own evidence. Checked 30 October 2026.",
+      "review": "author_candidate; edge-specific primary-source review pending"
+    },
+    {
+      "id": "fe.evidence.4",
+      "classification": "general_material_knowledge",
+      "source_basis": [
+        "https://periodic-table.rsc.org/element/26/iron"
+      ],
+      "interpretation": "The Royal Society of Chemistry identifies iron as element 26 and describes carbon steel as an alloy based on iron with carbon and other elements. This is general material knowledge. A specific part requires a material specification and its own evidence. Checked 30 October 2026.",
+      "review": "author_candidate; edge-specific primary-source review pending"
+    },
+    {
+      "id": "si.evidence.1",
+      "classification": "general_material_knowledge",
+      "source_basis": [
+        "https://periodic-table.rsc.org/element/14/silicon"
+      ],
+      "interpretation": "The Royal Society of Chemistry identifies silicon as element 14 and describes silica-rich sand as a principal ingredient in glass manufacture. The connection passes through silicon compounds. Checked 30 October 2026.",
+      "review": "author_candidate; edge-specific primary-source review pending"
+    },
+    {
+      "id": "si.evidence.2",
+      "classification": "general_material_knowledge",
+      "source_basis": [
+        "https://periodic-table.rsc.org/element/14/silicon"
+      ],
+      "interpretation": "The Royal Society of Chemistry identifies silicon as element 14 and describes silica-rich sand as a principal ingredient in glass manufacture. The connection passes through silicon compounds. Checked 30 October 2026.",
+      "review": "author_candidate; edge-specific primary-source review pending"
+    },
+    {
+      "id": "si.evidence.3",
+      "classification": "general_material_knowledge",
+      "source_basis": [
+        "https://periodic-table.rsc.org/element/14/silicon"
+      ],
+      "interpretation": "The Royal Society of Chemistry identifies silicon as element 14 and describes silica-rich sand as a principal ingredient in glass manufacture. The connection passes through silicon compounds. Checked 30 October 2026.",
+      "review": "author_candidate; edge-specific primary-source review pending"
+    },
+    {
+      "id": "si.evidence.4",
+      "classification": "general_material_knowledge",
+      "source_basis": [
+        "https://periodic-table.rsc.org/element/14/silicon"
+      ],
+      "interpretation": "The Royal Society of Chemistry identifies silicon as element 14 and describes silica-rich sand as a principal ingredient in glass manufacture. The connection passes through silicon compounds. Checked 30 October 2026.",
+      "review": "author_candidate; edge-specific primary-source review pending"
+    },
+    {
+      "id": "ca.evidence.1",
+      "classification": "general_material_knowledge",
+      "source_basis": [
+        "https://periodic-table.rsc.org/element/20/Calcium"
+      ],
+      "interpretation": "The Royal Society of Chemistry identifies calcium as element 20 and describes limestone and calcium compounds in construction and cement. This simplified connection does not represent a cement recipe. Checked 30 October 2026.",
+      "review": "author_candidate; edge-specific primary-source review pending"
+    },
+    {
+      "id": "ca.evidence.2",
+      "classification": "general_material_knowledge",
+      "source_basis": [
+        "https://periodic-table.rsc.org/element/20/Calcium"
+      ],
+      "interpretation": "The Royal Society of Chemistry identifies calcium as element 20 and describes limestone and calcium compounds in construction and cement. This simplified connection does not represent a cement recipe. Checked 30 October 2026.",
+      "review": "author_candidate; edge-specific primary-source review pending"
+    },
+    {
+      "id": "ca.evidence.3",
+      "classification": "general_material_knowledge",
+      "source_basis": [
+        "https://periodic-table.rsc.org/element/20/Calcium"
+      ],
+      "interpretation": "The Royal Society of Chemistry identifies calcium as element 20 and describes limestone and calcium compounds in construction and cement. This simplified connection does not represent a cement recipe. Checked 30 October 2026.",
+      "review": "author_candidate; edge-specific primary-source review pending"
+    },
+    {
+      "id": "ca.evidence.4",
+      "classification": "general_material_knowledge",
+      "source_basis": [
+        "https://periodic-table.rsc.org/element/20/Calcium"
+      ],
+      "interpretation": "The Royal Society of Chemistry identifies calcium as element 20 and describes limestone and calcium compounds in construction and cement. This simplified connection does not represent a cement recipe. Checked 30 October 2026.",
+      "review": "author_candidate; edge-specific primary-source review pending"
+    },
+    {
+      "id": "cu.evidence.1",
+      "classification": "general_material_knowledge",
+      "source_basis": [
+        "https://www.usgs.gov/centers/national-minerals-information-center/copper-statistics-and-information/",
+        "https://www.energy.gov/oe/articles/innovative-solutions-grid-equipment-shortages"
+      ],
+      "interpretation": "Representative pathway, not a specific equipment design, supply forecast, or quantified demand estimate. Material availability is not equipment readiness.",
+      "review": "author_candidate; edge-specific primary-source review pending"
+    },
+    {
+      "id": "cu.evidence.2",
+      "classification": "general_material_knowledge",
+      "source_basis": [
+        "https://www.usgs.gov/centers/national-minerals-information-center/copper-statistics-and-information/",
+        "https://www.energy.gov/oe/articles/innovative-solutions-grid-equipment-shortages"
+      ],
+      "interpretation": "Representative pathway, not a specific equipment design, supply forecast, or quantified demand estimate. Material availability is not equipment readiness.",
+      "review": "author_candidate; edge-specific primary-source review pending"
+    },
+    {
+      "id": "cu.evidence.3",
+      "classification": "general_material_knowledge",
+      "source_basis": [
+        "https://www.usgs.gov/centers/national-minerals-information-center/copper-statistics-and-information/",
+        "https://www.energy.gov/oe/articles/innovative-solutions-grid-equipment-shortages"
+      ],
+      "interpretation": "Representative pathway, not a specific equipment design, supply forecast, or quantified demand estimate. Material availability is not equipment readiness.",
+      "review": "author_candidate; edge-specific primary-source review pending"
+    },
+    {
+      "id": "cu.evidence.4",
+      "classification": "general_material_knowledge",
+      "source_basis": [
+        "https://www.usgs.gov/centers/national-minerals-information-center/copper-statistics-and-information/",
+        "https://www.energy.gov/oe/articles/innovative-solutions-grid-equipment-shortages"
+      ],
+      "interpretation": "Representative pathway, not a specific equipment design, supply forecast, or quantified demand estimate. Material availability is not equipment readiness.",
+      "review": "author_candidate; edge-specific primary-source review pending"
+    }
+  ],
+  "journeys": [
+    {
+      "element_id": "element.026",
+      "path": [
+        "fe.relationship.1",
+        "fe.relationship.2",
+        "fe.relationship.3",
+        "fe.relationship.4"
+      ]
+    },
+    {
+      "element_id": "element.014",
+      "path": [
+        "si.relationship.1",
+        "si.relationship.2",
+        "si.relationship.3",
+        "si.relationship.4"
+      ]
+    },
+    {
+      "element_id": "element.020",
+      "path": [
+        "ca.relationship.1",
+        "ca.relationship.2",
+        "ca.relationship.3",
+        "ca.relationship.4"
+      ]
+    },
+    {
+      "element_id": "element.029",
+      "path": [
+        "cu.relationship.1",
+        "cu.relationship.2",
+        "cu.relationship.3",
+        "cu.relationship.4"
+      ]
+    }
+  ]
+}

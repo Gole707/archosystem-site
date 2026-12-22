@@ -44,3 +44,6 @@ All further development is governed by [ARCHO-Q01](quality/ARCHO-Q01.md). The ne
 
 ## R03D public Matter recovery
 Four selected element journeys: Fe, Si, Ca from the existing public intelligence source, and Cu from the existing public magazine article. Original public material artwork reused. Four-stage explanatory pathways are newly authored educational summaries, not specifications or supply/demand models. No private Copper scenario data, Archopedia code, or manuscript copied. Shared Earth state stays unchanged; evidence opens locally and sources are linked. Full periodic table, broader source clearance and human review remain open. QA extended under ARCHO-Q01.
+
+## R03D.2 elemental identities and relationship graph
+118 independently transcribed factual elemental identities (IUPAC 2022 reference), original scrollable grid and accessible selector. Four existing journeys rendered from typed edges, with sixteen separate evidence records carrying inherited pathway-level source references and explicit pending edge-specific review. No detailed properties or unsupported journeys. Structural validator and browser suite extended. No private imports. Independent transcription, scientific and public-experience review remain open.
