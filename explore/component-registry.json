@@ -21,6 +21,13 @@
       "type": "existing-public-route",
       "path": "intelligence/demo/index.html",
       "status": "existing-public-use"
+    },
+    {
+      "id": "geographic-capture",
+      "type": "existing-public-asset",
+      "path": "assets/actual-map-20261017.png",
+      "status": "existing-public-use",
+      "truth": "dated-application-capture-not-live-map"
     }
   ],
   "approved_imports": []
