@@ -38,3 +38,6 @@ Country totals from a pinned DataHub redistribution of World Bank WDI SP.POP.TOT
 
 ## R03C.1 reference review candidate
 QA05 passed 11 groups, but actual population-state mobile capture exceeded the viewport. Corrected intrinsic select/grid sizing and added in-state overflow tests. Separate UN and WDI presentation, optional focus at the Natural Earth label point (not population centroid), same-tab country layer restoration. Review dispositions for all fifteen exclusions and official density/UN source references in data/population-reference-review.json. No new country values admitted; direct authority data and territorial scope remain release gates. Corrective browser run pending.
+
+## Public experience quality
+All further development is governed by [ARCHO-Q01](quality/ARCHO-Q01.md). The next consolidated reference review covers Earth, People and Matter. Automated pass does not authorize public release.

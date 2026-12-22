@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "ARCHO-Q01",
+  "status": "development-charter",
+  "owner_direction": "public experience represents entire system; next-level quality and content; product, grants and relationships",
+  "review_target": "Earth, People & Matter",
+  "baseline": {
+    "commit": "4805bdef475c4400caf5cdafc9af4c0a9ce58503",
+    "run": 50959873168,
+    "groups_passed": 12,
+    "groups_total": 12,
+    "artifact_id": 17505352705,
+    "artifact_sha256": "efc0b1c553d5454287ca9eda25a8ea4deaf8a9ee48281c6ad4fd4a1c43e8b9ed"
+  },
+  "gates": [
+    {
+      "id": "Q01",
+      "dimension": "Visual identity",
+      "standard": "Cohesive typography, deliberate hierarchy, original or licensed imagery; distinguish concept art from operating assets.",
+      "evidence": "Desktop/mobile screenshots and owner review",
+      "status": "review_required"
+    },
+    {
+      "id": "Q02",
+      "dimension": "Scientific integrity",
+      "standard": "Every quantitative claim has authority, definition, units, date, geography, limitations; distinguish estimates, projections and scenarios.",
+      "evidence": "Source register and independent reconciliation",
+      "status": "review_required"
+    },
+    {
+      "id": "Q03",
+      "dimension": "Functional depth",
+      "standard": "At least one end-to-end useful journey per exposed capability; no simulated operation described as live.",
+      "evidence": "Browser receipts and task walkthrough",
+      "status": "review_required"
+    },
+    {
+      "id": "Q04",
+      "dimension": "Content quality",
+      "standard": "Original explanatory content connects Earth, people, matter, systems and technology; editorial review and references.",
+      "evidence": "Content review and source audit",
+      "status": "review_required"
+    },
+    {
+      "id": "Q05",
+      "dimension": "Usability and accessibility",
+      "standard": "Keyboard operation, visible focus, reduced motion, readable layouts, no overflow in active states; physical device and accessibility review.",
+      "evidence": "Browser matrix and manual audit",
+      "status": "review_required"
+    },
+    {
+      "id": "Q06",
+      "dimension": "Performance and resilience",
+      "standard": "Measure loading and interaction on defined devices/networks; graceful fallback; no unnecessary AI calls.",
+      "evidence": "Performance receipts; targets set before release",
+      "status": "review_required"
+    },
+    {
+      "id": "Q07",
+      "dimension": "Institutional credibility",
+      "standard": "Clearly mark research, prototypes, validated capability and actual availability; preserve contact and partnership routes; no unsupported grant or product claims.",
+      "evidence": "Claims review and representative visitor walkthrough",
+      "status": "review_required"
+    },
+    {
+      "id": "Q08",
+      "dimension": "System continuity",
+      "standard": "Shared state and contracts, no duplicate owners; public-safe data only; preserve publication and company routes.",
+      "evidence": "Architecture and dependency review",
+      "status": "review_required"
+    },
+    {
+      "id": "Q09",
+      "dimension": "Release evidence",
+      "standard": "Exact revision, passing tests, actual screenshot review, rights/privacy/security checks and explicit owner authorization before production.",
+      "evidence": "Immutable evidence manifest and signed-off release decision",
+      "status": "review_required"
+    }
+  ],
+  "production_authorized": false
+}
