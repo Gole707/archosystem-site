@@ -23,3 +23,6 @@ Persistent viewport with existing cinematic artwork and dated geographic capture
 
 ## R03A.1 renderer restoration
 The original two textures were recovered from the pinned upstream sources in EARTH_SOURCES.txt and matched the recorded SHA-256. Existing WebGL renderer is mounted on demand, with the existing public cinematic artwork as fallback. This is a historical visualization, not a GIS engine. No deployment or browser acceptance is implied. Cloud rights basis is the upstream MIT distribution and retained notice; source-specific review remains a release gate.
+
+## R03B Earth at a Glance
+Public reference projection from the existing site (pinned source in glance-data.json). Eighteen realm doors and three source-backed reference selections retain the observation viewport. This is not the private desktop implementation. Ocean geometry and regional data layers are not admitted. Realm links open the existing public Systems experience or prepared wastewater demonstration; no cross-page camera persistence is claimed. No private imports. Browser smoke tests extended; human and physical-device acceptance remain separate.

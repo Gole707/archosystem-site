@@ -1,0 +1,133 @@
+{
+  "source_commit": "83bc38f9443582db214829c3890252da2673939e",
+  "source_path": "intelligence-public.js",
+  "population": [
+    {
+      "year": 1950,
+      "population": 2493092848,
+      "kind": "estimate"
+    },
+    {
+      "year": 1970,
+      "population": 3694683794,
+      "kind": "estimate"
+    },
+    {
+      "year": 1990,
+      "population": 5327803110,
+      "kind": "estimate"
+    },
+    {
+      "year": 2010,
+      "population": 7021732148,
+      "kind": "estimate"
+    },
+    {
+      "year": 2023,
+      "population": 8091734930,
+      "kind": "estimate"
+    },
+    {
+      "year": 2026,
+      "population": 8300678395,
+      "kind": "projection"
+    }
+  ],
+  "realms": [
+    {
+      "name": "Dams",
+      "question": "How do stored water, river flow and downstream communities connect?"
+    },
+    {
+      "name": "Drinking Water",
+      "question": "Where does drinking water come from, and how does it reach people?"
+    },
+    {
+      "name": "Hazardous Waste",
+      "question": "How are hazardous materials handled across their lifecycle?"
+    },
+    {
+      "name": "Inland Waterways",
+      "question": "How do navigable waterways connect places, cargo and industry?"
+    },
+    {
+      "name": "Levees",
+      "question": "Which places depend on a levee, and how is it maintained?"
+    },
+    {
+      "name": "Solid Waste",
+      "question": "Where do discarded materials go, and what can be recovered?"
+    },
+    {
+      "name": "Stormwater",
+      "question": "Where does rainfall flow across the built landscape?"
+    },
+    {
+      "name": "Wastewater",
+      "question": "Where does used water go, and what connects a community to its receiving river?"
+    },
+    {
+      "name": "Aviation",
+      "question": "How do airports connect passengers, cargo and regional activity?"
+    },
+    {
+      "name": "Bridges",
+      "question": "What does a bridge connect, and who depends on that crossing?"
+    },
+    {
+      "name": "Ports",
+      "question": "How do ports connect trade, transport and industrial places?"
+    },
+    {
+      "name": "Rail",
+      "question": "How do rail corridors connect people, materials and destinations?"
+    },
+    {
+      "name": "Roads",
+      "question": "How do road networks connect daily life and movement?"
+    },
+    {
+      "name": "Transit",
+      "question": "How do public transport services connect people to opportunity?"
+    },
+    {
+      "name": "Broadband",
+      "question": "How do digital networks connect people, services and places?"
+    },
+    {
+      "name": "Energy",
+      "question": "Where is energy produced, moved and used?"
+    },
+    {
+      "name": "Public Parks",
+      "question": "How do public spaces connect access, ecology and stewardship?"
+    },
+    {
+      "name": "Schools",
+      "question": "How do schools connect communities, learning and local services?"
+    }
+  ],
+  "metrics": {
+    "ocean": {
+      "title": "Ocean coverage · ≈71%",
+      "description": "Approximately 71% of Earth's surface is covered by the global ocean.",
+      "boundary": "Global surface-area fraction, not freshwater share. Approximate physical reference; existing public source checked 29 October 2026. Ocean geometry is not admitted; no map layer is drawn.",
+      "url": "https://science.nasa.gov/earth/facts/",
+      "label": "NASA Science · Facts About Earth"
+    },
+    "population": {
+      "title": "World population",
+      "description": "Selected annual world population references as of 1 July. Values through 2023 are estimates; 2026 is a medium-variant projection.",
+      "boundary": "Global scope only. UN DESA World Population Prospects 2024, GEN/01/REV1; converted from thousands to people. Existing source checked 30 October 2026. No regional layer is admitted.",
+      "url": "https://population.un.org/wpp/",
+      "label": "UN DESA · World Population Prospects 2024"
+    },
+    "realms": {
+      "title": "18 infrastructure realms",
+      "description": "Archo's public classification of infrastructure exploration entrances.",
+      "boundary": "Classification count, not a count of assets or a claim of complete geographic coverage.",
+      "url": "../intelligence/#systems",
+      "label": "Existing public Systems exploration"
+    }
+  }
+}
