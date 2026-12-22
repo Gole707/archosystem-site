@@ -33,6 +33,65 @@
       "limitations": "NASA reference not calculated from geometry; generalized historical visualization, not survey-grade or live.",
       "failure": "Preserve reference, hide legend, report layer unavailable",
       "provenance": "./data/ocean-provenance.json"
+    },
+    {
+      "id": "population.country.total.v1",
+      "metric_id": "population-country",
+      "unit": "persons",
+      "scope": "matched administrative country/area records only",
+      "period": "2000, 2010, 2023 midyear estimates; fixed boundary vintage",
+      "reference": {
+        "authority": "World Bank WDI via pinned DataHub redistribution",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+      },
+      "geometry": {
+        "authority": "Natural Earth",
+        "dataset": "ne_110m_admin_0_countries",
+        "version": "release v5.1.2",
+        "scale": "1:110 million",
+        "crs": "CRS84",
+        "rights": "Public domain"
+      },
+      "legend": {
+        "label": "Country total population",
+        "note": "Uniform administrative fill, not settlement distribution. Gray = not admitted or missing.",
+        "classes": [
+          {
+            "max": 1000000,
+            "color": "#c2dfd3",
+            "label": "Under 1M"
+          },
+          {
+            "max": 10000000,
+            "color": "#75bcaa",
+            "label": "1M–under 10M"
+          },
+          {
+            "max": 50000000,
+            "color": "#369786",
+            "label": "10M–under 50M"
+          },
+          {
+            "max": 100000000,
+            "color": "#1c746d",
+            "label": "50M–under 100M"
+          },
+          {
+            "max": 1000000000,
+            "color": "#e8ae62",
+            "label": "100M–under 1B"
+          },
+          {
+            "max": null,
+            "color": "#d96b42",
+            "label": "1B or more"
+          }
+        ]
+      },
+      "transform": "Country polygons rasterized in CRS84 to 2048 × 1024 texture; exact source-code join",
+      "limitations": "Not population density, settlement distribution, historical borders, or a complete global inventory. No data is not zero.",
+      "failure": "Preserve reference and report layer unavailable",
+      "provenance": "./data/population-provenance.json"
     }
   ]
 }

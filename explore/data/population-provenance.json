@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "source": {
+    "authority": "World Bank WDI",
+    "indicator": "SP.POP.TOTL",
+    "url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+    "license": "CC BY 4.0",
+    "mirror": "DataHub datasets/population",
+    "commit": "e4add90c036201a59e6d31b684386e43568c6600",
+    "blob": "32f35b9041c6394e1a3630aa1c895ab98616b690",
+    "path": "data/population.csv",
+    "note": "Pinned third-party redistribution; direct authoritative API unavailable in this environment. Source vintage is the Git snapshot, not asserted to be current WDI."
+  },
+  "geometry": {
+    "authority": "Natural Earth",
+    "commit": "f1890d9f152c896d250a77557a5751a93d494776",
+    "release": "v5.1.2",
+    "blob": "1e6ab74c7042f97013be69ceec798be8e1aff27d",
+    "path": "geojson/ne_110m_admin_0_countries.geojson",
+    "scale": "1:110 million",
+    "rights": "Public domain",
+    "crs": "CRS84"
+  },
+  "join": "Exact unique ISO_A3 = WB_A3, allowed administrative types; no name joins, no inferred legacy codes, no disputed/indeterminate records. Geography generalized and fixed to source release, not historical boundaries.",
+  "years": [
+    2000,
+    2010,
+    2023
+  ],
+  "summary": {
+    "features": 177,
+    "joined": 162,
+    "excluded": 15,
+    "coverage": [
+      {
+        "year": 2000,
+        "mapped": 162,
+        "world": 6161528496
+      },
+      {
+        "year": 2010,
+        "mapped": 162,
+        "world": 7000860073
+      },
+      {
+        "year": 2023,
+        "mapped": 162,
+        "world": 8062923417
+      }
+    ]
+  },
+  "excluded": [
+    {
+      "name": "Western Sahara",
+      "iso": "ESH",
+      "world_bank": "-99",
+      "reason": "source identifiers disagree"
+    },
+    {
+      "name": "Democratic Republic of the Congo",
+      "iso": "COD",
+      "world_bank": "ZAR",
+      "reason": "source identifiers disagree"
+    },
+    {
+      "name": "Falkland Islands",
+      "iso": "FLK",
+      "world_bank": "-99",
+      "reason": "source identifiers disagree"
+    },
+    {
+      "name": "Norway",
+      "iso": "-99",
+      "world_bank": "-99",
+      "reason": "no valid ISO alpha-3"
+    },
+    {
+      "name": "French Southern and Antarctic Lands",
+      "iso": "ATF",
+      "world_bank": "-99",
+      "reason": "source identifiers disagree"
+    },
+    {
+      "name": "East Timor",
+      "iso": "TLS",
+      "world_bank": "TMP",
+      "reason": "source identifiers disagree"
+    },
+    {
+      "name": "France",
+      "iso": "-99",
+      "world_bank": "FRA",
+      "reason": "no valid ISO alpha-3"
+    },
+    {
+      "name": "Israel",
+      "iso": "ISR",
+      "world_bank": "ISR",
+      "reason": "unresolved boundary classification"
+    },
+    {
+      "name": "Palestine",
+      "iso": "PSE",
+      "world_bank": "WBG",
+      "reason": "source identifiers disagree"
+    },
+    {
+      "name": "Romania",
+      "iso": "ROU",
+      "world_bank": "ROM",
+      "reason": "source identifiers disagree"
+    },
+    {
+      "name": "Taiwan",
+      "iso": "TWN",
+      "world_bank": "-99",
+      "reason": "source identifiers disagree"
+    },
+    {
+      "name": "Antarctica",
+      "iso": "ATA",
+      "world_bank": "-99",
+      "reason": "source identifiers disagree"
+    },
+    {
+      "name": "Northern Cyprus",
+      "iso": "-99",
+      "world_bank": "-99",
+      "reason": "no valid ISO alpha-3"
+    },
+    {
+      "name": "Somaliland",
+      "iso": "-99",
+      "world_bank": "-99",
+      "reason": "no valid ISO alpha-3"
+    },
+    {
+      "name": "Kosovo",
+      "iso": "-99",
+      "world_bank": "KSV",
+      "reason": "no valid ISO alpha-3"
+    }
+  ],
+  "limitations": [
+    "Population totals are WDI midyear estimates, not a settlement raster.",
+    "Country boundaries are contemporary generalized geometry, not historical boundary reconstructions.",
+    "Population density and country projections are not admitted.",
+    "Geographic coverage is incomplete; no-data is not zero.",
+    "The separately sourced UN global series is not a sum of this mapped WDI subset.",
+    "Exact-code joins do not prove complete territorial equivalence; dependencies and boundary scope need manual review before release."
+  ]
+}
