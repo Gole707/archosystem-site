@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "policy": "Existing public website references only; no private imports authorized.",
+  "components": [
+    {
+      "id": "earth",
+      "type": "existing-public-asset",
+      "path": "assets/earth-horizon-20261030.webp",
+      "provenance": "assets/EARTH_SOURCES.txt",
+      "status": "existing-public-use",
+      "truth": "illustration-not-observation"
+    },
+    {
+      "id": "people-materials-systems",
+      "type": "existing-public-route",
+      "path": "intelligence/index.html",
+      "status": "existing-public-use"
+    },
+    {
+      "id": "prepared-demo",
+      "type": "existing-public-route",
+      "path": "intelligence/demo/index.html",
+      "status": "existing-public-use"
+    }
+  ],
+  "approved_imports": []
+}
