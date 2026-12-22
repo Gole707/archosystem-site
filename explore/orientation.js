@@ -22,3 +22,5 @@ document.addEventListener('archo-view-change',()=>queueMicrotask(watch));
 document.querySelectorAll('[data-orientation]').forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>apply(Number(b.dataset.lon),Number(b.dataset.lat)));});
 q('#geo-apply').addEventListener('click',()=>{const a=q('#geo-lon'),b=q('#geo-lat');apply(a.valueAsNumber,b.valueAsNumber);});
 watch();
+
+document.addEventListener('archo-orient-request',async e=>{const {lon,lat}=e.detail||{};for(let i=0;i<100;i++){if(apply(lon,lat))return;await new Promise(r=>setTimeout(r,100));}});

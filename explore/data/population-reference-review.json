@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "baseline": "9de7f7684e56261a63b2bee4b3963286566b96ae",
+  "run_id": 50958989617,
+  "evidence_sha256": "56e3ecae851868bda928645a2ca4e81cd79428f50917ecb6645e393278817376",
+  "review_findings": [
+    "Population-state screenshot at viewport 390 was 428px wide; prior test only checked after clearing layer.",
+    "Global UN and national WDI references need explicit separation.",
+    "Country selection should offer a labeled geographic focus action.",
+    "Country layer/year selection was not restored on reload and restore could access countryPromise before initialization."
+  ],
+  "exclusions": [
+    {
+      "name": "Western Sahara",
+      "iso": "ESH",
+      "world_bank": "-99",
+      "reason": "source identifiers disagree",
+      "alternate_iso": "ESH",
+      "adm0": "SAH",
+      "un_m49": "732",
+      "disposition": "hold — geographic/statistical scope or identifiers unresolved"
+    },
+    {
+      "name": "Democratic Republic of the Congo",
+      "iso": "COD",
+      "world_bank": "ZAR",
+      "reason": "source identifiers disagree",
+      "alternate_iso": "COD",
+      "adm0": "COD",
+      "un_m49": "180",
+      "disposition": "legacy code candidate reconciled by Natural Earth ISO_A3, ADM0_A3 and UN_A3; retain hold until official WDI identity/scope checked"
+    },
+    {
+      "name": "Falkland Islands",
+      "iso": "FLK",
+      "world_bank": "-99",
+      "reason": "source identifiers disagree",
+      "alternate_iso": "FLK",
+      "adm0": "FLK",
+      "un_m49": "238",
+      "disposition": "hold — geographic/statistical scope or identifiers unresolved"
+    },
+    {
+      "name": "Norway",
+      "iso": "-99",
+      "world_bank": "-99",
+      "reason": "no valid ISO alpha-3",
+      "alternate_iso": "NOR",
+      "adm0": "NOR",
+      "un_m49": "-99",
+      "disposition": "alternate ISO_A3_EH/ADM0_A3 available; hold for overseas/territorial scope"
+    },
+    {
+      "name": "French Southern and Antarctic Lands",
+      "iso": "ATF",
+      "world_bank": "-99",
+      "reason": "source identifiers disagree",
+      "alternate_iso": "ATF",
+      "adm0": "ATF",
+      "un_m49": "260",
+      "disposition": "hold — geographic/statistical scope or identifiers unresolved"
+    },
+    {
+      "name": "East Timor",
+      "iso": "TLS",
+      "world_bank": "TMP",
+      "reason": "source identifiers disagree",
+      "alternate_iso": "TLS",
+      "adm0": "TLS",
+      "un_m49": "626",
+      "disposition": "legacy code candidate reconciled by Natural Earth ISO_A3, ADM0_A3 and UN_A3; retain hold until official WDI identity/scope checked"
+    },
+    {
+      "name": "France",
+      "iso": "-99",
+      "world_bank": "FRA",
+      "reason": "no valid ISO alpha-3",
+      "alternate_iso": "FRA",
+      "adm0": "FRA",
+      "un_m49": "250",
+      "disposition": "alternate ISO_A3_EH/ADM0_A3 available; hold for overseas/territorial scope"
+    },
+    {
+      "name": "Israel",
+      "iso": "ISR",
+      "world_bank": "ISR",
+      "reason": "unresolved boundary classification",
+      "alternate_iso": "ISR",
+      "adm0": "ISR",
+      "un_m49": "376",
+      "disposition": "hold — geographic/statistical scope or identifiers unresolved"
+    },
+    {
+      "name": "Palestine",
+      "iso": "PSE",
+      "world_bank": "WBG",
+      "reason": "source identifiers disagree",
+      "alternate_iso": "PSE",
+      "adm0": "PSX",
+      "un_m49": "275",
+      "disposition": "hold — geographic/statistical scope or identifiers unresolved"
+    },
+    {
+      "name": "Romania",
+      "iso": "ROU",
+      "world_bank": "ROM",
+      "reason": "source identifiers disagree",
+      "alternate_iso": "ROU",
+      "adm0": "ROU",
+      "un_m49": "642",
+      "disposition": "legacy code candidate reconciled by Natural Earth ISO_A3, ADM0_A3 and UN_A3; retain hold until official WDI identity/scope checked"
+    },
+    {
+      "name": "Taiwan",
+      "iso": "TWN",
+      "world_bank": "-99",
+      "reason": "source identifiers disagree",
+      "alternate_iso": "TWN",
+      "adm0": "TWN",
+      "un_m49": "-099",
+      "disposition": "hold — geographic/statistical scope or identifiers unresolved"
+    },
+    {
+      "name": "Antarctica",
+      "iso": "ATA",
+      "world_bank": "-99",
+      "reason": "source identifiers disagree",
+      "alternate_iso": "ATA",
+      "adm0": "ATA",
+      "un_m49": "010",
+      "disposition": "not applicable to national resident-population layer"
+    },
+    {
+      "name": "Northern Cyprus",
+      "iso": "-99",
+      "world_bank": "-99",
+      "reason": "no valid ISO alpha-3",
+      "alternate_iso": "-99",
+      "adm0": "CYN",
+      "un_m49": "-099",
+      "disposition": "hold — geographic/statistical scope or identifiers unresolved"
+    },
+    {
+      "name": "Somaliland",
+      "iso": "-99",
+      "world_bank": "-99",
+      "reason": "no valid ISO alpha-3",
+      "alternate_iso": "-99",
+      "adm0": "SOL",
+      "un_m49": "-099",
+      "disposition": "hold — geographic/statistical scope or identifiers unresolved"
+    },
+    {
+      "name": "Kosovo",
+      "iso": "-99",
+      "world_bank": "KSV",
+      "reason": "no valid ISO alpha-3",
+      "alternate_iso": "-99",
+      "adm0": "KOS",
+      "un_m49": "-099",
+      "disposition": "hold — geographic/statistical scope or identifiers unresolved"
+    }
+  ],
+  "density": {
+    "status": "metadata verified; numerical dataset not admitted",
+    "indicator": "EN.POP.DNST",
+    "url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/EN.POP.DNST",
+    "unit": "people per square kilometre of land area",
+    "license": "CC BY 4.0",
+    "note": "Direct API inaccessible from author container; do not derive from generalized geometry."
+  },
+  "projections": {
+    "status": "source candidate identified; no numeric series admitted",
+    "authority": "UN DESA WPP 2024",
+    "url": "https://population.un.org/wpp/",
+    "mirror": "datasets/world-population-prospects",
+    "commit": "ac1b6168e969b435827f625b5fb9b2bd7d967e99",
+    "location_blob": "e80775db459b2a63eee2858704de1b8328941c1f",
+    "indicator_blob": "14ae10117c55b7b6c2732abc3a503eb1def0c4e8",
+    "license": "CC BY 3.0 IGO",
+    "note": "Mirror documents Togo correction January 2026; separate estimates through 2023 and medium projections from 2024; official source bytes not independently recovered."
+  },
+  "release": "HOLD — author review candidate; no public deployment"
+}
