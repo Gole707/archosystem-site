@@ -6,6 +6,8 @@ const img=document.querySelector('#observation-image');
 const frame=document.querySelector('#observation-frame');
 const cinema=document.querySelector('#cinema'), geography=document.querySelector('#geography');
 const tools=document.querySelector('#zoom-tools');
+const globe=document.querySelector('#globe'), globeFrame=document.querySelector('#globe-frame'), globeTools=document.querySelector('#globe-tools');
+let canvas=null, globeObserver=null;
 const note=document.querySelector('#observation-note');
 let mode='cinema', zoom=100, captureScroll=[0,0];
 function sync(){
@@ -30,7 +32,16 @@ function selectView(next){
  if(mode==='geography')captureScroll=[frame.scrollLeft,frame.scrollTop];
  mode=next;
  const geo=mode==='geography';
- cinema.setAttribute('aria-pressed',String(!geo));geography.setAttribute('aria-pressed',String(geo));
+ const isGlobe=mode==='globe';
+ cinema.setAttribute('aria-pressed',String(mode==='cinema'));geography.setAttribute('aria-pressed',String(geo));globe.setAttribute('aria-pressed',String(isGlobe));
+ frame.hidden=isGlobe;globeFrame.hidden=!isGlobe;globeTools.hidden=!isGlobe;
+ if(isGlobe){
+  if(!canvas){canvas=document.createElement('canvas');canvas.dataset.earthGlobe='';canvas.dataset.poster=new URL('../assets/earth-cinematic.webp',location.href).href;document.querySelector('#globe-mount').append(canvas);
+   const report=()=>{document.querySelector('#globe-status').textContent=canvas.dataset.earthRenderer==='webgl'&&canvas.dataset.earthState!=='fallback'?'Historical globe':canvas.dataset.earthRenderer==='cinematic'||canvas.dataset.earthState==='fallback'?'Illustrative fallback — WebGL unavailable':'Loading historical globe';};
+   globeObserver=new MutationObserver(report);globeObserver.observe(canvas,{attributes:true,attributeFilter:['data-earth-renderer','data-earth-state']});
+   if(window.ArchoGlobe)window.ArchoGlobe.init(globeFrame);else document.querySelector('#globe-status').textContent='Renderer unavailable';report();}
+  tools.hidden=true;note.textContent='Historical NASA surface with illustrative lighting and cloud layer; not a live observation.';return;
+ }
  img.src=geo?'../assets/actual-map-20261017.png':'../assets/earth-horizon-20261030.webp';
  img.alt=geo?'Dated Archo geographic application capture with clustered admitted records':'Illustrative Earth horizon';
  tools.hidden=!geo;
@@ -38,6 +49,7 @@ function selectView(next){
  applyZoom();
  frame.scrollLeft=geo?captureScroll[0]:0;frame.scrollTop=geo?captureScroll[1]:0;
 }
+globe.addEventListener('click',()=>selectView('globe'));
 cinema.addEventListener('click',()=>selectView('cinema'));geography.addEventListener('click',()=>selectView('geography'));
 document.querySelector('#zoom-in').addEventListener('click',()=>{zoom=Math.min(250,zoom+50);applyZoom()});
 document.querySelector('#zoom-out').addEventListener('click',()=>{zoom=Math.max(100,zoom-50);applyZoom()});

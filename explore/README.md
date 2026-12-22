@@ -20,3 +20,6 @@ and deployment qualification remain separate. No deployment is authorized.
 
 ## R03A observation environment
 Persistent viewport with existing cinematic artwork and dated geographic capture. Zoom and scroll inspect the screenshot, not geographic coordinates. Perspective changes retain the same viewport and zoom state. The existing globe.js renderer was inspected; its required earth-day.jpg and earth-clouds.png textures are absent from the public tree, so it is not mounted. No private imagery or new map data is imported. Desktop/mobile browser qualification remains pending.
+
+## R03A.1 renderer restoration
+The original two textures were recovered from the pinned upstream sources in EARTH_SOURCES.txt and matched the recorded SHA-256. Existing WebGL renderer is mounted on demand, with the existing public cinematic artwork as fallback. This is a historical visualization, not a GIS engine. No deployment or browser acceptance is implied. Cloud rights basis is the upstream MIT distribution and retained notice; source-specific review remains a release gate.

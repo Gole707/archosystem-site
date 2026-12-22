@@ -28,6 +28,30 @@
       "path": "assets/actual-map-20261017.png",
       "status": "existing-public-use",
       "truth": "dated-application-capture-not-live-map"
+    },
+    {
+      "id": "historical-globe",
+      "type": "existing-public-renderer",
+      "path": "assets/globe.js",
+      "provenance": "assets/EARTH_SOURCES.txt",
+      "status": "existing-public-use",
+      "truth": "historical-texture-illustrative-lighting-not-live-gis"
+    },
+    {
+      "id": "earth-day",
+      "type": "restored-public-asset",
+      "path": "assets/earth-day.jpg",
+      "provenance": "assets/EARTH_SOURCES.txt",
+      "status": "existing-public-use",
+      "sha256": "e47dbbf0e8b0603f25b963d7d74396e2554894ddbcbae5c21ef7045cc035e9ea"
+    },
+    {
+      "id": "earth-clouds",
+      "type": "restored-public-asset",
+      "path": "assets/earth-clouds.png",
+      "provenance": "assets/EARTH_SOURCES.txt",
+      "status": "existing-public-use",
+      "sha256": "7d3b82ef6b3feb506fc06f02a744aed3d864e23e7417075005f4082a7ff935a4"
     }
   ],
   "approved_imports": []
