@@ -304,3 +304,33 @@ rotating triangles against that depth. Pausing restores full resolution.
 The curve, comparisons, material descriptions and navigation work without
 WebGL. The browser suite includes independent power and energy checks,
 a Sydney reference comparison, route transfer, reset and fallback checks.
+
+## Build 11 · Gravity distribution
+
+Follow water from Daylight, the array, battery or lift into a hypothetical
+terraced district. These paths take the current 24 pump rates into a separate
+six-hour pressure comparison. Only the explicit save action transfers the
+solar profile to Power. Entering from Power or linked storage instead imports
+the backup schedule, restoration time and cursor. The original Power balance
+remains a volume-only reference. Changing branch bore never resizes the
+upstream lift pipe. All three distribution pipes use the selected bore.
+
+A vented tank has a 24 m floor elevation, 25 m² area and 100 m³ initial
+volume out of 200 m³. The clinic, homes and harbour request 8, 20 and 12
+m³/h at elevations 19, 12 and 4 m via 450, 800 and 1200 m pipes respectively.
+Each receives a fraction r of its request. At partial service, residual head
+equals 10 r² m. With full-flow pipe loss F from the Build 10 coefficients,
+the available drop is (10 + F) r². Cap r at one. The assumed 10 m threshold
+is illustrative and does not express a regulatory requirement. Starting
+each minute with the current level, ration potential flows proportionally
+if volume plus inlet cannot cover them. Suppress pressure during rationing.
+Subtract withdrawals and curtail excess at capacity. Quarter-hour samples
+show the new interval rate, using the last inlet for the endpoint.
+
+This simplified model excludes shared-main coupling, priority rules and
+water quality. A selected city determines sunlight only. The terrain,
+buildings, cutaway tank, pipes and motion are original schematic geometry.
+No utility data or ArchoTank performance claim is implied. Public material
+views illustrate constituents. The browser tests independently solve branch
+flow by bisection and check water conservation, demand, capacity and transfer
+across the study, including navigation without WebGL 2.

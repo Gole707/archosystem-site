@@ -13,7 +13,7 @@ const degrees=n=>Math.abs(n).toFixed(1)+'°'+(n<0?' S':n>0?' N':'');
 const stamp=(withRoute=true)=>q('pv-start').value+' start · '+degrees(num('sun-lat'))+' · '+q('season').selectedOptions[0].text+' · '+num('collector')+' m² · '+num('sun-tilt')+'° tilt'+(withRoute?routeLabel():'');
 const reserveLabel=()=>num('pack-size')?' · '+num('pack-size')+' kWh at '+num('pack-start')+'%':' · Solar only';
 
-export function solarStudy({engine,send,silicon,element,link,stop,material,solar}){
+export function solarStudy({engine,send,silicon,element,link,stop,material,solar,openService}){
   let timer,meshKey,inside=false,depth=0,stationPose,modulePose;
   const layers=[
     ['From light to current','The cyan cover faces the sky. Two amber polymer sheets enclose a blue cell matrix. Below them, a backsheet protects the electrical connections.'],
@@ -144,8 +144,8 @@ export function solarStudy({engine,send,silicon,element,link,stop,material,solar
   };
   q('apply-sun').onclick=submit;
   const reserve=reserveStudy({engine,settings,stamp,send:submit,element,material,link,stop,solar});
-  const lift=liftStudy({engine,settings,stamp,send:submit,element,material,link,stop,solar});
-  return {lift,reserve,play,enter(fromEarth){
+  const lift=liftStudy({engine,settings,stamp,send:submit,element,material,link,stop,solar,openService});
+  return {lift,reserve,play,snapshot:()=>({rates:profile(settings()),label:stamp()+reserveLabel()}),enter(fromEarth){
     if(fromEarth)inside=false;
     q('study-type').textContent='Solar energy / Water supply';
     q('model-limit').textContent='Ideal direct beam only. Geometry and lighting are illustrative. Weather, diffuse light, terrain, row shading losses, start-up thresholds and electrical protection are excluded. This is not a site forecast or a backup design.';

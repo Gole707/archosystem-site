@@ -15,11 +15,11 @@ const resumeDay=observatory((site,settings,hour,button)=>{
   launch(button,'observatory');
 });
 q('day-back').onclick=()=>study.close();
-let rain,works,bridge,solar;
+let rain,works,bridge,solar,network;
 let part=false, gridModel, gridIndex=0, lastMatter='Cu', lastPart=false, originScene='water';
 let waterIndex=0, linked=false, timer=0, flowRate=1;
 const snapshots=new Map();
-const layer=()=>['lift','battery','solar','bridge','works','power','rain','water'].includes(mode)?mode:'matter';
+const layer=()=>['service','lift','battery','solar','bridge','works','power','rain','water'].includes(mode)?mode:'matter';
 const sceneKey=()=>mode+(part?'-part':'');
 function remember() {
   if (!mode) return;
@@ -51,6 +51,7 @@ const all=s=>document.querySelectorAll(s);
 function run(value) {
   clearInterval(timer);
   playing=value;
+  if(mode==='service'&&network){network.play(value);return}
   if(mode==='lift'&&solar){solar.lift.play(value);return}
   if(mode==='battery'&&solar){solar.reserve.play(value);return}
   if(mode==='solar'&&solar){solar.play(value);return}
@@ -76,6 +77,7 @@ function unavailable() {
   run(false);
   canvas.hidden=true;
   q('pins').hidden=true;
+  q('service-pins').hidden=true;
   q('works-pins').hidden=q('grid-pins').hidden=q('rain-pins').hidden=true;
   q('unavailable').hidden=false;
   document.querySelector('.model-tools').hidden=true;
@@ -165,6 +167,7 @@ function link(label,href) {
 }
 function show(next,i=0,asPart=false,overview=false,restore=false,facility) {
   if(study.dataset.active==='yes')remember();
+  if(mode==='service')network.play(false);
   if(mode==='lift')solar.lift.play(false);
   if(mode==='battery')solar.reserve.play(false);
   if(mode==='solar')solar.play(false);
@@ -175,11 +178,13 @@ function show(next,i=0,asPart=false,overview=false,restore=false,facility) {
   part=asPart;
   mode=next;
   run(false);
-  const lifting=mode==='lift',battery=lifting||mode==='battery',sun=mode==='solar',span=mode==='bridge',plant=mode==='works', storm=mode==='rain', water=mode==='water', h2o=mode==='H2O', power=mode==='power';
+  const serving=mode==='service',lifting=mode==='lift',battery=serving||lifting||mode==='battery',sun=mode==='solar',span=mode==='bridge',plant=mode==='works', storm=mode==='rain', water=mode==='water', h2o=mode==='H2O', power=mode==='power';
   const previous=restore?snapshots.get(sceneKey()):null;
   highlight(plant?'water':layer());
   for(const id of ['sky','sun-clock','solar-notes'])q(id).hidden=!sun;
-  for(const id of ['reserve-nav','reserve-notes'])q(id).hidden=!battery||lifting;
+  for(const id of ['reserve-nav','reserve-notes'])q(id).hidden=!battery||lifting||serving;
+  for(const id of ['service-nav','service-time','service-notes'])q(id).hidden=!serving;
+  q('service-pins').hidden=true;
   q('lift-nav').hidden=q('lift-notes').hidden=!lifting;
   q('pack-clock').hidden=q('cell-mode').hidden=true;
   q('module-notes').hidden=q('peel').hidden=true;
@@ -192,7 +197,7 @@ function show(next,i=0,asPart=false,overview=false,restore=false,facility) {
   const toBridge=originScene==='bridge';
   const toWorks=originScene==='works';
   const toRain=originScene==='rain';
-  q('return-context').textContent=originScene==='lift'&&!power?'Back to lift':originScene==='battery'&&!power?'Back to battery':originScene==='solar'&&!power?'Back to solar':toBridge?'Back to bridge':toWorks?'Back to works':toRain?'Back to rain':power?'Return to water':originScene==='power'?'Back to power':'Back to water';
+  q('return-context').textContent=originScene==='service'&&!power?'Back to district pressure':originScene==='lift'&&!power?'Back to lift':originScene==='battery'&&!power?'Back to battery':originScene==='solar'&&!power?'Back to solar':toBridge?'Back to bridge':toWorks?'Back to works':toRain?'Back to rain':power?'Return to water':originScene==='power'?'Back to power':'Back to water';
   q('return-context').onclick=()=>switchScene(power&&!toRain&&!toWorks&&!toBridge?'water':originScene);
   for (const id of ['equipment','grid-readout','outage'])q(id).hidden=!power;
   q('grid-pins').hidden=!power||failed;
@@ -211,7 +216,9 @@ function show(next,i=0,asPart=false,overview=false,restore=false,facility) {
   q('element-link').disabled=q('element-select').disabled;
   q('forward').disabled=h2o && q('element-select').disabled;
   q('realm-link').disabled=q('map-link').disabled=document.querySelector('[data-metric=ocean]').disabled;
-  if(lifting){
+  if(serving){
+    network.enter(!restore);
+  }else if(lifting){
     solar.lift.enter(!restore);
   }else if(battery){
     solar.reserve.enter(!restore);
@@ -298,7 +305,7 @@ async function launch(button,scene) {
     },{once:true});
   }
   try {
-    const [library,graphics,grid,storm,plant,crossing,pv]=await Promise.all([import('./models.js'),import('./renderer.js').catch(()=>null),import('./grid.js'),import('./rain.js'),import('./works.js'),import('./bridge.js'),import('./solar.js')]);
+    const [library,graphics,grid,storm,plant,crossing,pv,service]=await Promise.all([import('./models.js'),import('./renderer.js').catch(()=>null),import('./grid.js'),import('./rain.js'),import('./works.js'),import('./bridge.js'),import('./solar.js'),import('./service.js')]);
     rain??=storm.rainStudy({
       getEngine:()=>failed?null:engine,openMaterial:symbol=>show(symbol),
       openPower:()=>switchScene('power'), setElement:elementLink, stop:()=>run(false),
@@ -316,10 +323,22 @@ async function launch(button,scene) {
     solar??=pv.solarStudy({
       engine:()=>failed?null:engine,stop:()=>run(false),element:elementLink,link,
       material:symbol=>show(symbol),solar:()=>show('solar'),
-      silicon:()=>show('Si'),send:(rates,label)=>{
+      openService:openSolarDistrict,silicon:()=>show('Si'),send:(rates,label)=>{
         calculate.applySolar(rates,'Saved solar profile · '+label);
         q('duration').value=q('elapsed').value=6;
         switchScene('power');
+      }
+    });
+    network??=service.serviceStudy({
+      engine:()=>failed?null:engine,stop:()=>run(false),element:elementLink,link,
+      material:symbol=>show(symbol),open:key=>show(key),
+      transfer:(data,hour)=>{
+        if(!data.grid){
+          calculate.applySolar(data.rates,'Saved solar profile · '+data.label);
+          q('duration').value=6;
+        }
+        q('elapsed').value=hour;
+        show('power');
       }
     });
     gridModel=grid;
@@ -330,7 +349,8 @@ async function launch(button,scene) {
       catch {unavailable()}
     }
     if (!study.open)return;
-    if(scene==='observatory')show(button===q('day-lift')?'lift':button===q('day-storage')?'battery':'solar');
+    if(button===q('day-service'))openSolarDistrict();
+    else if(scene==='observatory')show(button===q('day-lift')?'lift':button===q('day-storage')?'battery':'solar');
     else if(key==='solar'){
       const lat=document.querySelector('#globe-frame canvas')?.dataset.earthLatitude;
       q('sun-lat').value=lat??35;
@@ -396,7 +416,7 @@ for(const id of ['station-lift','power-lift','battery-lift'])q(id).onclick=()=>s
 q('reserve-door').onclick=q('power-reserve').onclick=()=>show('battery');
 q('power-solar').onclick=q('si-solar').onclick=()=>switchScene('solar');
 q('steel-door').onclick=()=>switchScene('bridge');
-q('home-view').onclick=()=>{if(mode==='bridge')return bridge.fit();if(mode==='works')return works.fit();engine.reset();engine.focus(mode==='rain'?rain.selection():mode==='power'?gridIndex+1:mode==='water'?index+1:0,[0,0,0,1])};
+q('home-view').onclick=()=>{if(mode==='service')return network.fit();if(mode==='bridge')return bridge.fit();if(mode==='works')return works.fit();engine.reset();engine.focus(mode==='rain'?rain.selection():mode==='power'?gridIndex+1:mode==='water'?index+1:0,[0,0,0,1])};
 q('left').onclick=()=>engine.adjust(-.28,0);
 q('right').onclick=()=>engine.adjust(.28,0);
 q('closer').onclick=()=>engine.adjust(0,0,1.2);
@@ -462,6 +482,15 @@ equipment.forEach(([,title],i)=>{
   }
 });
 
+q('grid-service').onclick=q('tank-service').onclick=()=>{
+  network.source(calculate.snapshot(),Number(q('elapsed').value)*4);
+  show('service');
+};
+q('battery-service').onclick=q('array-service').onclick=openSolarDistrict;
+function openSolarDistrict(){
+  network.source(solar.snapshot(),0);
+  show('service');
+}
 q('to-tank').onclick=()=>{
   linked=true;
   show('water',2);

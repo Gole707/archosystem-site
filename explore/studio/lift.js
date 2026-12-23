@@ -12,7 +12,7 @@ const parts={
   eye:[3,2.4,'H2O','Water enters along the shaft axis and turns outward between the vanes. If inlet pressure falls too low, vapour bubbles can form and collapse, damaging the impeller.']
 };
 
-export function liftStudy({engine,settings,stamp,send,element,material,link,stop,solar}){
+export function liftStudy({engine,settings,stamp,send,element,material,link,stop,solar,openService}){
   let inside=false,part='wheel',pending;
   function inspect(key,focus=true){
     part=key;
@@ -101,6 +101,7 @@ export function liftStudy({engine,settings,stamp,send,element,material,link,stop
   };
   q('duty-rate').oninput=curve;
   q('use-lift').onclick=()=>{applyRoute(draft());compare()};
+  q('lift-service').onclick=()=>{applyRoute(draft());openService()};
   q('lift-grid').onclick=()=>{applyRoute(draft());send()};
   q('lift-reset').onclick=()=>{applyRoute(null);compare()};
   q('lift-sun').onclick=solar;

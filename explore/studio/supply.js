@@ -69,5 +69,11 @@ export function experiment(update) {
     q('pv-option').disabled=false;
     q('backup').value='solar';
   };
+  draw.snapshot=()=>{
+    const outage=Number(q('duration').value),backup=q('backup').value;
+    const rates=Array.from({length:24},(_,i)=>i/4>=outage?60:backup==='solar'?solar.rates[i]:Number(backup));
+    const source=backup==='solar'?solar.label:backup+' m³/h backup';
+    return {rates,grid:true,label:outage+' h outage · '+source};
+  };
   return draw;
 }

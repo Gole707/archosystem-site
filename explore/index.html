@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080e16"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Archo Intelligence | Public exploration lab</title><link rel="stylesheet" href="./explore.css"><link rel="stylesheet" href="./unified.css"><script defer src="../assets/globe.js"></script><script type="module" src="./explore.js"></script><script type="module" src="./glance.js"></script><script type="module" src="./orientation.js"></script><script type="module" src="./matter.js"></script><link rel="stylesheet" href="./atlas.css"><script type="module" src="./atlas.js"></script><link rel="stylesheet" href="./studio/studio.css"><script type="module" src="./studio/studio.js"></script><link rel="icon" href="../assets/archo-logo.png"><link rel="stylesheet" href="./studio/journey.css"><link rel="stylesheet" href="./studio/rain.css"><link rel="stylesheet" href="./studio/works.css"><link rel="stylesheet" href="./studio/bridge.css"><link rel="stylesheet" href="./studio/day.css"><link rel="stylesheet" href="./studio/reserve.css"><link rel="stylesheet" href="./studio/lift.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080e16"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Archo Intelligence | Public exploration lab</title><link rel="stylesheet" href="./explore.css"><link rel="stylesheet" href="./unified.css"><script defer src="../assets/globe.js"></script><script type="module" src="./explore.js"></script><script type="module" src="./glance.js"></script><script type="module" src="./orientation.js"></script><script type="module" src="./matter.js"></script><link rel="stylesheet" href="./atlas.css"><script type="module" src="./atlas.js"></script><link rel="stylesheet" href="./studio/studio.css"><script type="module" src="./studio/studio.js"></script><link rel="icon" href="../assets/archo-logo.png"><link rel="stylesheet" href="./studio/journey.css"><link rel="stylesheet" href="./studio/rain.css"><link rel="stylesheet" href="./studio/works.css"><link rel="stylesheet" href="./studio/bridge.css"><link rel="stylesheet" href="./studio/day.css"><link rel="stylesheet" href="./studio/reserve.css"><link rel="stylesheet" href="./studio/lift.css"><link rel="stylesheet" href="./studio/service.css"></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-head"><a class="brand" href="../"><img src="../assets/archo-logo.png" alt="" width="32" height="32"> ARCHO SYSTEM</a><nav aria-label="Main navigation"><a href="#perspectives">Explore</a><a href="#realm-deck">Systems</a><a href="#connected-reading">Read</a><a href="#institution">About</a><button hidden id="find">Search</button></nav><span class="preview-label">Development preview</span></header>
 <main id="main"><section class="world" aria-labelledby="title"><img src="../assets/earth-horizon-20261030.webp" alt="" fetchpriority="high"><div class="intro"><p class="eyebrow">EARTH OBSERVATION DECK</p><h1 id="title">Welcome to Earth.</h1><p class="hero-mission">Understand Earth. Build within it.</p><p class="hero-description">Choose a place on Earth. Follow water through a district, interrupt its power supply and look inside the materials that keep it running.</p><div class="hero-actions" role="group" aria-label="Enter exploration">
 <button hidden class="action" id="launch-earth">Explore the globe</button>
@@ -80,6 +80,9 @@
 <div class="study-top"><div id="study-nav"></div><button id="day-back" hidden>Daylight</button><button id="leave">Close ×</button></div>
 <div class="study-grid">
 <div class="scene">
+<section id="service-nav" hidden>
+<nav aria-label="Distribution views"><button id="service-all">District</button><button id="service-tank">Inside storage</button></nav>
+<p id="service-caption"></p></section>
 <section id="lift-nav" hidden>
 <nav aria-label="Pump views"><button id="valley-view">River to tank</button><button id="impeller-view">Inside the pump</button></nav>
 <p id="lift-caption"></p>
@@ -102,9 +105,13 @@
 <div id="rain-tools" hidden role="group" aria-label="Storm study">
 <button id="catchment-view">District</button><button id="section-view">Inside the pavement</button></div>
 <div id="equipment" hidden role="group" aria-label="Power system components"></div>
-<div class="viewport"><canvas id="model" tabindex="0" aria-label="Rotatable model" aria-describedby="model-help"></canvas><div id="works-pins" hidden></div><div id="rain-pins" hidden></div><div id="pins"></div><div id="grid-pins" hidden></div></div>
+<div class="viewport"><canvas id="model" tabindex="0" aria-label="Rotatable model" aria-describedby="model-help"></canvas><div id="service-pins" hidden></div><div id="works-pins" hidden></div><div id="rain-pins" hidden></div><div id="pins"></div><div id="grid-pins" hidden></div></div>
 <p id="unavailable" hidden>3D rendering is unavailable. Follow the numbered stages or read the model description below.</p>
 <div class="model-tools"><button id="left" aria-label="Rotate left">↶</button><button id="right" aria-label="Rotate right">↷</button><button id="closer" aria-label="Zoom in on model">+</button><button id="farther" aria-label="Zoom out of model">−</button><button id="home-view">Fit</button><button id="animate">Play flow</button><button id="part">Component</button><button id="frame" aria-pressed="true">Cell edges</button></div>
+<section id="service-time" hidden>
+<label>Service timeline <output id="service-hour"></output>
+<input id="service-clock" type="range" min="0" max="24" step="1" value="0"></label>
+<div class="reserve-values"><span>In storage<b id="service-stored"></b></span><span>Delivered so far<b id="service-sent"></b></span></div></section>
 <div id="peel" hidden><button>All layers</button><button>Cover glass</button><button>Seal</button><button>Cells</button><button>Backsheet</button></div>
 <div id="pack-clock" hidden>
 <label for="pack-hour">Outage clock</label><output id="pack-time" for="pack-hour"></output>
@@ -138,6 +145,28 @@
 
 <h3 id="layer-name"></h3><p id="layer-reading" aria-live="polite"></p>
 <button id="back-array">Return to pumping station →</button></section>
+<section id="service-notes" hidden>
+<div id="service-list" role="group" aria-label="Inspect a branch"></div>
+<p id="service-reading" role="status"></p>
+<label for="service-bore">Branch bore</label>
+<select id="service-bore"><option value="65">65 mm</option><option value="80" selected>80 mm</option><option value="100">100 mm</option><option value="125">125 mm</option><option value="150">150 mm</option></select>
+<h3>Six hours of service</h3>
+<div class="reserve-key"><span>Storage</span><span>Demand served</span></div>
+<svg id="service-chart" viewBox="0 0 360 122" role="img" aria-label="Storage and demand served as percentages of capacity and requested flow over six hours">
+<path d="M0 5H360M0 55H360M0 105H360" stroke="#425665"/>
+<path id="service-level"/><path id="service-coverage"/><path id="service-now"/>
+<text x="0" y="121">0 h</text><text x="180" y="121" text-anchor="middle">3 h</text><text x="360" y="121" text-anchor="end">6 h</text></svg>
+<p id="service-total"></p>
+<button id="service-compare">Compare all pipe sizes</button>
+<div id="service-options" hidden><p>Six-hour delivery in m³ by branch. Bore in mm. Changing all three pipes can redistribute a limited supply even when the total stays the same.</p><div class="service-head"><span>Bore</span><span>Clinic</span><span>Homes</span><span>Port</span><span>Total</span></div></div>
+<p id="service-source"></p>
+<button id="service-solar">Adjust solar supply →</button><button id="service-power">Open Power →</button>
+<details><summary>How the district works</summary>
+<p>Water flows by gravity through three separate pipes. The tank floor sits 24 m above the datum. Each 25 m³ adds a metre of water depth. A branch needs 10 m of residual pressure head for full service in this example. One metre corresponds to about 9.81 kPa.</p>
+<p>At full demand the pipe loss is (0.020 L/D + 3)v²/(2g). Length and bore are in metres, speed in m/s and g is 9.81 m/s². The fraction served is the square root of elevation drop divided by the sum of 10 m and full-flow loss, capped at one. Actual loss scales with that fraction squared.</p>
+<p>Each minute, available water limits all three flows proportionally. During rationing the model reports volume only. Storage starts at 100 of 200 m³. Excess inflow is curtailed. Chart samples show the start of each quarter hour and the final level with the last inlet rate.</p>
+<p>Daylight and Solar supply six hours of off-grid pumping. Power imports its outage and restoration schedule. This independent pressure comparison leaves the original volume-only results unchanged.</p></details>
+</section>
 <section id="lift-notes" hidden>
 <div id="pump-parts" hidden>
 <nav aria-label="Pump materials"><button id="coil">Cu · Windings</button><button id="wheel">Fe · Impeller</button><button id="eye">H₂O · Inlet</button></nav>
@@ -155,6 +184,7 @@
 <label>Inspect flow <output id="rate-out" for="duty-rate"></output><input id="duty-rate" type="range" min="0" max="60" value="40"></label>
 <p id="lift-duty"></p>
 <button id="use-lift">Apply route to both sites</button>
+<button id="lift-service">Apply route and test district pressure →</button>
 <button id="lift-grid">Run route through the grid →</button>
 <button id="lift-reset">Restore 30 m reference</button><button id="lift-sun">Adjust solar array →</button>
 <details><summary>How head changes delivery</summary>
@@ -200,7 +230,7 @@
 <h3 id="material-role"></h3><p id="material-note"></p>
 <p>Choose a material to inspect it in the element catalog. The cell shows an idealized process independent of the outage clock. Left and right refer to the starting view.</p>
 </div>
-<button id="battery-lift">Trace water uphill →</button>
+<button id="battery-service">Follow water through the district →</button><button id="battery-lift">Trace water uphill →</button>
 <button id="reserve-solar">Adjust sunlight and panels</button>
 </section>
 <section id="solar-notes" hidden aria-label="Solar pumping experiment">
@@ -215,7 +245,7 @@
 </svg>
 <div class="ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
 <label>Outage starts at <input type="time" id="pv-start" value="09:00" required></label>
-<p id="solar-yield"></p><button id="station-lift">Pump route</button>
+<p id="solar-yield"></p><button id="array-service">Test district pressure →</button><button id="station-lift">Pump route</button>
 <label>Season <select id="season"><option value="23.44">June solstice</option><option value="0" selected>Equinox</option><option value="-23.44">December solstice</option></select></label>
 <label>Collector area <select id="collector"><option>10</option><option>20</option><option selected>30</option><option>40</option></select> m²</label>
 <label for="sun-lat">Latitude</label><output id="sun-place" for="sun-lat"></output>
@@ -301,7 +331,7 @@
 <h3>Power outage · storage</h3>
 <p id="linked-value" aria-live="polite"></p>
 <label>Elapsed time <output id="linked-time"></output><input type="range" id="linked-hour" min="0" max="6" step=".25" value="3"></label>
-<button id="edit-grid">Change power supply</button> <button id="unlink">Separate one-hour test</button>
+<button id="tank-service">Test district pressure →</button><button id="edit-grid">Change power supply</button> <button id="unlink">Separate one-hour test</button>
 </section>
 <section id="balance" hidden><h3>One hour of storage</h3>
 <label>Inlet <output id="inlet-rate"></output><input type="range" min="0" max="100" step="5" value="50" id="inlet"></label>
@@ -317,7 +347,7 @@
 <label>Outage duration <output id="duration-value"></output><input id="duration" type="range" min="0" max="6" step=".5" value="4"></label>
 <label>Backup flow <select id="backup"><option value="0">None</option><option value="20">20 m³/h</option><option value="40">40 m³/h</option><option value="solar" id="pv-option" disabled>Solar profile</option></select></label>
 <p id="pv-snapshot" hidden></p>
-<button id="power-lift">Explore the pump route →</button><button id="power-reserve">Test battery storage →</button><button id="power-solar">Explore solar backup →</button><button id="to-tank">View this tank in the district →</button><p id="summary-grid" role="status"></p>
+<button id="grid-service">Test district pressure →</button><button id="power-lift">Explore the pump route →</button><button id="power-reserve">Test battery storage →</button><button id="power-solar">Explore solar backup →</button><button id="to-tank">View this tank in the district →</button><p id="summary-grid" role="status"></p>
 <details><summary>How the balance works</summary><p>At hour zero a power loss stops a 60 m³/h pump. The tank holds 100 of 200 m³. Demand stays at 40 m³/h. During the amber interval, only backup pumping can refill the tank. At full capacity the pump throttles back. At empty, incoming water goes directly to users.</p><p>Without backup, 100 ÷ 40 gives 2.5 hours of supply. Compare 20 m³/h backup. The net draw is then 20 m³/h, so storage lasts five hours. Earlier shortfalls are never counted as later deliveries.</p></details>
 </div>
 <p id="study-geography" hidden></p>
@@ -359,6 +389,7 @@
 <p id="day-hint" role="status"></p><div id="day-actions" hidden><button id="day-swap">Swap sites</button><button id="day-clear">Clear pin</button></div>
 <label id="day-reserve">Battery reserve<select id="day-pack"><option value="0">Solar only</option><option value="5">5 kWh</option><option value="10">10 kWh</option><option value="15">15 kWh</option><option value="20">20 kWh</option></select></label>
 <p id="day-summary"></p>
+<button id="day-service">Follow water through the district →</button>
 <button id="day-lift">Trace water uphill →</button>
 <button id="day-storage">Inspect battery and water reserves →</button>
 <button id="day-transfer">Follow sunlight to the pumps →</button>

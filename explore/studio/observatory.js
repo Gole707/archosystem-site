@@ -186,7 +186,7 @@ export function observatory(transfer){
   q('day-clear').onclick=()=>{saved=null;update();q('day-pin').textContent='Pin to compare';q('day-hint').textContent=''};
   q('day-swap').onclick=()=>{const next=saved;saved=site;move(next)};
   let departure=q('day-transfer');
-  q('day-lift').onclick=q('day-storage').onclick=q('day-transfer').onclick=event=>{
+  q('day-service').onclick=q('day-lift').onclick=q('day-storage').onclick=q('day-transfer').onclick=event=>{
     departure=event.currentTarget;
     stop();cancel();eye=site;draw();
     transfer(site,config(),evaluate(site,hour(),config()).hour,departure);

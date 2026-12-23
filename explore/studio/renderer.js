@@ -10,7 +10,7 @@ layout(location=3) in vec2 meta;
 uniform vec2 angles, scaleXY;
 uniform vec3 center;
 uniform float volume,clock;
-uniform vec3 weather;
+uniform vec3 weather,coverage;
 uniform float vehicle,axial[29];
 uniform int inspected;
 uniform bool coloured;
@@ -36,6 +36,7 @@ void main(){
     local.xy=spin*local.xy;norm.xy=spin*norm.xy;
   }
   float id=meta.x;
+  if(id==522.)local.y*=volume;
   if(id==503.)local.x=1.36+(local.x-1.36)*volume;
   if(id==9. || id==10.) local.y=(local.y+.46)*volume-.46;
   if(id==11.) local.y=(local.y+.72)*volume-.72;
@@ -68,7 +69,18 @@ void main(){
     tag.x=floor((id-300.)/10.);
     kind=int(mod(id,10.));
     if(id==511.)tag.x=2.;
-    if(baking)gl_Position=(id==511.||id>=600.)?vec4(2.,2.,2.,1.):vec4(sunSpace(pos),1.);
+    if(id==522.){
+      tag.x=4.;
+      if(volume<.00001)gl_Position=vec4(2.,2.,2.,1.);
+    }
+    if(id==533.||id==543.||id==553.){
+      int branch=int((id-533.)/10.);
+      tag.x=float(branch+1);
+      float ratio=coverage[branch];
+      if(ratio<.99999)base=mix(vec3(.94,.43,.15),vec3(1.,.78,.32),ratio);
+      if(ratio<.00001){base=vec3(.34,.41,.47);tag.y=0.;}
+    }
+    if(baking)gl_Position=(id==511.||id==522.||id>=600.)?vec4(2.,2.,2.,1.):vec4(sunSpace(pos),1.);
     if(id>=400. && id<429.){
       int member=int(id)-400;
       float f=axial[member];
@@ -164,7 +176,7 @@ export function renderer(canvas, onError) {
     }
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
-    const u = Object.fromEntries(['daylight','scaleXY','angles','center','clock','selected','volume','feed','weather','baking','caching','vehicle','axial[0]','inspected','coloured'].map(k=>[k,gl.getUniformLocation(program,k)]));
+    const u = Object.fromEntries(['daylight','scaleXY','angles','center','clock','selected','volume','feed','weather','coverage','baking','caching','vehicle','axial[0]','inspected','coloured'].map(k=>[k,gl.getUniformLocation(program,k)]));
     variants.set(plant,{program,u});
   }
   let program,u,bake,traffic;
@@ -185,7 +197,7 @@ export function renderer(canvas, onError) {
     gl.enableVertexAttribArray(i);
   }
   gl.enable(gl.DEPTH_TEST);
-  let weather=[0,0,0], feed=1, volume=.425, pins=[], dirty=true;
+  let coverage=[1,1,1],weather=[0,0,0], feed=1, volume=.425, pins=[], dirty=true;
   let count=0, span, pitch, yaw, zoom, target, focus, selection, moving=false, visible=false;
   const caches=new Map();
   let rotor=false,staticCount,facility=false,ready=false,dynamic=false;
@@ -232,6 +244,7 @@ export function renderer(canvas, onError) {
       gl.uniform1f(u.volume,volume);
       gl.uniform1f(u.feed,feed);
       gl.uniform3f(u.weather,...weather);
+      gl.uniform3f(u.coverage,...coverage);
       gl.viewport(0,0,canvas.width,canvas.height);
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       gl.uniform2f(u.scaleXY,k,k*aspect);
@@ -336,6 +349,10 @@ export function renderer(canvas, onError) {
         vehicle(...traffic);
       }
       resize();
+    },
+    distribution(fraction,ratios){
+      volume=fraction;coverage=ratios;
+      dirty=true;schedule();
     },
     weather(intensity,pumping,spill) {weather=[intensity,Number(pumping),Number(spill)];schedule()},
     feed(rate) {feed=rate;schedule()},
