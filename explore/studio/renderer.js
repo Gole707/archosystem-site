@@ -6,7 +6,8 @@ layout(location=2) in vec3 tint;
 layout(location=3) in vec2 meta;
 uniform vec2 angles, scaleXY;
 uniform vec3 center;
-uniform float volume;
+uniform float volume,clock;
+uniform vec3 weather;
 out vec3 N,base;
 out vec2 tag;
 vec3 rotate(vec3 p) {
@@ -16,10 +17,27 @@ vec3 rotate(vec3 p) {
 }
 void main(){
   vec3 local=pos;
-  if(meta.x>=9.) local.y=(local.y+.46)*volume-.46;
+  float id=meta.x;
+  if(id==9. || id==10.) local.y=(local.y+.46)*volume-.46;
+  if(id==11.) local.y=(local.y+.72)*volume-.72;
+  if(id>=14.) {
+    float seed=id-14.;
+    local.y+=.47+3.28*fract(seed*.37743-clock*2.);
+    if(seed>=weather.x*260.)local.y=-100.;
+  }
+  if(id==13. && weather.z<.5)local.y=-100.;
   vec3 p=rotate(local-center);
   gl_Position=vec4(p.xy*scaleXY,-p.z*.04,1.);
-  N=rotate(normal); base=tint; tag=meta.x>=9.?vec2(meta.x-6.,0.):meta;
+  N=rotate(normal); base=tint; tag=meta;
+  if(id==9. || id==10.)tag=vec2(id-6.,0.);
+  if(id==11.)tag=vec2(3.,0.);
+  if(id==12.) {
+    // Negative phase keeps the pumped outlet independent of surface runoff.
+    tag=vec2(3.,-tag.y);
+    if(weather.y<.5){base=vec3(.22,.31,.35); tag.y=0.;}
+  }
+  if(id==13.)tag.x=4.;
+  if(id>=14.)tag.x=0.;
 }`;
 const fragment = `#version 300 es
 precision highp float;
@@ -33,8 +51,9 @@ void main(){
   float rim=pow(1.-abs(n.z),3.);
   vec3 c=base*(.48+.62*max(dot(n,light),0.)+.11*n.y)+spec*.36+rim*vec3(.08,.16,.19);
   if(selected>0. && tag.x>0.) c*=abs(selected-tag.x)<.1?1.2:.67;
-  if(tag.y>0. && feed==0.) c=vec3(.24,.29,.32);
-  else if(tag.y>0.) c+=vec3(.55,.85,.95)*smoothstep(.78,1.,cos(6.283*(tag.y-clock*feed)));
+  float speed=tag.y<0.?1.:feed;
+  if(tag.y!=0. && speed==0.) c=vec3(.24,.29,.32);
+  else if(tag.y!=0.) c+=vec3(.55,.85,.95)*smoothstep(.78,1.,cos(6.283*(abs(tag.y)-clock*speed)));
   pixel=vec4(c,1.);
 }`;
 
@@ -53,14 +72,14 @@ export function renderer(canvas, onError) {
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
-  const u = Object.fromEntries(['scaleXY','angles','center','clock','selected','volume','feed'].map(k=>[k,gl.getUniformLocation(program,k)]));
+  const u = Object.fromEntries(['scaleXY','angles','center','clock','selected','volume','feed','weather'].map(k=>[k,gl.getUniformLocation(program,k)]));
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
   for(let i=0;i<4;i++) {
     gl.vertexAttribPointer(i,i===3?2:3,gl.FLOAT,false,44,i*12);
     gl.enableVertexAttribArray(i);
   }
   gl.enable(gl.DEPTH_TEST);
-  let feed=1, volume=.425, pins=[], dirty=true;
+  let weather=[0,0,0], feed=1, volume=.425, pins=[], dirty=true;
   let count=0, span, pitch, yaw, zoom, target, focus, selection, moving=false, visible=false;
   let request=0, last=0, phase=0, lost=false;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -90,6 +109,7 @@ export function renderer(canvas, onError) {
     }
     gl.uniform1f(u.volume,volume);
     gl.uniform1f(u.feed,feed);
+    gl.uniform3f(u.weather,...weather);
     gl.viewport(0,0,canvas.width,canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.uniform2f(u.scaleXY,k,k*aspect);
@@ -157,6 +177,7 @@ export function renderer(canvas, onError) {
     },
     focus(id,point) {selection=id;target=point; schedule()},
     play(value) {if (moving!==value) {moving=value;resize()}},
+    weather(intensity,pumping,spill) {weather=[intensity,Number(pumping),Number(spill)];schedule()},
     feed(rate) {feed=rate;schedule()},
     pose() {return {yaw,pitch,zoom,selection,target}},
     resume(pose) {({yaw,pitch,zoom,selection,target}=pose);focus=target;dirty=true;schedule()},

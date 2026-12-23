@@ -17,7 +17,7 @@ export function navigation(visit) {
     const place=document.createElement('span');
     const brand=document.createElement('strong');
     brand.textContent='ARCHO';
-    for (const [key,title] of Object.entries({earth:'Earth',water:'Water',power:'Power',matter:'Matter'})) {
+    for (const [key,title] of Object.entries({earth:'Earth',rain:'Rain',water:'Water',power:'Power',matter:'Matter'})) {
       const button=document.createElement('button');
       button.textContent=title;
       button.dataset.scaleView=key;

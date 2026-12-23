@@ -1,0 +1,45 @@
+#rain-tools,#rain-stops,.rain-actions {display:flex;flex-wrap:wrap;gap:.4rem}
+#study #rain-pins button {position:absolute;transform:translate(-50%,-50%);padding:0;border-radius:50%;min-width:31px;min-height:31px;width:31px;height:31px;border-color:#ebc694}
+#study[data-view=rain] .notes {padding:1.2rem clamp(1.1rem,2.4vw,2.8rem)}
+#study[data-view=rain] .notes h2 {font-size:clamp(1.65rem,2.35vw,2.55rem)}
+#study[data-view=rain] #concept,#feature-text {font-size:.94rem;margin:.6rem 0}
+#feature-text {color:#bad2dc}
+#study[data-view=rain] #model {height:clamp(245px,52dvh,715px)}
+#study #rain-stops button {flex:1;font-size:.84rem;padding:.32rem .42rem}
+#rain-time {width:min(440px,95%);margin-top:1rem;color:#c1d6dd}
+#rain-time output,#controls-rain output {float:right;color:#f5d69d}
+#rain-time input,#controls-rain input[type=range] {display:block;width:100%;height:28px;accent-color:#6cd8c8}
+#phase {text-align:center;margin:.1rem 0;font-size:.87rem}
+#rain-panel label {display:block;font-size:.92rem;margin:.45rem 0}
+#rain-panel #power-choice {display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;min-height:42px}
+#power-choice input {width:20px;height:20px;accent-color:#76cfbd}
+.storm-values {display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:.4rem;border-top:1px solid var(--rule);padding-top:.75rem;color:#c3d4dc;font-size:.8rem}
+.storm-values span {display:flex;flex-direction:column;justify-content:space-between}
+.storm-values b {font-size:clamp(1.05rem,1.6vw,1.5rem);color:#86dfce;font-weight:500}
+.storm-values #spilled {color:#ffbf84}
+.hydrograph {background:#0e2130;padding:.4rem .6rem;margin:.55rem 0}
+.hydrograph svg {display:block;width:100%;max-height:118px}
+.hydrograph>div {display:flex;justify-content:space-between;font-size:.77rem;color:#afcad4}
+#comparison {border-left:2px solid #f4bd82;margin-top:.85rem;padding:0 .8rem;font-size:.9rem;color:#ffdfad}
+#comparison button {margin:.3rem}
+#rain-total {color:#abcbd6;font-size:.9rem}
+#instrument [data-study=rain] {margin-right:.4rem}
+@media (max-width:959px) {
+ #study[data-view=rain] #model {height:clamp(190px,60vw,41dvh)}
+ #study[data-view=rain] #model-help {margin:.3rem}
+ #study #rain-pins button {width:26px;height:26px;min-width:26px;min-height:26px}
+ #rain-time {margin-top:.4rem;font-size:.82rem}
+}
+@media(max-width:510px) {
+ #study-nav nav button,#earth-nav nav button {font-size:.79rem;padding:.25rem .38rem}
+ #study-nav nav,#earth-nav nav {gap:0}
+ .hero-actions {grid-template-columns:repeat(4,minmax(0,1fr))}
+ .hero-actions .open-study {padding-inline:.15rem;font-size:.82rem}
+}
+@media(max-width:355px) {
+ #study-nav nav button,#earth-nav nav button {padding-inline:.25rem;font-size:.74rem}
+ #study #leave,#orbit #collapse {padding:.25rem;font-size:.75rem}
+}
+@media(max-height:700px) and (min-width:960px) {
+ #study[data-view=rain] .scene {position:static}
+}

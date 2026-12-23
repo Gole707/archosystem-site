@@ -1,4 +1,5 @@
 """Browser qualification against a loopback-only server. No deployment."""
+from storm import balances, storm
 from atlas import exercise_atlas
 from journey import journey, math_checks
 from studies import studies, fallback_model, motion_and_keyboard
@@ -491,9 +492,13 @@ def main():
                         count=math_checks(page,origin)
                         require(count==975,"Incomplete scenario coverage")
                         receipt["water_balance_cases"]=count
+                        receipt["storm_cases"]=balances(page)
+                        require(receipt["storm_cases"]==73593,"Incomplete storm coverage")
                     check("Geographic picking and all pump outage balances",check_math)
                 check(label+" globe / district / power / matter continuity",
                       lambda: journey(page,origin,label,screenshot))
+                check(label+" stormwater / pavement / material / power continuity",
+                      lambda: storm(page,origin,label,screenshot))
                 if w==390:
                     check("WebGL 2 unavailable / accessible lesson and balance",
                           lambda: fallback_model(page,origin))

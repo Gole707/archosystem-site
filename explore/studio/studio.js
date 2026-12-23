@@ -4,10 +4,11 @@ import {equipment,experiment} from './supply.js';
 import {lessons} from './lessons.js';
 const q = id => document.getElementById(id);
 const study=q('study'), canvas=q('model');
+let rain;
 let part=false, gridModel, gridIndex=0, lastMatter='Cu', lastPart=false, originScene='water';
 let waterIndex=0, linked=false, timer=0, flowRate=1;
 const snapshots=new Map();
-const layer=()=>mode==='power'||mode==='water'?mode:'matter';
+const layer=()=>['power','rain','water'].includes(mode)?mode:'matter';
 const sceneKey=()=>mode+(part?'-part':'');
 function remember() {
   if (!mode) return;
@@ -38,6 +39,7 @@ const all=s=>document.querySelectorAll(s);
 function run(value) {
   clearInterval(timer);
   playing=value;
+  if(mode==='rain' && rain){rain.play(value);return}
   const replay=mode==='power';
   q('animate').textContent=replay?(value?'Pause timeline':'Play timeline'):(value?'Pause flow':'Play flow');
   if(replay && value){
@@ -58,7 +60,7 @@ function unavailable() {
   run(false);
   canvas.hidden=true;
   q('pins').hidden=true;
-  q('grid-pins').hidden=true;
+  q('grid-pins').hidden=q('rain-pins').hidden=true;
   q('unavailable').hidden=false;
   document.querySelector('.model-tools').hidden=true;
   q('model-help').hidden=true;
@@ -146,28 +148,30 @@ function link(label,href) {
 }
 function show(next,i=0,asPart=false,overview=false,restore=false) {
   if(study.dataset.active==='yes')remember();
+  if(mode==='rain')rain.leave();
   study.dataset.active='yes';
   part=asPart;
   mode=next;
   run(false);
-  const water=mode==='water', h2o=mode==='H2O', power=mode==='power';
+  const storm=mode==='rain', water=mode==='water', h2o=mode==='H2O', power=mode==='power';
   const previous=restore?snapshots.get(sceneKey()):null;
   highlight(layer());
   study.dataset.view=layer();
   engine?.feed(1);
-  q('return-context').hidden=water;
-  q('return-context').textContent=power?'Return to water':originScene==='power'?'Back to power':'Back to water';
-  q('return-context').onclick=()=>switchScene(power?'water':originScene);
+  q('return-context').hidden=water||storm;
+  const toRain=originScene==='rain';
+  q('return-context').textContent=toRain?'Back to rain':power?'Return to water':originScene==='power'?'Back to power':'Back to water';
+  q('return-context').onclick=()=>switchScene(power&&!toRain?'water':originScene);
   for (const id of ['equipment','grid-readout','outage'])q(id).hidden=!power;
   q('grid-pins').hidden=!power||failed;
-  document.querySelector('.scene-tabs').hidden=power;
-  q('prompt').hidden=power;
+  document.querySelector('.scene-tabs').hidden=power||storm;
+  q('prompt').hidden=power||storm;
   for(const button of all('[data-mode]')) button.setAttribute('aria-pressed',button.dataset.mode===mode);
   for(const id of ['stages','animate','realm-link','map-link','crystal-link','case'])q(id).hidden=!water;
   q('linked').hidden=q('balance').hidden=q('study-geography').hidden=true;
   if(power)for(const id of ['animate','realm-link','map-link','crystal-link','case'])q(id).hidden=false;
-  q('frame').hidden=water||power||h2o||part;
-  q('part').hidden=power||water||h2o;
+  q('frame').hidden=storm||water||power||h2o||part;
+  q('part').hidden=storm||power||water||h2o;
   q('part').textContent=part?'Crystal':'Component';
   q('pins').hidden=!water||failed;
   engine?.markers([]);
@@ -175,7 +179,9 @@ function show(next,i=0,asPart=false,overview=false,restore=false) {
   q('element-link').disabled=q('element-select').disabled;
   q('forward').disabled=h2o && q('element-select').disabled;
   q('realm-link').disabled=q('map-link').disabled=document.querySelector('[data-metric=ocean]').disabled;
-  if (power) {
+  if (storm) {
+    rain.enter();
+  } else if (power) {
     if(!failed) {
       engine.load(gridModel.grid(),[7.2,3.75,.32,.40]);
       engine.markers(gridModel.nodes.map((point,j)=>({point,element:q('grid-pins').children[j]})));
@@ -249,7 +255,12 @@ async function launch(button,scene) {
     },{once:true});
   }
   try {
-    const [library,graphics,grid]=await Promise.all([import('./models.js'),import('./renderer.js').catch(()=>null),import('./grid.js')]);
+    const [library,graphics,grid,storm]=await Promise.all([import('./models.js'),import('./renderer.js').catch(()=>null),import('./grid.js'),import('./rain.js')]);
+    rain??=storm.rainStudy({
+      getEngine:()=>failed?null:engine,openMaterial:symbol=>show(symbol),
+      openPower:()=>switchScene('power'), setElement:elementLink, stop:()=>run(false),
+      inspectRealm:()=>exitTo(()=>document.querySelector('[data-deck-realm="6"]').click())
+    });
     gridModel=grid;
     models=library;
     if (!study.open) return;
@@ -259,6 +270,7 @@ async function launch(button,scene) {
     }
     if (!study.open)return;
     if(scene)switchScene(scene);
+    else if(key==='rain'||(key==='realm'&&realm==='Stormwater'))switchScene('rain');
     else if(key==='matter')switchScene('matter');
     else if(key==='power'||(key==='realm'&&realm==='Energy'))switchScene('power');
     else show(key==='current'?q('element-select').value:key==='H2O'?key:'water',i,false,key==='water');
@@ -306,7 +318,7 @@ q('frame').onclick=()=>{
   q('frame').setAttribute('aria-pressed',frame);
   show(mode);
 };
-q('home-view').onclick=()=>{engine.reset();engine.focus(mode==='power'?gridIndex+1:mode==='water'?index+1:0,[0,0,0,1])};
+q('home-view').onclick=()=>{engine.reset();engine.focus(mode==='rain'?rain.selection():mode==='power'?gridIndex+1:mode==='water'?index+1:0,[0,0,0,1])};
 q('left').onclick=()=>engine.adjust(-.28,0);
 q('right').onclick=()=>engine.adjust(.28,0);
 q('closer').onclick=()=>engine.adjust(0,0,1.2);

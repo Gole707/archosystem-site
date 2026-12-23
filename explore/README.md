@@ -145,3 +145,26 @@ that experiment. “Separate one-hour test” restores the independent steady-fl
 exercise. Neither model computes pressure, electrical loading or water quality.
 The browser suite checks all 975 slider combinations, country picking and
 camera continuity through the six projected water markers at three widths.
+
+## Build 04 · Follow a storm
+
+Open Rain in the shared navigation or select Stormwater in the realm deck.
+Drag the clock or play the storm. Pin a scenario and change sealed area to
+compare three-hour overflow and basin storage. Open the pavement to inspect
+four layers, then follow calcium or silicon into Matter. The same study
+retains the comparison while moving between views until the page reloads.
+
+One hectare receives uniform rain for one hour. Every millimetre supplies
+10 m³. Roofs represent 20% of the hectare and eight plots represent 10% each.
+Unsealed land retains the first 25 mm over its own area. An initially empty
+150 m³ basin receives all runoff immediately. A separate 120 m³/h pump
+releases available water after any linked outage ends. Only outage duration
+is shared with Power. Restoring a linked pin also restores that duration.
+The balance splits at saturation, power restoration and rain cessation.
+The chart samples at five-minute intervals. Orange on the bank indicates
+that overflow has occurred. The pavement is a schematic material study.
+The scenario uses illustrative values independent of country and year.
+
+The browser suite checks all 73,593 selectable storm states for conservation,
+pump limits and storage bounds. It exercises the realm entry, comparison,
+material and power round trips and the WebGL fallback.

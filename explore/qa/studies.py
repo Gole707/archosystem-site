@@ -106,6 +106,11 @@ def fallback_model(page, origin):
     expect(page.locator('#balance-result')).to_contain_text('85 m³')
     page.click('[data-mode=Si]')
     expect(page.locator('#study-title')).to_have_text('Diamond cubic')
+    page.click("#study-nav [data-scale-view=rain]")
+    page.locator("#sealed").press("Home")
+    expect(page.locator("#spilled")).to_have_text("0 m³")
+    page.click("#section-view")
+    expect(page.locator("#feature-text")).to_contain_text("Calcium")
 
 
 def motion_and_keyboard(page, origin):
