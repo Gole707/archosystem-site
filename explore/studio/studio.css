@@ -117,3 +117,18 @@ body:has(#study[open]) {overflow:hidden}
   #orbit #layer-title {margin:0}
   #magnify {gap:.35rem}
 }
+
+/* The study grid and its title are hidden while scene imports resolve. */
+#study-preparing{display:none}
+#study[aria-busy] #study-preparing{
+  position:fixed;inset:0;display:grid;place-content:center;text-align:center;
+  pointer-events:none;font-size:clamp(1.4rem,4vw,3.3rem);letter-spacing:-.035em;
+  background:linear-gradient(180deg,#050e19bf,#07172680,#08131df2),url('../../assets/earth-horizon-20261030.webp') center/cover
+}
+#study-preparing span{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:#ffe2a2}
+#study-preparing:after{content:"";width:4rem;height:2px;margin:1.5rem auto;background:#98e5df}
+@media(prefers-reduced-motion:no-preference){
+  #study-preparing:after{animation:study-pulse 1.4s ease-in-out infinite alternate}
+}
+@keyframes study-pulse{from{transform:scaleX(.45)}to{transform:scaleX(1.7)}}
+.hero-actions #day-launch{background:#a9ebdc;border-color:#bdf7e8;color:#092636;font-weight:600}

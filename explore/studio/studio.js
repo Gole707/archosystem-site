@@ -367,6 +367,7 @@ async function launch(button,scene) {
   for(const button of q('study-nav').querySelectorAll('button'))button.disabled=true;
   study.showModal();
   study.setAttribute('aria-busy','true');
+  study.scrollTop=0;
   q('study-title').textContent='Preparing the study…';
   const earth=document.querySelector('[data-earth-motion]');
   if (earth.dataset.motionState==='playing') {
