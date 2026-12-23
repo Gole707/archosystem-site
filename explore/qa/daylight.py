@@ -86,7 +86,7 @@ def daylight(page,origin,label,screenshot):
     expect(page.locator('#day-active')).to_contain_text('105.7 m³')
     expect(page.locator('#day-saved')).to_contain_text('158.3 m³')
     shot('night-side')
-    shot('comparison','#day-sites')
+    shot('day-comparison','#day-sites')
     page.click('#day-swap')
     expect(page.locator('#day-name')).to_have_text('Lisbon')
     page.click('#day-sites button:nth-child(2)')

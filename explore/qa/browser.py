@@ -63,6 +63,7 @@ def screenshot(page, name, target):
                (img.complete && img.naturalWidth>0);
     })""",timeout=10000)
     path=OUT/(name+".png")
+    require(not any(r["file"]==path.name for r in captures),"Duplicate capture path: "+path.name)
     page.screenshot(path=str(path),full_page=False,animations="disabled")
     pixels=path.read_bytes()
     width,height=struct.unpack(">II",pixels[16:24])
