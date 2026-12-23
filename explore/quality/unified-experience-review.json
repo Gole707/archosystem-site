@@ -15,15 +15,15 @@
     "truthful institutional presentation"
   ],
   "gates": {
-    "Q01": "baseline screenshot review recorded; corrected candidate awaits viewport review and owner judgment",
+    "Q01": "baseline and corrected viewport review recorded; owner visual judgment and active-workspace refinement open",
     "Q02": "existing evidence boundaries retained; independent review open",
-    "Q03": "baseline passed; navigation/loading fixes and targeted qualification added",
+    "Q03": "15/15 correction groups passed; unbriefed visitor walkthrough open",
     "Q04": "original editorial copy; owner review open",
-    "Q05": "responsive hierarchy; physical-device/accessibility review open",
+    "Q05": "emulated viewports, navigation/focus/keyboard passed; physical-device and assistive-technology review open",
     "Q06": "local assets only; measured performance review open",
-    "Q07": "research and operational readiness distinguished; claims review open",
-    "Q08": "shared owner preserved; section continuity fixes await candidate qualification",
-    "Q09": "no release authorization"
+    "Q07": "founder/company and development/availability distinctions clarified; broader claims review open",
+    "Q08": "single shared owner and context preserved by regression; cross-page public navigation remains open",
+    "Q09": "immutable correction manifest and screenshot hashes verified; no production authorization"
   },
   "production_authorized": false,
   "qa09": {
@@ -34,5 +34,17 @@
     "artifact_sha256": "f56fe9e53ee1dc34de9a5748abf8ffe4527f096ad791ed5ffe83ef082813cbb7",
     "scope": "12 automated groups passed;29 full-page screenshots have repeated content after8192px and cannot evidence those portions"
   },
-  "reference_review": "W3-Q01-reference-review.md"
+  "reference_review": "W3-Q01-reference-review.md",
+  "reference_review_status": "completed; owner visual acceptance remains open",
+  "w3_q01_correction": {
+    "commit": "85e082e5ac098bc23345949c1b9d04c90780bf7c",
+    "run": 51216897827,
+    "conclusion": "success",
+    "checks_passed": 15,
+    "artifact_id": 17614276555,
+    "artifact_sha256": "d8fe7b74db42f7bf7f965dd4f9e20da4141508cd910ab99dcb66adb3a6dee891",
+    "capture_count": 134,
+    "capture_manifest": "capture-manifest.json",
+    "visual_review": "targeted desktop, tablet and mobile captures inspected; owner acceptance open"
+  }
 }

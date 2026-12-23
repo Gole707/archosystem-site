@@ -8,7 +8,7 @@ Retain the W3-R03E arrival, restrained visual identity and three question-led en
 
 The baseline establishes a credible direction. It does not yet deliver a consistently refined public experience. The main weakness is the distance between a visitor's question and its useful answer, particularly on small screens. Additional element identities or datasets would not resolve that weakness.
 
-This record distinguishes observed baseline findings from corrections in the current development candidate. Candidate implementation is not visual acceptance. No weighted score is used, and this review does not authorize production deployment or a merge.
+This record distinguishes observed baseline findings from corrections in the current development candidate. The correction candidate passed automated qualification and received a second screenshot review. Owner visual acceptance remains open. No weighted score is used, and this review does not authorize production deployment or a merge.
 
 ## Evidence and method
 
@@ -22,8 +22,10 @@ This record distinguishes observed baseline findings from corrections in the cur
 | Verified archive SHA-256 | `f56fe9e53ee1dc34de9a5748abf8ffe4527f096ad791ed5ffe83ef082813cbb7` |
 | Local archive name | `ARCHO_W3_R03E_QA09.zip`, 116,785,321 bytes |
 | Baseline browser scope | Chromium 134.0.6998.35; emulated viewports and software WebGL |
-| Corrected candidate commit | Pending final qualification record |
-| Corrected candidate evidence | Pending final run and capture-manifest reference |
+| Corrected candidate commit | `85e082e5ac098bc23345949c1b9d04c90780bf7c` |
+| Corrected candidate evidence | [Run 51216897827](https://github.com/Gole707/archosystem-site/actions/runs/51216897827), 15/15 check groups passed; artifact `17614276555`; 134 viewport captures and `capture-manifest.json` |
+| Corrected archive SHA-256 | `d8fe7b74db42f7bf7f965dd4f9e20da4141508cd910ab99dcb66adb3a6dee891` |
+| Corrected evidence checks | Archive size 20,161,474 bytes; all 134 image hashes and dimensions verified; clean source tree |
 
 The review inspected actual baseline screenshots at 1440×900, 768×1024, 390×844 and 320×568, with additional image-byte checks across the archive. It also inspected the local navigation, content and qualification changes. Public reference pages below informed information architecture and editorial decisions; their rendered layouts were not independently audited.
 
@@ -58,7 +60,15 @@ The candidate hides the empty selected-reference panel, places orientation contr
 
 Public relationship labels now describe material origin, transformation, component and engineering application. The independent-review limitation remains visible in readable language. Institutional copy explicitly distinguishes the founder's documented project role from ArchoSystem's development-stage technology; it does not transfer all prior project experience into company delivery claims.
 
-Qualification changes replace long full-page images with viewport captures and a contextual manifest, and record source hashes and whether the working tree was modified. The final candidate run and visual rereview must substantiate these changes before their findings are marked closed. No additional data scope or independent scientific validation is claimed by this correction pass.
+Qualification changes replace long full-page images with viewport captures and a contextual manifest, and record source hashes and whether the working tree was modified. The exact correction candidate passed all 15 check groups. Its 134 captures have verified hashes and actual viewport dimensions. The six standard viewport journeys recorded no external runtime requests, HTTP errors or page errors. A second screenshot review confirmed the targeted visual corrections. No additional data scope or independent scientific validation is claimed by this correction pass.
+
+### Corrected visual rereview
+
+The 320×568 arrival now shows the entire primary action and the company introduction link. The 390×844 Matter entrance lands directly at the heading, four journey choices and Copper explanation. The complete 18-column identity table fits the reviewed 1440px desktop and 768px tablet captures. The institutional captures now start at their heading, with separate mobile continuation images showing the contact and return paths. Relationship evidence uses readable public language and still identifies its pending independent review.
+
+The remaining small-screen weakness is the Earth working state: at 320×568, the heading, perspective controls and reference metrics still precede most of the globe. This is part of the next workspace composition review. A final wording refinement uses “System realms” on the 18-realm metric to avoid splitting “Infrastructure” inside a word on the narrowest screen. The reviewed desktop identity remains intact.
+
+The navigation/history tests establish retained perspective and material selection through section navigation and return links. Delayed-response tests establish that the latest guided request survives loading; a forced reference failure leaves an unavailable state rather than an endless loading message. The keyboard test establishes one table entry point, directional movement, explicit selection and a single Tab exit. These findings close the specific defects reviewed here; they do not certify assistive-technology behavior or every linked public page.
 
 ## Public reference framework
 
@@ -75,15 +85,15 @@ These references contribute principles, not copied imagery, text, code or brandi
 
 | Gate | Current assessment | Required evidence still open |
 | --- | --- | --- |
-| Q01 — Visual identity | Direction retained; baseline visual findings recorded; candidate corrections awaiting rereview. | Corrected desktop/tablet/mobile captures and owner judgment. |
+| Q01 — Visual identity | Direction retained; baseline and corrected screenshots reviewed; targeted defects corrected. | Owner visual judgment; deeper active-workspace composition. |
 | Q02 — Scientific integrity | Scope distinctions retained; this is an experience review. | Independent source reconciliation, element transcription comparison and relationship-specific review. |
-| Q03 — Functional depth | Baseline automated journeys passed; navigation defects identified and addressed in candidate code. | Exact candidate regression results and an unbriefed visitor walkthrough. |
+| Q03 — Functional depth | Exact correction candidate passed 15/15 groups, including navigation, delayed data and keyboard regressions. | An unbriefed visitor walkthrough and linked-destination continuity. |
 | Q04 — Content quality | Question-led entrances and publication bridges are useful; working explanations remain uneven in depth. | Editorial review of complete journeys and prioritized content expansion. |
-| Q05 — Usability and accessibility | Responsive, focus and keyboard corrections are implemented candidates. | Candidate tests, screen-reader/manual review and physical-device checks. |
+| Q05 — Usability and accessibility | Viewport, focus, history and keyboard corrections passed their targeted browser checks. | Screen-reader/manual review and physical-device checks. |
 | Q06 — Performance and resilience | Existing local-asset and fallback approach retained. | Performance targets and measured results on defined devices/networks. |
-| Q07 — Institutional credibility | Clearer founder/company and research/product distinctions proposed. | Claims and portfolio attribution review; representative inquiry walkthrough. |
-| Q08 — System continuity | Shared observation ownership and public routes retained; perspective continuity corrected in candidate code. | Regression evidence and consistent navigation through linked public destinations. |
-| Q09 — Release evidence | Exact baseline identified; screenshot defect disclosed; replacement evidence pending. | Final immutable candidate manifest, remaining release checks and explicit owner release authorization. |
+| Q07 — Institutional credibility | Founder/company and research/product distinctions are explicit in the corrected screenshots. | Claims and portfolio attribution review; representative inquiry walkthrough. |
+| Q08 — System continuity | Shared observation ownership and public routes retained; perspective continuity passed regression checks. | Consistent navigation through linked public destinations. |
+| Q09 — Release evidence | Exact baseline and corrected candidate identified; capture defect disclosed; replacement manifest verified. | Remaining release checks and explicit owner release authorization. |
 
 An automated pass does not close the independent scientific, accessibility, physical-device or owner review items.
 
@@ -98,3 +108,7 @@ Second, unify movement through exploration, the Copper article, publications, po
 Third, strengthen institutional presentation with selected, accurately attributed examples. Identify the founder's actual role in portfolio work and distinguish ArchoSystem research, prototype development and available capabilities. Let evidence and practical engineering questions establish credibility.
 
 Owner review should settle the desired balance between persistent Earth visibility and deep material reading, the visual rhythm of the working states, and which public portfolio examples best support the institutional narrative. These are concrete design decisions for review of the corrected candidate, not reasons to postpone routine fixes. Completion evidence should show an unbriefed visitor entering a question, finding an explanation and source, following a relevant publication, returning to exploration, and locating the company and inquiry path across desktop, tablet and mobile.
+
+## Review disposition
+
+W3-Q01 is complete as a development reference review and focused correction pass. The correction evidence supports the selected fixes. It does not approve a production release. The next substantial objective is **W3-R03E.1 — Active Workspace and Public Continuity**: visual excellence at the point of use, deeper explanations, intuitive movement across public destinations and an institutional narrative grounded in accurately attributed examples. Quantitative Copper scenarios, detailed material properties, private runtime integration and independent scientific acceptance remain outside this review.

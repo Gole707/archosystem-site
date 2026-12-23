@@ -26,3 +26,7 @@ Preserve the qualified Earth and People foundation. Recover existing public mate
 
 ## Baseline evidence
 QA06 commit 4805bdef475c4400caf5cdafc9af4c0a9ce58503, run 50959873168, 12/12 groups passed (Chromium emulated viewports/software WebGL). Latest screenshot review not yet recorded here. Country density, projections, settlement distribution, source reconciliation, physical-device and owner visual acceptance remain open. Production main db3ef58fc6ff unchanged.
+
+## W3-Q01 reference review
+
+The [completed development reference review](W3-Q01-reference-review.md) records baseline W3-R03E findings and the qualified correction candidate `85e082e5ac098bc23345949c1b9d04c90780bf7c`: 15/15 automated groups passed, 134 viewport captures with verified hashes, and targeted desktop/tablet/mobile screenshot rereview. The earlier full-page evidence repetition is documented rather than treated as visual acceptance. Owner visual judgment, physical-device/accessibility review, independent source reconciliation and release authorization remain open. This entry supplements the historical baseline above.
