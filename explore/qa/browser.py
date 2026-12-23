@@ -1,4 +1,5 @@
 """Browser qualification against a loopback-only server. No deployment."""
+from atlas import exercise_atlas
 import functools
 import hashlib
 import json
@@ -86,7 +87,7 @@ def main():
     origin=f"http://127.0.0.1:{server.server_port}"
     try:
         with sync_playwright() as p:
-            browser=p.chromium.launch(args=["--use-angle=swiftshader","--enable-unsafe-swiftshader"])
+            browser=p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"),args=["--use-angle=swiftshader","--enable-unsafe-swiftshader"])
             receipt["browser"]=browser.version
             for w,h in SIZES:
                 label=f"{w}x{h}"
@@ -240,6 +241,8 @@ def main():
                     page.locator("#zoom-reset").click()
                     expect(page.locator("#zoom-level")).to_have_text("100%")
                     require(page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),"page horizontal overflow")
+                    if w in (1440,390,320):
+                        exercise_atlas(page, origin, label, screenshot)
                     require(not errors,"page errors: "+str(errors))
                     require(not failed,"HTTP errors: "+str(failed))
                     require(not external,"external requests: "+str(external))

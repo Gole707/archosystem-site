@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 200">
+<defs>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#203342" fill="none"/></pattern>
+<linearGradient id="copper"><stop stop-color="#884321"/><stop offset=".35" stop-color="#ffcb91"/><stop offset=".8" stop-color="#c3622f"/><stop offset="1" stop-color="#77351f"/></linearGradient>
+<linearGradient id="steel" x2=".15" y2="1"><stop stop-color="#70838e"/><stop offset=".38" stop-color="#c5cfcf"/><stop offset="1" stop-color="#314553"/></linearGradient>
+</defs>
+<rect width="450" height="200" fill="url(#grid)"/>
+<path d="M108 50L295 12C388 0 414 135 327 151L142 189Z" fill="url(#steel)" stroke="#b1cbd3"/>
+<circle cx="125" cy="120" r="71" fill="#bdc7c7" stroke="#ecdfbd"/>
+<circle cx="125" cy="120" r="49" fill="#223748"/>
+<path d="M98 161A49 49 0 0 1 144 75Q79 105 98 161" fill="#0a1826"/>
+<circle cx="125" cy="60" r="2" transform="rotate(0 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(12 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(24 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(36 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(48 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(60 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(72 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(84 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(96 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(108 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(120 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(132 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(144 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(156 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(168 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(180 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(192 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(204 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(216 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(228 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(240 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(252 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(264 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(276 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(288 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(300 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(312 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(324 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(336 125 120)" fill="#687880"/>
+<circle cx="125" cy="60" r="2" transform="rotate(348 125 120)" fill="#687880"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 200">
+<defs>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#203342" fill="none"/></pattern>
+<linearGradient id="copper"><stop stop-color="#884321"/><stop offset=".35" stop-color="#ffcb91"/><stop offset=".8" stop-color="#c3622f"/><stop offset="1" stop-color="#77351f"/></linearGradient>
+<linearGradient id="steel" x2=".15" y2="1"><stop stop-color="#70838e"/><stop offset=".38" stop-color="#c5cfcf"/><stop offset="1" stop-color="#314553"/></linearGradient>
+</defs>
+<rect width="450" height="200" fill="url(#grid)"/>
+<rect x="110" y="34" width="230" height="132" rx="16" fill="none" stroke="#526b7d" stroke-width="26"/>
+<path d="M110 30H340V170H110Z" fill="none" stroke="#92a9b5" stroke-width="2"/>
+<rect x="69" y="48" width="82" height="13" rx="6" fill="url(#copper)" stroke="#41291f"/>
+<rect x="69" y="61" width="82" height="13" rx="6" fill="url(#copper)" stroke="#41291f"/>
+<rect x="69" y="74" width="82" height="13" rx="6" fill="url(#copper)" stroke="#41291f"/>
+<rect x="69" y="87" width="82" height="13" rx="6" fill="url(#copper)" stroke="#41291f"/>
+<rect x="69" y="100" width="82" height="13" rx="6" fill="url(#copper)" stroke="#41291f"/>
+<rect x="69" y="113" width="82" height="13" rx="6" fill="url(#copper)" stroke="#41291f"/>
+<rect x="69" y="126" width="82" height="13" rx="6" fill="url(#copper)" stroke="#41291f"/>
+<rect x="69" y="139" width="82" height="13" rx="6" fill="url(#copper)" stroke="#41291f"/>
+<rect x="299" y="48" width="82" height="13" rx="6" fill="url(#copper)" stroke="#41291f"/>
+<rect x="299" y="61" width="82" height="13" rx="6" fill="url(#copper)" stroke="#41291f"/>
+<rect x="299" y="74" width="82" height="13" rx="6" fill="url(#copper)" stroke="#41291f"/>
+<rect x="299" y="87" width="82" height="13" rx="6" fill="url(#copper)" stroke="#41291f"/>
+<rect x="299" y="100" width="82" height="13" rx="6" fill="url(#copper)" stroke="#41291f"/>
+<rect x="299" y="113" width="82" height="13" rx="6" fill="url(#copper)" stroke="#41291f"/>
+<rect x="299" y="126" width="82" height="13" rx="6" fill="url(#copper)" stroke="#41291f"/>
+<rect x="299" y="139" width="82" height="13" rx="6" fill="url(#copper)" stroke="#41291f"/>
+<path d="M72 55H30M72 144H30M378 55H420M378 144H420" stroke="#eda477" stroke-width="5"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 200">
+<defs>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#203342" fill="none"/></pattern>
+<linearGradient id="copper"><stop stop-color="#884321"/><stop offset=".35" stop-color="#ffcb91"/><stop offset=".8" stop-color="#c3622f"/><stop offset="1" stop-color="#77351f"/></linearGradient>
+<linearGradient id="steel" x2=".15" y2="1"><stop stop-color="#70838e"/><stop offset=".38" stop-color="#c5cfcf"/><stop offset="1" stop-color="#314553"/></linearGradient>
+</defs>
+<rect width="450" height="200" fill="url(#grid)"/>
+<g stroke="#b0cdda" stroke-linejoin="round">
+<path d="M66 80L249 19H385L202 80Z" fill="#8faebd"/>
+<path d="M202 80L385 19V34L202 95ZM142 95L325 34V111L142 172Z" fill="#284460"/>
+<path d="M142 165L325 104H385L202 165Z" fill="#718e9e"/>
+<path d="M202 165L385 104V119L202 180Z" fill="#284460"/>
+<path d="M66 80H202V95H142V165H202V180H66V165H126V95H66Z" fill="#deb57d"/>
+</g>
+</svg>

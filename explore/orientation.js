@@ -2,7 +2,7 @@
 const q=s=>document.querySelector(s);
 let pinned=null, observer=null, watched=null;
 try{const p=JSON.parse(sessionStorage.getItem('archo.orientation.v1')||'null');if(p&&Number.isFinite(p.lon)&&Number.isFinite(p.lat)&&Math.abs(p.lon)<=180&&Math.abs(p.lat)<=90)pinned=p;}catch{}
-function apply(lon,lat){
+export function apply(lon,lat){
  const c=q('canvas[data-earth-globe]');const out=q('#orientation-status');
  if(!Number.isFinite(lon)||!Number.isFinite(lat)||Math.abs(lon)>180||Math.abs(lat)>90){out.textContent='Enter longitude −180 to 180 and latitude −90 to 90.';return false;}
  if(!c||!window.ArchoGlobe?.setOrientation(c,lon,lat)){out.textContent='Geographic orientation unavailable until WebGL is ready.';return false;}
