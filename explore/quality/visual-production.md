@@ -16,3 +16,13 @@ A separate loopback trial used the BUILD 12 wastewater triangles at 886 × 500, 
 ## Review
 
 Check the day boundary, selected location, overflow and delivery units, water cut surfaces, station highlighting, plate switch, keyboard navigation, native selects at narrow widths and no-WebGL text. Compare against the same camera and scenario on the baseline. Original public educational examples carry no product qualification. Software Chromium evidence still requires owner visual review and real-device validation.
+
+## BUILD 14 · Continuous water journey
+
+Start with Daylight and choose Follow water in 3D. The journey runs the idealised power dispatch, pressure-limited supply, delayed collection and inlet solids split for one delivery cohort. Solar time is apparent local time. The initial slider position is 90 minutes into the run. The 24 supply intervals and three trailing return intervals share one time cursor. After supply ends the supply totals remain fixed. The cumulative ribbon encodes five mutually exclusive destinations in cubic metres. Battery energy, pump energy and solids mass have separate units. The district, inlet and tank are hypothetical, with no equipment capacity claim.
+
+Pinning retains the entire run in memory for comparisons at matched elapsed times. Applying a run copies the experiment inputs into the detailed studies. The treatment handoff uses the cumulative volume actually admitted at the cursor. Returning with Journey restores the saved experiment. The standalone daylight strip still shows the volume-only reference before pressure constraints.
+
+The radial section is original swept geometry. Its exposed liquid faces, grains and scraper show the process schematically. The mass estimate uses a user-specified capture fraction, with no settling kinetics inferred from the drawing. The panel shader attenuates the studio reflection on photovoltaic cells. During normal orbit the renderer reuses the interpolated lighting path. A final frame resolves contact shadows and studio finishes. Dynamic sunlight, moving structures and technical illustrations retain their dedicated paths.
+
+The Chromium tests check the shared cursor, applied batch, return through Earth, inlet shutoff and pin comparison. The 24,192 linked cases cover 864 configurations at 28 instants. Screen captures wait for the queued frame and WebGL completion before the new illustration comparisons. Review the rendered images alongside the balance checks.

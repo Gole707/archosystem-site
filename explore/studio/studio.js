@@ -7,7 +7,13 @@ import {equipment,experiment} from './supply.js';
 import {lessons} from './lessons.js';
 const q = id => document.getElementById(id);
 const study=q('study'), canvas=q('model');
+let journey,departure;
 const resumeDay=observatory((site,settings,hour,button)=>{
+  if(button===q('trace-launch')){
+    departure={site,settings:{...settings,latitude:site.latitude,start:hour}};
+    launch(button,'trace');
+    return;
+  }
   q('season').value=settings.declination;
   q('sun-lat').value=site.latitude;
   q('pv-start').value=clock(hour);
@@ -15,15 +21,49 @@ const resumeDay=observatory((site,settings,hour,button)=>{
   q('solar-default').hidden=true;
   launch(button,'observatory');
 });
-q('day-back').onclick=()=>study.close();
+let fromJourney=false;
+q('day-back').onclick=()=>{
+  if(!fromJourney)return study.close();
+  show('trace');
+  q('trace-earth').focus({preventScroll:true});
+};
+function applyJourney(stage,s,series,tick,label){
+  // Explicit copy. A detailed study may explore a different case without
+  // invalidating the pinned cohort or changing the saved camera.
+  const inputs={
+    'sun-lat':s.latitude,'sun-tilt':s.tilt,collector:s.area,season:s.declination,
+    'pv-start':clock(s.start),'sun-hour':(s.start+tick/4)%24,
+    'pack-size':s.capacity,'day-pack':s.capacity,'pack-start':s.initial,
+    'service-bore':s.diameter,'return-share':s.share,'plant-limit':s.limit,
+    'buffer-size':s.buffer,'batch-conc':s.concentration,'batch-split':s.capture
+  };
+  for(const [id,value] of Object.entries(inputs))q(id).value=value;
+  q('solar-default').hidden=true;
+  const frames=series.slice(0,25).map(f=>f.supply);
+  network.source({rates:frames.slice(0,24).map(f=>f.inlet),label},Math.min(tick,24));
+  sewer.source({frames,label,bore:s.diameter,tick});
+  fromJourney=true;
+  q('day-back').textContent='Journey';
+  if(stage===3){
+    const batch=q('sewer-batch');
+    batch.dataset.volume=series[tick].row.sent;
+    batch.textContent=label+' · '+series[tick].row.sent.toFixed(1)+' m³ admitted after '+tick/4+' h. Daily examples below are independent.';
+    enterWorks('waste');
+    works.select(1);
+  }else{
+    if(stage===4)originScene='solar';
+    show(['solar','service','sewer',null,'Si'][stage]);
+  }
+  q('study-title').focus({preventScroll:true});
+}
 let rain,works,bridge,solar,network,sewer;
 let part=false, gridModel, gridIndex=0, lastMatter='Cu', lastPart=false, originScene='water';
 let waterIndex=0, linked=false, timer=0, flowRate=1;
 const snapshots=new Map();
-const layer=()=>['sewer','service','lift','battery','solar','bridge','works','power','rain','water'].includes(mode)?mode:'matter';
+const layer=()=>['trace','sewer','service','lift','battery','solar','bridge','works','power','rain','water'].includes(mode)?mode:'matter';
 const sceneKey=()=>mode+(part?'-part':'');
 function remember() {
-  if (!mode) return;
+  if (!mode||mode==='trace') return;
   if(engine && !failed)snapshots.set(sceneKey(),{pose:engine.pose(),playing});
   if(layer()==='matter') {lastMatter=mode;lastPart=part}
   else originScene=mode;
@@ -236,7 +276,12 @@ function show(next,i=0,asPart=false,overview=false,restore=false,facility) {
   q('element-link').disabled=q('element-select').disabled;
   q('forward').disabled=h2o && q('element-select').disabled;
   q('realm-link').disabled=q('map-link').disabled=document.querySelector('[data-metric=ocean]').disabled;
-  if(collecting){
+  if(mode==='trace'){
+    journey.enter(fromJourney?null:departure);
+    fromJourney=false;
+    study.scrollTop=0;
+    return;
+  }else if(collecting){
     sewer.enter(!restore);
   }else if(serving){
     network.enter(!restore);
@@ -315,6 +360,8 @@ async function launch(button,scene) {
   const key=button.dataset.study;
   const realm=q('realm-selection').textContent;
   const i=key==='realm'?({'Wastewater':4,'Drinking Water':1,'Energy':3}[realm]??0):entry[key]??0;
+  fromJourney=false;
+  q('day-back').textContent='Daylight';
   q('day-back').hidden=!q('day-world').open;
   for(const button of q('study-nav').querySelectorAll('button'))button.disabled=true;
   study.showModal();
@@ -377,7 +424,13 @@ async function launch(button,scene) {
       catch {unavailable()}
     }
     if (!study.open)return;
-    if(button===q('day-service'))openSolarDistrict();
+    if(scene==='trace'){
+      const {waterJourney}=await import('./trace.js');
+      if(!study.open)return;
+      journey??=waterJourney(()=>failed?null:engine,applyJourney);
+      show('trace');
+      q('trace-earth').focus({preventScroll:true});
+    }else if(button===q('day-service'))openSolarDistrict();
     else if(scene==='observatory')show(button===q('day-lift')?'lift':button===q('day-storage')?'battery':'solar');
     else if(key==='solar'){
       const lat=document.querySelector('#globe-frame canvas')?.dataset.earthLatitude;
@@ -427,7 +480,7 @@ function updateLinks() {
 }
 document.addEventListener('archo-references-ready',updateLinks);
 new MutationObserver(updateLinks).observe(q('element-select'),{attributeFilter:['disabled']});
-study.onclose=()=>{if(!study.open){remember();study.dataset.active='no';run(false);resumeDay()}};
+study.onclose=()=>{if(!study.open){if(mode==='trace'){journey?.pause();journey?.save()}remember();study.dataset.active='no';run(false);resumeDay()}};
 q('leave').onclick=()=>study.close();
 q('animate').onclick=()=>run(!playing);
 motion.onchange=e=>{if(e.matches)run(false)};
@@ -445,7 +498,7 @@ for(const id of ['station-lift','power-lift','battery-lift'])q(id).onclick=()=>s
 q('reserve-door').onclick=q('power-reserve').onclick=()=>show('battery');
 q('power-solar').onclick=q('si-solar').onclick=()=>switchScene('solar');
 q('steel-door').onclick=()=>switchScene('bridge');
-q('home-view').onclick=()=>{if(mode==='sewer')return sewer.fit();if(mode==='service')return network.fit();if(mode==='bridge')return bridge.fit();if(mode==='works')return works.fit();engine.reset();engine.focus(mode==='rain'?rain.selection():mode==='power'?gridIndex+1:mode==='water'?index+1:0,[0,0,0,1])};
+q('home-view').onclick=()=>{if(mode==='trace')return journey.fit();if(mode==='sewer')return sewer.fit();if(mode==='service')return network.fit();if(mode==='bridge')return bridge.fit();if(mode==='works')return works.fit();engine.reset();engine.focus(mode==='rain'?rain.selection():mode==='power'?gridIndex+1:mode==='water'?index+1:0,[0,0,0,1])};
 q('left').onclick=()=>engine.adjust(-.28,0);
 q('right').onclick=()=>engine.adjust(.28,0);
 q('closer').onclick=()=>engine.adjust(0,0,1.2);

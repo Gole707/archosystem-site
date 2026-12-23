@@ -1,6 +1,6 @@
 // The plant meshes encode station and finish in the group slot. Keep the
 // existing vertex format so scene switches retain the same GPU buffer.
-export const finish={stone:0,steel:1,liquid:2,paint:3,foam:4,glass:5,leaf:6};
+export const finish={stone:0,steel:1,liquid:2,paint:3,foam:4,glass:5,leaf:6,cell:7};
 export const groupCode=(station,kind)=>300+10*station+finish[kind];
 
 export const lightSpace=`
@@ -81,7 +81,7 @@ vec3 illuminate(vec3 n,vec3 pigment){
   vec3 direct=vec3(1.47,1.24,.94)*diffuse*lit;
   vec3 c=dye*(ambient+direct)*(metal?.26:1.);
   float highlight=max(0.,dot(reflect(vec3(0,0,-1),n),key));
-  c+=fresnel*(env*(.32+.68*lit)+vec3(5.,4.,3.)*pow(highlight,96.)*lit)*(1.-rough*.95);
+  c+=(kind==7?.12:1.)*fresnel*(env*(.32+.68*lit)+vec3(5.,4.,3.)*pow(highlight,96.)*lit)*(1.-rough*.95);
   if(surfaceWater)c+=vec3(.012,.12,.19)*(.28+.72*sky)*(1.+.42*sin(t+world.x*2.+world.z));
   else if(water)c+=vec3(.01,.064,.09);
   c*=contact*contact;

@@ -1,5 +1,6 @@
 """Shared projection and compact scenario controls on the real study dialog."""
 from playwright.sync_api import expect
+from flowline import ready
 
 
 def atelier(page, origin, label, screenshot):
@@ -30,8 +31,10 @@ def atelier(page, origin, label, screenshot):
     page.locator('#plate').press('Enter')
     expect(page.locator('#plate')).to_have_attribute('aria-pressed','true')
     assert model.screenshot() != before
+    ready(page)
     screenshot(page,label+'-illustration','#leave')
     page.click('[data-site=casting]')
+    ready(page)
     screenshot(page,label+'-ink-pipe','#leave')
     page.click('#plate')
     page.click('#study-nav [data-scale-view=matter]')

@@ -1,5 +1,6 @@
 """Browser qualification against a loopback-only server. No deployment."""
 from atelier import atelier
+from flowline import conservation, trace
 from collection import collection_math, collection
 from service import service_math, service
 from lift import lift_math, lift
@@ -95,6 +96,12 @@ def screenshot(page, name, target):
           greenwich:document.getElementById('day-time').value,
           declination:document.getElementById('day-season').value,
           reference:document.getElementById('day-saved').hidden?null:document.getElementById('day-saved').textContent
+        }:null,
+        journey:document.getElementById('study').dataset.view==='trace'?{
+          tick:document.getElementById('trace-time').value,
+          settings:document.getElementById('trace-settings').textContent,
+          totals:document.getElementById('trace-summary').innerText,
+          comparison:document.getElementById('trace-delta').textContent
         }:null,
         collection:document.getElementById('study').dataset.view==='sewer'?{
           axis:document.getElementById('sewer-axis').textContent,
@@ -545,6 +552,8 @@ def main():
                         count=math_checks(page,origin)
                         require(count==975,"Incomplete scenario coverage")
                         receipt["water_balance_cases"]=count
+                        receipt["journey_cases"]=conservation(page)
+                        require(receipt["journey_cases"]==24192,"Incomplete linked cohort checks")
                         receipt["storm_cases"]=balances(page)
                         require(receipt["storm_cases"]==73593,"Incomplete storm coverage")
                         receipt["plant_cases"]=equations(page)
@@ -586,6 +595,8 @@ def main():
                       lambda: collection(page,origin,label,screenshot))
                 check(label+" illustration / mobile controls / field evidence",
                       lambda: atelier(page,origin,label,screenshot))
+                check(label+" Earth / shared clock / gravity / settling / silicon / return",
+                      lambda: trace(page,origin,label,screenshot))
                 if w==390:
                     check("WebGL 2 unavailable / accessible lesson and balance",
                           lambda: fallback_model(page,origin))

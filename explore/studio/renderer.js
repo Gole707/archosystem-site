@@ -109,7 +109,10 @@ void main(){
 // Use a single hardware-filtered depth lookup and interpolate sun lighting.
 const travelFragment=`#version 300 es
 precision highp float;
-in vec3 world,base,light;
+in vec3 world,base,light,N;
+in vec2 tag;
+uniform float selected;
+uniform highp sampler2D studio;
 flat in int kind;
 uniform highp sampler2DShadow shade;
 uniform float clock;
@@ -126,7 +129,11 @@ void main(){
     float ripple=sin(world.z*46.+world.x*7.+t+3.*sin(world.x*6.+world.z*3.+t));
     rgb+=vec3(.03,.07,.09)*ripple;
   }
-  if(kind==1)rgb+=.14;
+  if(kind==1){
+    vec3 box=textureLod(studio,N.xy*.5+.5,2.).rgb;
+    rgb=mix(rgb,base*box*3.4,.53);
+  }
+  if(selected>0.&&tag.x>0.)rgb*=abs(selected-tag.x)<.1?1.15:.82;
   pixel=vec4(rgb+light.z*vec3(.045,.09,.12),1.);
 }`;
 const fragment = plant => `#version 300 es
@@ -188,6 +195,10 @@ export function renderer(canvas, onError) {
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
     const u = Object.fromEntries(['studio','relief','depthOnly','plate','detail','daylight','scaleXY','angles','center','clock','selected','volume','feed','weather','coverage','baking','caching','vehicle','axial[0]','inspected','coloured'].map(k=>[k,gl.getUniformLocation(program,k)]));
+    if(plant==='travel'){
+      gl.useProgram(program);
+      gl.uniform1i(u.studio,4);
+    }
     variants.set(plant,{program,u});
   }
   let program,u,bake,traffic,depth,plate=false;
@@ -212,7 +223,7 @@ export function renderer(canvas, onError) {
   let count=0, span, pitch, yaw, zoom, target, focus, selection, moving=false, visible=false;
   const caches=new Map();
   let rotor=false,staticCount,facility=false,ready=false,dynamic=false;
-  let pendingSun=null;
+  let pendingSun=null,solar=false;
   let request=0, last=0, phase=0, lost=false;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   function paint(now) {
@@ -245,6 +256,10 @@ export function renderer(canvas, onError) {
       }
       dirty=tween;
     }
+    // Reuse the interpolated travel shader during orbit. Keep dynamic sun,
+    // inspection colours, motion cache and illustration on their own paths.
+    const orbit=!moving&&!dynamic&&!solar&&!plate&&(drag||settle||tween);
+    if(orbit)activate('travel');
     const cacheable=facility&&!dynamic&&moving;
     if(cacheable&&!caches.has(rotor))caches.set(rotor,playback(gl,program,rotor));
     const cache=caches.get(rotor);
@@ -277,6 +292,7 @@ export function renderer(canvas, onError) {
         gl.drawArrays(gl.TRIANGLES,staticCount,count-staticCount);
       }
     }
+    if(orbit)activate(true);
     canvas.dataset.frame=String(Number(canvas.dataset.frame||0)+1);
   }
   function schedule() {
@@ -343,7 +359,7 @@ export function renderer(canvas, onError) {
       staticCount=count;
       if(turn)while(staticCount&&mesh[(staticCount-1)*11+9]===511)staticCount--;
       pendingSun=null;
-      facility=sun;dynamic=false;rotor=turn;
+      solar=!!light;facility=sun;dynamic=false;rotor=turn;
       activate(true);
       depth??=optics(gl,u,()=>{dirty=true;schedule()});
       gl.uniform4fv(u.daylight,light?[...light,1]:[0,0,0,0]);

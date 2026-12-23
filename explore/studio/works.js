@@ -149,5 +149,5 @@ export function facilities({engine,material,element,district,power,realm,link,ru
     delete q('study').dataset.works;
     for(const id of ['works-nav','works-notes','works-pins','works-route','works-context','works-branch'])q(id).hidden=true;
   }
-  return {open,leave,fit};
+  return {open,leave,fit,select};
 }

@@ -46,9 +46,11 @@ export function desk(study,engine){
   // Move the native selects, keeping a single value, label and event handler.
   function arrange(){
     if(small.matches){
+      q('day-quick').append(q('trace-launch'));
       q('day-quick').prepend(q('day-reserve'));
       q('service-time').prepend(q('bore-line'));
     }else{
+      q('day-sites').before(q('trace-launch'));
       q('day-summary').before(q('day-reserve'));
       q('service-period').before(q('bore-line'));
     }

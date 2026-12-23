@@ -36,7 +36,7 @@ export function station({latitude,tilt,area}){
     for(const v of [-.43,.43])g.tube(at(-5.5,v,-.06),at(1.6,v,-.06),.048,steel,8);
     for(let j=0;j<6;j++){
       const x=-5.53+j*1.2;
-      finish('paint');
+      finish('cell');
       function sheet(l,r,b,t,h,tint){
         for(const [u,v] of [[l,b],[r,b],[r,t],[r,t],[l,t],[l,b]])
           g.vertex(at(u,v,h),[0,c,s],color(tint));
