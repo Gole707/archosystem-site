@@ -1,3 +1,4 @@
+import {settling} from './returns.js';
 import {works,casting,plans} from './works-model.js';
 import {chapters,trials,reading} from './works-data.js';
 
@@ -17,6 +18,14 @@ export function facilities({engine,material,element,district,power,realm,link,ru
   let plant='waste',page='waste',key;
   const stage={waste:0,supply:0,casting:0}, poses={}, flow={waste:1000,supply:1000};
   const settings=Object.fromEntries(Object.entries(trials).map(([k,t])=>[k,t[4]]));
+  function batch(){
+    const concentration=+q('batch-conc').value,split=+q('batch-split').value;
+    const {incoming,settled,remaining}=settling(+q('sewer-batch').dataset.volume,concentration,split);
+    q('batch-conc-out').value=concentration+' mg/L';
+    q('batch-split-out').value=split+'%';
+    q('batch-mass').textContent=incoming.toFixed(2)+' kg entering · '+settled.toFixed(2)+' kg to solids · '+remaining.toFixed(2)+' kg in the liquid stream.';
+  }
+  q('batch-conc').oninput=q('batch-split').oninput=batch;
   function compute(){
     const v=settings[key]=Number(q('parameter').value);
     const f=flow[plant]=Number(q('daily').value);
@@ -53,6 +62,9 @@ export function facilities({engine,material,element,district,power,realm,link,ru
     const list=chapters[page], [name,title,text,note,symbol]=list[i], part=page==='casting';
     const grid=!part&&((page==='waste'&&i===2)||(page==='supply'&&i===5));
     const store=page==='supply'&&i===4;
+    q('sewer-receipt').hidden=page!=='waste'||!q('sewer-batch').textContent;
+    q('batch-solids').hidden=q('sewer-receipt').hidden||![1,5].includes(i);
+    if(!q('batch-solids').hidden)batch();
     q('study-type').textContent=label[page]+'   /   0'+(i+1)+'   '+name;
     q('study-title').textContent=title;
     q('resume-works').hidden=false;

@@ -37,6 +37,7 @@ void main(){
   }
   float id=meta.x;
   if(id==522.)local.y*=volume;
+  if(id==562.)local.y=(local.y+2.32)*volume-2.32;
   if(id==503.)local.x=1.36+(local.x-1.36)*volume;
   if(id==9. || id==10.) local.y=(local.y+.46)*volume-.46;
   if(id==11.) local.y=(local.y+.72)*volume-.72;
@@ -69,6 +70,15 @@ void main(){
     tag.x=floor((id-300.)/10.);
     kind=int(mod(id,10.));
     if(id==511.)tag.x=2.;
+    if(id==562.){
+      tag.x=2.;
+      if(volume<.00001)gl_Position=vec4(2.,2.,2.,1.);
+    }
+    if(id==573.||id==583.||id==593.){
+      int path=int((id-573.)/10.);
+      tag.x=float(path+1);
+      if(coverage[path]<.00001){base=vec3(.32,.39,.45);tag.y=0.;}
+    }
     if(id==522.){
       tag.x=4.;
       if(volume<.00001)gl_Position=vec4(2.,2.,2.,1.);
@@ -80,7 +90,7 @@ void main(){
       if(ratio<.99999)base=mix(vec3(.94,.43,.15),vec3(1.,.78,.32),ratio);
       if(ratio<.00001){base=vec3(.34,.41,.47);tag.y=0.;}
     }
-    if(baking)gl_Position=(id==511.||id==522.||id>=600.)?vec4(2.,2.,2.,1.):vec4(sunSpace(pos),1.);
+    if(baking)gl_Position=(id==511.||id==522.||id==562.||id>=600.)?vec4(2.,2.,2.,1.):vec4(sunSpace(pos),1.);
     if(id>=400. && id<429.){
       int member=int(id)-400;
       float f=axial[member];

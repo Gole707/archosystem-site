@@ -1,0 +1,29 @@
+#study[data-view=sewer] .scene{background:radial-gradient(ellipse at 50% 40%,#294552,#0a1e2f 58%,#06111d 87%)}
+#study[data-view=sewer] .notes{padding-top:1.4rem}
+#study[data-view=sewer] h2{font-size:clamp(1.85rem,2.7vw,2.8rem)}
+#study[data-view=sewer] #concept,#sewer-notes p,#sewer-receipt p{font-size:1rem;line-height:1.44;margin:.8rem 0}
+#sewer-nav nav,#sewer-stages{display:flex;justify-content:center;flex-wrap:wrap;gap:.44rem}
+#sewer-caption{text-align:center;color:#f9d699;font-size:.9rem;margin:.8rem 0 0}
+#sewer-time{width:min(96%,33rem);margin:.75rem auto 0}
+#sewer-time output,#sewer-notes output{float:right;color:#f9d699}
+#sewer-time input,#sewer-notes input{display:block;width:100%;height:34px;accent-color:#edbc75;margin:0 0 .35rem}
+#sewer-reading,#sewer-receipt{color:#99e9e1}
+#sewer-plot{display:block;overflow:visible;width:100%;font-size:13px;fill:#b1cbda}
+#sewer-plot path{fill:none}
+#arrival-line,#plant-line{stroke:#ffbe67;stroke-width:2.6}
+#plant-line{stroke:#83e4db}
+#sewer-now{stroke:white;stroke-dasharray:3}
+#study #service-sewer,#study #sewer-plant,#study #buffer-test{width:100%;margin:.45rem 0}
+#study #service-sewer,#study #sewer-plant{background:#f2d39f;color:#112331}
+#study #buffer-test:disabled{opacity:1;color:#abe7da}
+#sewer-notes details{margin:1rem 0}
+#sewer-notes #sewer-source{font-size:.88rem;color:#bed2de}
+#sewer-ledger{scroll-margin-top:7rem}
+@media(min-width:960px){#study[data-view=sewer] #model{height:clamp(290px,50dvh,750px)}}
+@media(max-width:480px){#sewer-caption{font-size:.79rem}#study #sewer-stages button{padding:.4rem .52rem;font-size:.82rem}}
+#batch-solids{color:#e7f5fc}
+#batch-solids output{float:right;color:#ffda95}
+#batch-solids input{display:block;width:100%;margin:0 0 .5rem;height:34px;accent-color:#ecbd7d}
+#works-sewer,#sewer-peak{margin-top:.65rem}
+#sewer-peak{width:100%}
+#sewer-batch{scroll-margin-top:7rem}

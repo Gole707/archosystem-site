@@ -1,4 +1,5 @@
 """Browser qualification against a loopback-only server. No deployment."""
+from collection import collection_math, collection
 from service import service_math, service
 from lift import lift_math, lift
 from reserve import reserve_math, reserve
@@ -93,6 +94,15 @@ def screenshot(page, name, target):
           greenwich:document.getElementById('day-time').value,
           declination:document.getElementById('day-season').value,
           reference:document.getElementById('day-saved').hidden?null:document.getElementById('day-saved').textContent
+        }:null,
+        collection:document.getElementById('study').dataset.view==='sewer'?{
+          axis:document.getElementById('sewer-axis').textContent,
+          cursor:document.getElementById('sewer-clock').value,
+          share:document.getElementById('return-share').value,
+          limit:document.getElementById('plant-limit').value,
+          buffer:document.getElementById('buffer-size').value,
+          diameter:document.getElementById('sewer-diam').value,
+          balance:document.getElementById('sewer-ledger').textContent
         }:null,
         distribution:document.getElementById('study').dataset.view==='service'?{
           bore:document.getElementById('service-bore').value,
@@ -538,6 +548,8 @@ def main():
                         require(receipt["storm_cases"]==73593,"Incomplete storm coverage")
                         receipt["plant_cases"]=equations(page)
                         require(receipt["plant_cases"]==2132,"Incomplete plant calculations")
+                        receipt["collection_cases"]=collection_math(page)
+                        require(receipt["collection_cases"]==80325,"Incomplete collection coverage")
                         receipt["service_cases"]=service_math(page)
                         require(receipt["service_cases"]==55700,"Incomplete gravity distribution coverage")
                         receipt["lift_cases"]=lift_math(page)
@@ -569,6 +581,8 @@ def main():
                       lambda: lift(page,origin,label,screenshot))
                 check(label+" Earth / pressure / storage cutaway / outlets / material / power",
                       lambda: service(page,origin,label,screenshot))
+                check(label+" district / collection / pipe / iron / storage / treatment",
+                      lambda: collection(page,origin,label,screenshot))
                 if w==390:
                     check("WebGL 2 unavailable / accessible lesson and balance",
                           lambda: fallback_model(page,origin))

@@ -155,8 +155,9 @@ export function serviceStudy({engine,stop,element,link,material,open,transfer}){
   q('service-power').onclick=()=>transfer(source,Number(clock.value)/4);
   q('service-solar').onclick=()=>open('solar');
   clock.oninput=()=>{stop();read()};
-  bore.oninput=()=>{stop();calculate()};
-  return {fit,play,source(data,i){
+  bore.oninput=()=>{stop();q('sewer-batch').textContent='';calculate()};
+  return {fit,play,register:()=>({frames,label:source.label,bore:bore.value,tick:+clock.value}),source(data,i){
+    q('sewer-batch').textContent='';
     source=data;clock.value=i;
   },enter(reset){
     q('study-type').textContent='Water supply / Gravity';

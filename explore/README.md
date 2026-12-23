@@ -334,3 +334,36 @@ No utility data or ArchoTank performance claim is implied. Public material
 views illustrate constituents. The browser tests independently solve branch
 flow by bisection and check water conservation, demand, capacity and transfer
 across the study, including navigation without WebGL 2.
+
+## Build 12 · Wastewater collection
+
+From Daylight open the pressure district and follow used water underground.
+The register uses quarter-hour differences of the three actual cumulative
+delivery series. Choose a return fraction, treatment inlet limit and buffer
+capacity. Travel takes three intervals from the clinic, two from homes
+and one from the harbour. A delivery in the first 15 minutes from the
+harbour therefore appears in the interval ending at minute 30. The last
+clinic delivery arrives by minute 405. There is no starting inventory or
+additional flow after the six-hour delivery cohort.
+
+At each step, send up to a quarter of the hourly inlet limit, retain water
+up to capacity and report the rest as excess. The last unused volume is
+still in the buffer. The model does not assign excess a destination. At
+each boundary delivered volume equals water outside collection plus water
+in transit, retained, admitted and excess. The smallest tested buffer rounds
+the maximum unconstrained backlog up to a 5 m³ increment, within 0–80 m³.
+It is specific to this hypothetical batch. No rainfall, treatment outage,
+site design or compliance result is implied.
+
+The works accept the cumulative admitted volume as a separate batch.
+Settling and recovery show an illustrative primary suspended solids split
+in kg. The daily process lessons retain their own independent flows.
+Changing supply, branch bore or collection parameters clears the old batch.
+Entering Matter and returning restores the active view and cursor.
+
+The pipe section is independent of the flow experiment. Water depth varies
+from 0 to 100 percent in a horizontal circular section. Its area is
+r²(a − sin(a) cos(a)), where a = acos(1 − depth/r). The drawing is normalized
+to diameter. The exposed cage and cover are illustrative. Verification
+checks area by independent numerical integration, transport by shifted
+cumulative registers, and volume and mass conservation across controls.

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080e16"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Archo Intelligence | Public exploration lab</title><link rel="stylesheet" href="./explore.css"><link rel="stylesheet" href="./unified.css"><script defer src="../assets/globe.js"></script><script type="module" src="./explore.js"></script><script type="module" src="./glance.js"></script><script type="module" src="./orientation.js"></script><script type="module" src="./matter.js"></script><link rel="stylesheet" href="./atlas.css"><script type="module" src="./atlas.js"></script><link rel="stylesheet" href="./studio/studio.css"><script type="module" src="./studio/studio.js"></script><link rel="icon" href="../assets/archo-logo.png"><link rel="stylesheet" href="./studio/journey.css"><link rel="stylesheet" href="./studio/rain.css"><link rel="stylesheet" href="./studio/works.css"><link rel="stylesheet" href="./studio/bridge.css"><link rel="stylesheet" href="./studio/day.css"><link rel="stylesheet" href="./studio/reserve.css"><link rel="stylesheet" href="./studio/lift.css"><link rel="stylesheet" href="./studio/service.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080e16"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Archo Intelligence | Public exploration lab</title><link rel="stylesheet" href="./explore.css"><link rel="stylesheet" href="./unified.css"><script defer src="../assets/globe.js"></script><script type="module" src="./explore.js"></script><script type="module" src="./glance.js"></script><script type="module" src="./orientation.js"></script><script type="module" src="./matter.js"></script><link rel="stylesheet" href="./atlas.css"><script type="module" src="./atlas.js"></script><link rel="stylesheet" href="./studio/studio.css"><script type="module" src="./studio/studio.js"></script><link rel="icon" href="../assets/archo-logo.png"><link rel="stylesheet" href="./studio/journey.css"><link rel="stylesheet" href="./studio/rain.css"><link rel="stylesheet" href="./studio/works.css"><link rel="stylesheet" href="./studio/bridge.css"><link rel="stylesheet" href="./studio/day.css"><link rel="stylesheet" href="./studio/reserve.css"><link rel="stylesheet" href="./studio/lift.css"><link rel="stylesheet" href="./studio/service.css"><link rel="stylesheet" href="./studio/sewer.css"></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-head"><a class="brand" href="../"><img src="../assets/archo-logo.png" alt="" width="32" height="32"> ARCHO SYSTEM</a><nav aria-label="Main navigation"><a href="#perspectives">Explore</a><a href="#realm-deck">Systems</a><a href="#connected-reading">Read</a><a href="#institution">About</a><button hidden id="find">Search</button></nav><span class="preview-label">Development preview</span></header>
 <main id="main"><section class="world" aria-labelledby="title"><img src="../assets/earth-horizon-20261030.webp" alt="" fetchpriority="high"><div class="intro"><p class="eyebrow">EARTH OBSERVATION DECK</p><h1 id="title">Welcome to Earth.</h1><p class="hero-mission">Understand Earth. Build within it.</p><p class="hero-description">Choose a place on Earth. Follow water through a district, interrupt its power supply and look inside the materials that keep it running.</p><div class="hero-actions" role="group" aria-label="Enter exploration">
 <button hidden class="action" id="launch-earth">Explore the globe</button>
@@ -80,6 +80,9 @@
 <div class="study-top"><div id="study-nav"></div><button id="day-back" hidden>Daylight</button><button id="leave">Close ×</button></div>
 <div class="study-grid">
 <div class="scene">
+<section id="sewer-nav" hidden>
+<nav aria-label="Wastewater collection"><button id="street-view">Below the street</button><button id="conduit-view">Pipe section</button></nav>
+<p id="sewer-caption"></p></section>
 <section id="service-nav" hidden>
 <nav aria-label="Distribution views"><button id="service-all">District</button><button id="service-tank">Inside storage</button></nav>
 <p id="service-caption"></p></section>
@@ -108,6 +111,11 @@
 <div class="viewport"><canvas id="model" tabindex="0" aria-label="Rotatable model" aria-describedby="model-help"></canvas><div id="service-pins" hidden></div><div id="works-pins" hidden></div><div id="rain-pins" hidden></div><div id="pins"></div><div id="grid-pins" hidden></div></div>
 <p id="unavailable" hidden>3D rendering is unavailable. Follow the numbered stages or read the model description below.</p>
 <div class="model-tools"><button id="left" aria-label="Rotate left">↶</button><button id="right" aria-label="Rotate right">↷</button><button id="closer" aria-label="Zoom in on model">+</button><button id="farther" aria-label="Zoom out of model">−</button><button id="home-view">Fit</button><button id="animate">Play flow</button><button id="part">Component</button><button id="frame" aria-pressed="true">Cell edges</button></div>
+<section id="sewer-time" hidden>
+<label><span id="sewer-axis">Elapsed time</span><output id="sewer-tick"></output>
+<input id="sewer-clock" type="range" min="0" max="27" value="0"></label>
+<div class="reserve-values"><span id="sewer-left"></span><span id="sewer-right"></span></div>
+</section>
 <section id="service-time" hidden>
 <label>Service timeline <output id="service-hour"></output>
 <input id="service-clock" type="range" min="0" max="24" step="1" value="0"></label>
@@ -145,8 +153,36 @@
 
 <h3 id="layer-name"></h3><p id="layer-reading" aria-live="polite"></p>
 <button id="back-array">Return to pumping station →</button></section>
+<section id="sewer-notes" hidden>
+<nav id="sewer-stages" aria-label="Collection stops"></nav>
+<button id="sewer-peak">Jump to peak storage</button>
+<p id="sewer-reading" role="status"></p>
+<div id="sewer-geometry" hidden>
+<label>Inside diameter <output id="sewer-diam-out"></output><input id="sewer-diam" type="range" min="400" max="1200" step="100" value="800"></label>
+<p id="sewer-area"></p>
+<p>This section is an independent geometry experiment. Water depth alone cannot establish flow. Slope, roughness and downstream conditions matter.</p></div>
+<div id="sewer-controls">
+<label>Returned after use <output id="return-out"></output><input id="return-share" type="range" min="50" max="100" step="5" value="80"></label>
+<label>Inlet limit <output id="limit-out"></output><input id="plant-limit" type="range" min="0" max="40" step="2" value="18"></label>
+<label>Buffer capacity <output id="buffer-out"></output><input id="buffer-size" type="range" min="0" max="80" step="5" value="20"></label>
+<div class="reserve-key"><span>Arrivals</span><span>To treatment</span></div>
+<svg id="sewer-plot" viewBox="0 0 351 101" role="img" aria-label="Quarter-hour arrival and treatment rates, zero to forty cubic metres per hour">
+<path d="M0 4H351M0 44H351M0 84H351" stroke="#405568"/>
+<path id="arrival-line"/><path id="plant-line"/><path id="sewer-now"/>
+<text x="0" y="99">0 h</text><text x="351" y="99" text-anchor="end">6 h 45 min</text></svg>
+<h3>Where the water ends up</h3>
+<p id="sewer-ledger"></p>
+<button id="buffer-test"></button>
+<button id="sewer-plant">Follow the batch to treatment →</button>
+<p id="sewer-source"></p>
+<details><summary>Travel time and water balance</summary>
+<p>Only deliveries from the six-hour district experiment enter this comparison. A fraction returns after use. The rest leaves the model. The clinic takes 45 minutes, homes 30 and harbour 15 to reach the buffer. The last 45 minutes follow water already in transit.</p>
+<p>Each quarter hour the inlet takes the smaller of available volume and its rate limit divided by four. The buffer holds what remains up to capacity. Any excess is recorded separately with no assumed destination. The clock reports the interval just completed. The inlet operates independently of district power.</p></details>
+</div>
+<button id="sewer-back">Return to distribution →</button></section>
 <section id="service-notes" hidden>
 <div id="service-list" role="group" aria-label="Inspect a branch"></div>
+<button id="service-sewer">Follow used water underground →</button>
 <p id="service-reading" role="status"></p>
 <label for="service-bore">Branch bore</label>
 <select id="service-bore"><option value="65">65 mm</option><option value="80" selected>80 mm</option><option value="100">100 mm</option><option value="125">125 mm</option><option value="150">150 mm</option></select>
@@ -293,6 +329,12 @@
 </details>
 </div>
 <div id="works-notes" hidden>
+<div id="sewer-receipt" hidden><p id="sewer-batch"></p><div id="batch-solids" hidden>
+<label>Inlet suspended solids <output id="batch-conc-out"></output><input id="batch-conc" type="range" min="50" max="400" step="10" value="220"></label>
+<label>Primary capture <output id="batch-split-out"></output><input id="batch-split" type="range" min="0" max="100" step="5" value="60"></label>
+<p id="batch-mass" role="status"></p>
+<small>Illustrative mass balance. Multiply m³ by mg/L and divide by 1,000 for kg. This split does not predict final effluent or energy recovery.</small></div>
+<button id="works-sewer">Return to collection →</button></div>
 <nav id="works-stops" aria-label="Explore process stages"></nav>
 <section id="works-trial" hidden>
 <div><span id="result-name"></span><output id="works-result" for="daily parameter"></output></div>
