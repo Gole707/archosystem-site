@@ -16,7 +16,9 @@ test('Publications and Continuity have working local targets, canonical URLs and
     assert.ok(page.includes('rel="canonical" href="' + url + '"'));
     assert.equal((page.match(/<h1>/g) || []).length, 1);
     assert.doesNotMatch(page, /example\.com|Private design preview|noindex|data:image\//);
-    assert.match(page, /https:\/\/www\.amazon\.com\.br\/[^"]+\/dp\/B0GTNCZMXF"/);
+    // Both the catalog and book page must use the same exact published short link.
+    assert.deepEqual([...page.matchAll(/href="(https:\/\/a\.co\/[^"]+)"/g)].map(m => m[1]),
+      ['https://a.co/d/0bWAO8w9']);
     for (const [, local] of page.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
       const url = new URL(local, 'https://archosystem.com/');
       const file = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname;

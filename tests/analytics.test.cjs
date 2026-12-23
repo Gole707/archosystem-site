@@ -195,7 +195,17 @@ test('all public HTML pages are wired once, PDF targets exist, and CSP remains n
     }
   }
   walk(root);
+  const lab = path.join(root, 'explore', 'index.html');
+  assert.ok(html.includes(lab));
   for (const file of html) {
+    if (file === lab) {
+      const preview = fs.readFileSync(file, 'utf8');
+      assert.match(preview, /name="robots" content="noindex,nofollow"/);
+      assert.doesNotMatch(preview, /analytics\.js|goatcounter/i);
+      assert.match(preview, /connect-src 'self';/);
+      assert.match(preview, /script-src 'self';/);
+      continue;
+    }
     const text = fs.readFileSync(file, 'utf8');
     assert.equal((text.match(/src="\/analytics\.js\?v=20261211-01"/g) || []).length,
       path.basename(file) === '404.html' ? 0 : 1, file);
@@ -209,5 +219,5 @@ test('all public HTML pages are wired once, PDF targets exist, and CSP remains n
       assert.ok(fs.existsSync(path.join(root, match[1])), match[1]);
     }
   }
-  assert.equal(html.length, 53);
+  assert.equal(html.filter(file => file !== lab).length, 53);
 });
