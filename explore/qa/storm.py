@@ -1,4 +1,5 @@
 """Validate the hectare balance and the connected stormwater study."""
+import re
 from playwright.sync_api import expect
 
 
@@ -46,7 +47,7 @@ def storm(page, origin, label, screenshot):
     expect(page.locator('#spilled')).to_have_text('80 m³')
     shot('storm')
     page.click('#animate')
-    page.wait_for_function("() => Number(document.querySelector('#minute').value)>0 && Number(document.querySelector('#minute').value)<60",timeout=6000)
+    expect(page.locator("#minute-value")).to_have_text(re.compile(r"^(5|[1-5][05]) min$"), timeout=6000)
     page.click('#animate')
     page.locator('#minute').press('Home')
     for _ in range(6):
