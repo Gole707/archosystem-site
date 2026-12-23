@@ -121,6 +121,13 @@ def fallback_model(page, origin):
     expect(page.locator("#reaction-b")).to_have_text("200 kN")
     page.click("#joint-view")
     expect(page.locator("#gross-area")).to_have_text("13,920 mm²")
+    page.click('#study-nav [data-scale-view=power]')
+    page.click('#power-solar')
+    page.locator('#sun-hour').press('Home')
+    expect(page.locator('#solar-flow')).to_have_text('0.0 m³/h')
+    page.click('#module-view')
+    page.click('#peel button:nth-child(4)')
+    expect(page.locator('#layer-name')).to_have_text('Cells and conductors')
 
 
 def motion_and_keyboard(page, origin):

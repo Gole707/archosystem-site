@@ -4,7 +4,13 @@ export const finish={stone:0,steel:1,liquid:2,paint:3,foam:4,glass:5,leaf:6};
 export const groupCode=(station,kind)=>300+10*station+finish[kind];
 
 export const lightSpace=`
+uniform vec4 daylight;
 vec3 sunSpace(vec3 p){
+  if(daylight.w>0.){
+    vec3 axis=daylight.xyz;
+    vec3 right=normalize(cross(axis,abs(axis.y)>.97?vec3(0,0,1):vec3(0,1,0)));
+    return vec3(dot(right,p),dot(cross(axis,right),p),-dot(axis,p))/8.;
+  }
   return vec3((p.x+.67*p.y)/9.,(p.z-.46*p.y)/8.,-p.y/6.);
 }`;
 
@@ -26,7 +32,9 @@ vec3 illuminate(vec3 n,vec3 pigment){
   float lit=0.;
   for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)
     lit+=texture(shade,s+vec3(vec2(i,j)/1536.,0.))/9.;
-  vec3 key=normalize(rotate(vec3(-.67,1.,.46)));
+  vec3 key=normalize(rotate(daylight.w>0.?daylight.xyz:vec3(-.67,1.,.46)));
+  float noon=daylight.w>0.?smoothstep(-.08,.35,daylight.y):1.;
+  if(daylight.w>0.)lit*=smoothstep(0.,.12,daylight.y);
   float t=6.283185*clock;
   float speck=noise3(floor(world*128.))-.5;
   if(kind==2 || kind==4){
@@ -56,10 +64,14 @@ vec3 illuminate(vec3 n,vec3 pigment){
   if(kind==1)c+=vec3(.22,.23,.25)*stripe;
   if(kind==5)c=mix(c,vec3(.21,.48,.61),.42*sky+.21*stripe);
   if(selected>0. && tag.x>0.)c*=abs(selected-tag.x)<.1?1.09:.76;
+  if(daylight.w>0.){
+    c*=mix(vec3(.23,.37,.63),vec3(1.),noon);
+    c+=vec3(.5,.16,.03)*lit*diffuse*(1.-noon);
+  }
   return c;
 }`;
 
-// Static sun depth atlas. Rebuild only on geometry changes. Flow and water
+// Static sun depth atlas. Rebuild on geometry or daylight changes. Flow and water
 // highlights are shading effects, so they never invalidate the shadow map.
 export function sunMap(gl,u) {
   const map=gl.createTexture(), fb=gl.createFramebuffer(), target=gl.TEXTURE_2D;

@@ -9,7 +9,10 @@ export function supply(hours, outage, backup) {
     unmet+=Math.max(0,-raw);
     stored=Math.min(200,Math.max(0,raw));
   }
-  interval(Math.min(hours,outage),backup);
+  if(Array.isArray(backup)){
+    for(let i=0;i<24 && i/4<Math.min(hours,outage);i++)
+      interval(Math.min(.25,Math.min(hours,outage)-i/4),backup[i]);
+  }else interval(Math.min(hours,outage),backup);
   interval(Math.max(0,hours-outage),60);
   return {stored,unmet,accepted,delivered:hours*demand-unmet,online:hours>=outage};
 }
@@ -29,18 +32,24 @@ export function experiment(update) {
     return n;
   };
   const plot=q('curve');
+  let solar;
+  const format=n=>Number(n.toFixed(2));
   function draw() {
     const outage=Number(q('duration').value);
     const hour=Number(q('elapsed').value);
-    const rate=Number(q('backup').value);
+    const active=q('backup').value==='solar';
+    const rate=active?solar.rates:Number(q('backup').value);
+    const instant=active?rate[Math.min(23,Math.floor(hour*4))]:rate;
+    q('pv-snapshot').hidden=!active;
+    if(active)q('pv-snapshot').textContent=solar.label;
     const current=supply(hour,outage,rate);
     const total=supply(6,outage,rate);
     q('duration-value').value=outage+' h';
     q('elapsed-value').value=hour+' h';
-    q('power-state').textContent=current.online?'Grid available':rate?'Backup pumping':'Grid offline';
-    q('stored').textContent=current.stored+' m³';
-    q('missed').textContent=current.unmet+' m³';
-    q('summary-grid').textContent='Over six hours, '+total.delivered+' of 240 m³ delivered. '+
+    q('power-state').textContent=current.online?'Grid available':instant?'Backup pumping':'Grid offline';
+    q('stored').textContent=format(current.stored)+' m³';
+    q('missed').textContent=format(current.unmet)+' m³';
+    q('summary-grid').textContent='Over six hours, '+format(total.delivered)+' of 240 m³ delivered. '+
       (total.unmet?'Restoring power refills storage. Earlier unmet demand stays in the total.':'Demand is met throughout the interval.');
     const x=t=>t*50, y=v=>90-v*.4;
     const points=Array.from({length:73},(_,i)=>[x(i/12),y(supply(i/12,outage,rate).stored)].join(',')).join(' ');
@@ -52,8 +61,13 @@ export function experiment(update) {
       svgNode('path',{d:'M'+x(hour)+' 0v90',stroke:'#fff','stroke-dasharray':'3 3'}),
       svgNode('circle',{cx:x(hour),cy:y(current.stored),r:4,fill:'#fff'})
     );
-    update(current,rate);
+    update(current,instant);
   }
   for(const id of ['elapsed','duration','backup'])q(id).oninput=draw;
+  draw.applySolar=(rates,label)=>{
+    solar={rates,label};
+    q('pv-option').disabled=false;
+    q('backup').value='solar';
+  };
   return draw;
 }

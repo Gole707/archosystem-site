@@ -1,4 +1,5 @@
 """Browser qualification against a loopback-only server. No deployment."""
+from solar import solar_math, solar
 from bridge import equilibrium, crossing
 from works import equations, facilities
 from storm import balances, storm
@@ -498,6 +499,8 @@ def main():
                         require(receipt["storm_cases"]==73593,"Incomplete storm coverage")
                         receipt["plant_cases"]=equations(page)
                         require(receipt["plant_cases"]==2132,"Incomplete plant calculations")
+                        receipt["solar_cases"]=solar_math(page)
+                        require(receipt["solar_cases"]==81900,"Incomplete solar coverage")
                         receipt["bridge_cases"]=equilibrium(page)
                         require(receipt["bridge_cases"]==6596,"Incomplete truss coverage")
                     check("Country picking, meshes, balances and bridge equilibrium",check_math)
@@ -509,6 +512,8 @@ def main():
                       lambda: facilities(page,origin,label,screenshot))
                 check(label+" Earth / truck / member force / section / iron / Bridges realm",
                       lambda: crossing(page,origin,label,screenshot))
+                check(label+" Sun / silicon / solar backup / storage",
+                      lambda: solar(page,origin,label,screenshot))
                 if w==390:
                     check("WebGL 2 unavailable / accessible lesson and balance",
                           lambda: fallback_model(page,origin))

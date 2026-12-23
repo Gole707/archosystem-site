@@ -242,3 +242,13 @@ geometry. A lighter travel pass interpolates lighting while the truck moves.
 The static shadow map excludes the moving truck. The browser suite checks
 6,596 load states against force and moment balance and all joint residuals,
 plus eleven gross sections, mesh validity and Earth to Matter round trips.
+
+### Solar pumping and module study
+
+In the Historical globe, orient Earth and choose **Test solar pumping at globe center**. The study samples center latitude in tenths of a degree. The latitude slider then operates independently. Time is local apparent solar time, so longitude and civil time zones do not enter. The Power experiment and silicon study also have doors into this scene. Opening directly without a sampled location starts at 35° N.
+
+The procedural station uses east, up and south coordinates. Its directional light and depth atlas follow the same solar vector used for panel incidence. The scene is schematic. Only the incidence model determines production. The optional day clock steps by 15 minutes. A separate exploded laminate illustrates a generic crystalline silicon module, with transparent sheets shown by their edges. Selecting a layer removes parts above it.
+
+For declination δ, latitude φ and hour angle H = 15° × (solar hour − 12), vertical sun component is sin φ sin δ + cos φ cos δ cos H. The positive dot product of the sun vector and equator-facing panel normal multiplies 800 W/m² direct normal irradiance above the horizon. At 20% conversion, electrical kW times 3600 × 0.65 / (9.81 × 30) gives m³/h for water at 1000 kg/m³, capped at 60 m³/h. No diffuse component, battery, atmospheric, shading, thermal or start-up losses are modeled. This simplified comparison cannot size or qualify a system.
+
+Applying a profile saves 24 midpoint rates from 09:00 through 15:00 for the current session and sets a six-hour outage. The grid takes over at restoration. Changing the experimental settings leaves the saved rates intact until applied again. The district storage view uses the same volume ledger. The solar test checks hemispheric symmetry, energy bounds, mesh finiteness and 81,900 combinations of settings, restoration time and elapsed time.

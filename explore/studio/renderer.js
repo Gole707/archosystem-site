@@ -157,7 +157,7 @@ export function renderer(canvas, onError) {
     }
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
-    const u = Object.fromEntries(['scaleXY','angles','center','clock','selected','volume','feed','weather','baking','caching','vehicle','axial[0]','inspected','coloured'].map(k=>[k,gl.getUniformLocation(program,k)]));
+    const u = Object.fromEntries(['daylight','scaleXY','angles','center','clock','selected','volume','feed','weather','baking','caching','vehicle','axial[0]','inspected','coloured'].map(k=>[k,gl.getUniformLocation(program,k)]));
     variants.set(plant,{program,u});
   }
   let program,u,bake,traffic;
@@ -274,12 +274,13 @@ export function renderer(canvas, onError) {
     schedule();
   }
   return {
-    load(mesh,view,sun=false) {
+    load(mesh,view,sun=false,light=null) {
       gl.bufferData(gl.ARRAY_BUFFER,mesh,gl.STATIC_DRAW);
       count=mesh.length/11;
       facility=sun;dynamic=false;
       activate(sun);
       if(sun){
+        gl.uniform4fv(u.daylight,light?[...light,1]:[0,0,0,0]);
         bake??=sunMap(gl,u);
         bake(count);
       }
@@ -288,6 +289,12 @@ export function renderer(canvas, onError) {
       target=focus=[0,0,0,1];
       reset();
       resize();
+    },
+    sunlight(direction) {
+      gl.uniform4fv(u.daylight,[...direction,1]);
+      bake(count);
+      dirty=true;
+      schedule();
     },
     crossing(position,forces,coloured,inspected) {
       dynamic=true;

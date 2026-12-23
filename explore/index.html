@@ -41,6 +41,7 @@
 <small>Approximate locations · Profiles simplified</small>
 </section>
 <button class="open-study" id="resume-works" hidden>Resume plant study</button>
+<button class="open-study" id="sun-door" data-study="solar" hidden>Test solar pumping at globe center →</button>
 <button class="open-study" data-study="waste" hidden>Enter wastewater works →</button>
 <button class="open-study" data-study="supply" hidden>Trace drinking water →</button>
 <button class="open-study" data-study="rain" hidden>Trace rain to the river →</button><button class="open-study" data-study="use" hidden>Follow water to a city →</button></aside>
@@ -77,6 +78,10 @@
 <div class="study-top"><div id="study-nav"></div><button id="leave">Close ×</button></div>
 <div class="study-grid">
 <div class="scene">
+<section id="sky" hidden aria-label="Local solar time">
+<nav aria-label="Photovoltaic views"><button id="array-view">Pumping station</button><button id="module-view">Inside a panel</button></nav>
+<div><strong id="sky-angle"></strong><span id="sky-place"></span></div>
+</section>
 <section id="span-view" hidden aria-label="Bridge views">
 <nav><button id="river-view">Crossing</button><button id="force-view">Forces</button><button id="joint-view">Steel detail</button></nav>
 <p id="span-caption"></p></section>
@@ -91,6 +96,13 @@
 <div class="viewport"><canvas id="model" tabindex="0" aria-label="Rotatable model" aria-describedby="model-help"></canvas><div id="works-pins" hidden></div><div id="rain-pins" hidden></div><div id="pins"></div><div id="grid-pins" hidden></div></div>
 <p id="unavailable" hidden>3D rendering is unavailable. Follow the numbered stages or read the model description below.</p>
 <div class="model-tools"><button id="left" aria-label="Rotate left">↶</button><button id="right" aria-label="Rotate right">↷</button><button id="closer" aria-label="Zoom in on model">+</button><button id="farther" aria-label="Zoom out of model">−</button><button id="home-view">Fit</button><button id="animate">Play flow</button><button id="part">Component</button><button id="frame" aria-pressed="true">Cell edges</button></div>
+<div id="peel" hidden><button>All layers</button><button>Cover glass</button><button>Seal</button><button>Cells</button><button>Backsheet</button></div>
+<div id="sun-clock" hidden>
+<p id="sun-live"></p>
+<label for="sun-hour">Local solar time</label><output for="sun-hour" id="sun-time"></output>
+<input type="range" id="sun-hour" min="0" max="24" step=".25" value="10">
+<div><span>Midnight</span><span>Noon</span><span>Midnight</span></div>
+</div>
 <div id="truck-panel" hidden>
 <label for="truck-x">Position on the span</label><output id="distance" for="truck-x"></output>
 <input type="range" id="truck-x" min="0" max="48" step=".5" value="24">
@@ -106,6 +118,36 @@
 <p class="eyebrow" id="study-type"></p><h2 id="study-title" tabindex="-1" aria-live="polite"></h2>
 <nav id="stages" aria-label="Water system stages"></nav>
 <p id="concept"></p><div id="district-doors" hidden><button id="waste-door">Wastewater works ↗</button><button id="supply-door">Drinking water ↗</button></div>
+<section id="module-notes" hidden aria-label="Module layers">
+<p>Peel away the layers of a crystalline silicon module. Clear sheets are outlined and the gaps are exaggerated.</p>
+
+<h3 id="layer-name"></h3><p id="layer-reading" aria-live="polite"></p>
+<button id="back-array">Return to pumping station →</button></section>
+<section id="solar-notes" hidden aria-label="Solar pumping experiment">
+<p id="solar-default" hidden>Globe coordinates unavailable. Starting at 35° N.</p>
+<div id="solar-meter"><span>Electricity<b id="solar-kw"></b></span><span>Pump flow<b id="solar-flow"></b></span></div>
+<svg viewBox="0 0 360 105" id="sun-plot" role="img" aria-label="Daily pump flow from zero to 60 cubic metres per hour. The shaded window spans nine to fifteen solar time.">
+<rect x="135" width="90" height="101" fill="#a67436" opacity=".24"/>
+<path d="M0 1H360 M0 51H360 M0 101H360" stroke="#415663" stroke-dasharray="3 4"/>
+<path id="flow-area" fill="#34b8bf" opacity=".21"/>
+<path id="flow-line" fill="none" stroke="#7be0dc" stroke-width="2"/>
+<path id="now-line" stroke="#ffda99"/><circle id="now-point" r="4" fill="#ffda99"/>
+</svg>
+<div class="ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+<p id="solar-yield"></p>
+<label>Season <select id="season"><option value="23.44">June solstice</option><option value="0" selected>Equinox</option><option value="-23.44">December solstice</option></select></label>
+<label>Collector area <select id="collector"><option>10</option><option>20</option><option selected>30</option><option>40</option></select> m²</label>
+<label for="sun-lat">Latitude</label><output id="sun-place" for="sun-lat"></output>
+<input id="sun-lat" type="range" min="-90" max="90" step=".1" value="35">
+<label for="sun-tilt">Panel tilt from horizontal</label><output id="sun-degrees" for="sun-tilt"></output>
+<input id="sun-tilt" type="range" min="0" max="75" step="5" value="25">
+<button id="apply-sun">Use this profile in a six-hour outage →</button>
+<p id="solar-result"></p>
+<details><summary>Follow the energy from silicon to water</summary>
+<p>Light can free charge carriers in crystalline silicon. A cell junction separates them. Connected cells supply a drive that regulates motor speed. The impeller raises the water against a pressure difference.</p>
+<p>Multiplying 0.8 kW/m² by area, 20% conversion and the cosine of incidence gives electrical power while the Sun is above the horizon and in front of the panels. The array faces the equator, south at 0°. We assume 65% electrical-to-water efficiency, a 30 m head and a 60 m³/h pump limit.</p>
+<p>For each kW, flow is 3,600 × 0.65 ÷ (9.81 × 30) m³/h before the cap. The outage uses quarter-hour midpoints starting at 09:00. Without batteries, excess energy is lost. The tank starts with 100 m³ and demand is 40 m³/h.</p></details>
+</section>
 <div id="bridge-notes" hidden><p id="bridge-origin" hidden></p>
 <div id="truss-panel">
 <div class="force-key"><span>Tension</span><span>Compression</span><span>Zero</span></div>
@@ -192,12 +234,13 @@
 <div><span>0 h</span><span>3 h</span><span>6 h</span></div></div>
 <label>Elapsed time <output id="elapsed-value"></output><input id="elapsed" type="range" min="0" max="6" step=".25" value="3"></label>
 <label>Outage duration <output id="duration-value"></output><input id="duration" type="range" min="0" max="6" step=".5" value="4"></label>
-<label>Backup flow <select id="backup"><option value="0">None</option><option value="20">20 m³/h</option><option value="40">40 m³/h</option></select></label>
-<button id="to-tank">View this tank in the district →</button><p id="summary-grid" role="status"></p>
+<label>Backup flow <select id="backup"><option value="0">None</option><option value="20">20 m³/h</option><option value="40">40 m³/h</option><option value="solar" id="pv-option" disabled>Solar profile</option></select></label>
+<p id="pv-snapshot" hidden></p>
+<button id="power-solar">Explore solar backup →</button><button id="to-tank">View this tank in the district →</button><p id="summary-grid" role="status"></p>
 <details><summary>How the balance works</summary><p>At hour zero a power loss stops a 60 m³/h pump. The tank holds 100 of 200 m³. Demand stays at 40 m³/h. During the amber interval, only backup pumping can refill the tank. At full capacity the pump throttles back. At empty, incoming water goes directly to users.</p><p>Without backup, 100 ÷ 40 gives 2.5 hours of supply. Compare 20 m³/h backup. The net draw is then 20 m³/h, so storage lasts five hours. Earlier shortfalls are never counted as later deliveries.</p></details>
 </div>
 <p id="study-geography" hidden></p>
-<div class="study-actions"><button id="return-context" hidden></button><button id="forward"></button><button id="works-branch" hidden></button><button id="works-context" hidden></button><button id="works-route" hidden></button><button id="steel-door" hidden>Cross a steel bridge →</button><button id="crystal-link"></button><button id="element-link"></button><button id="realm-link"></button><button id="map-link">Population geography</button></div>
+<div class="study-actions"><button id="return-context" hidden></button><button id="forward"></button><button id="works-branch" hidden></button><button id="works-context" hidden></button><button id="works-route" hidden></button><button id="si-solar" hidden>From silicon to solar pumping →</button><button id="steel-door" hidden>Cross a steel bridge →</button><button id="crystal-link"></button><button id="element-link"></button><button id="realm-link"></button><button id="map-link">Population geography</button></div>
 <p id="case"></p><small id="model-limit"></small>
 <details><summary>Further reading and limits</summary><div id="study-links"></div></details>
 </div></div></dialog>
