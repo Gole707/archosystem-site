@@ -31,6 +31,7 @@ vec3 rotate(vec3 p) {
 void main(){
   vec3 local=pos;
   float id=meta.x;
+  if(id==503.)local.x=1.36+(local.x-1.36)*volume;
   if(id==9. || id==10.) local.y=(local.y+.46)*volume-.46;
   if(id==11.) local.y=(local.y+.72)*volume-.72;
   if(id>=14. && id<300.) {

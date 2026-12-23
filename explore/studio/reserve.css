@@ -1,0 +1,35 @@
+#day-reserve,#reserve-nav nav,#cell-mode,.reserve-values,.reserve-key,#cell-parts{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+#day-reserve{margin:.85rem 0}
+#reserve-nav nav,#cell-mode{justify-content:center}
+#pack-caption{margin:.7rem auto 0;text-align:center;color:#efd59f;letter-spacing:.06em;font-size:.87rem}
+#study[data-view=battery] .scene{background:radial-gradient(ellipse at 48% 46%,#23425c,#0c1c2b 56%,#050e19 85%)}
+#study[data-view=battery] #model{height:clamp(230px,49dvh,760px)}
+#study[data-view=battery] .notes{padding-top:1.5rem}
+#study[data-view=battery] h2{font-size:clamp(1.75rem,2.7vw,2.65rem)}
+#study[data-view=battery] #concept,#reserve-notes p{font-size:1rem}
+#pack-clock{width:min(90%,32rem);margin-top:.85rem}
+#reserve-notes input,#pack-clock input{display:block;width:100%;margin:0 auto .4rem;height:35px;accent-color:#f5c483}
+#reserve-notes output,#pack-clock output{float:right;color:#ffda9d}
+.reserve-values{font-size:.85rem;color:#c1d6dc;padding:.5rem 0;border-block:1px solid #385064}
+.reserve-values b{display:block;font-size:clamp(1.2rem,1.9vw,1.85rem);font-weight:450;color:#ffd494;font-variant-numeric:tabular-nums}
+.reserve-values span:last-child b,.reserve-key span:last-child,#reserve-delta{color:#83e4db}
+.reserve-key{font-size:.86rem;color:#ffbe67;margin:1rem auto .5rem}
+.reserve-key span:before{content:'';display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:currentColor;margin-right:.4rem}
+#reserve-plot{display:block;width:100%;overflow:visible}
+#study #use-reserve{background:#f2d29b;color:#112331;width:100%;font-size:1rem}
+#reserve-solar,#cell-mode{margin-top:.8rem}
+#cell-parts{justify-content:start}
+#material-role{font-size:1.35rem;margin:1.4rem 0 .5rem;color:#ffda9f}
+#half-reaction{padding:.9rem;border-left:2px solid #ffbe67;background:#0f2535;white-space:pre-line;color:#e8f4fa}
+@media(max-width:800px){
+ #study[data-view=battery] #model{height:clamp(180px,64vw,40dvh)}
+ #study #reserve-nav button,#study #sky nav button{padding:.35rem .5rem;font-size:.81rem}
+ #pack-clock{width:96%}
+ #pack-caption{font-size:.78rem}
+}
+#capacity-compare{display:grid;gap:.35rem}
+#study #capacity-compare button{display:flex;justify-content:space-between}
+#size-options,#cell-notes,#rack-notes{scroll-margin-top:135px}
+#minimum-pack{color:#ffd494}
+#day-world #day-storage{width:100%;color:#94e5da;border-color:#487476;min-height:46px}
+#study #fill-rack{display:block;margin:.6rem auto 0;color:#ffda9d}

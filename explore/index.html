@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080e16"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Archo Intelligence | Public exploration lab</title><link rel="stylesheet" href="./explore.css"><link rel="stylesheet" href="./unified.css"><script defer src="../assets/globe.js"></script><script type="module" src="./explore.js"></script><script type="module" src="./glance.js"></script><script type="module" src="./orientation.js"></script><script type="module" src="./matter.js"></script><link rel="stylesheet" href="./atlas.css"><script type="module" src="./atlas.js"></script><link rel="stylesheet" href="./studio/studio.css"><script type="module" src="./studio/studio.js"></script><link rel="icon" href="../assets/archo-logo.png"><link rel="stylesheet" href="./studio/journey.css"><link rel="stylesheet" href="./studio/rain.css"><link rel="stylesheet" href="./studio/works.css"><link rel="stylesheet" href="./studio/bridge.css"><link rel="stylesheet" href="./studio/day.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080e16"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Archo Intelligence | Public exploration lab</title><link rel="stylesheet" href="./explore.css"><link rel="stylesheet" href="./unified.css"><script defer src="../assets/globe.js"></script><script type="module" src="./explore.js"></script><script type="module" src="./glance.js"></script><script type="module" src="./orientation.js"></script><script type="module" src="./matter.js"></script><link rel="stylesheet" href="./atlas.css"><script type="module" src="./atlas.js"></script><link rel="stylesheet" href="./studio/studio.css"><script type="module" src="./studio/studio.js"></script><link rel="icon" href="../assets/archo-logo.png"><link rel="stylesheet" href="./studio/journey.css"><link rel="stylesheet" href="./studio/rain.css"><link rel="stylesheet" href="./studio/works.css"><link rel="stylesheet" href="./studio/bridge.css"><link rel="stylesheet" href="./studio/day.css"><link rel="stylesheet" href="./studio/reserve.css"></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-head"><a class="brand" href="../"><img src="../assets/archo-logo.png" alt="" width="32" height="32"> ARCHO SYSTEM</a><nav aria-label="Main navigation"><a href="#perspectives">Explore</a><a href="#realm-deck">Systems</a><a href="#connected-reading">Read</a><a href="#institution">About</a><button hidden id="find">Search</button></nav><span class="preview-label">Development preview</span></header>
 <main id="main"><section class="world" aria-labelledby="title"><img src="../assets/earth-horizon-20261030.webp" alt="" fetchpriority="high"><div class="intro"><p class="eyebrow">EARTH OBSERVATION DECK</p><h1 id="title">Welcome to Earth.</h1><p class="hero-mission">Understand Earth. Build within it.</p><p class="hero-description">Choose a place on Earth. Follow water through a district, interrupt its power supply and look inside the materials that keep it running.</p><div class="hero-actions" role="group" aria-label="Enter exploration">
 <button hidden class="action" id="launch-earth">Explore the globe</button>
@@ -80,8 +80,11 @@
 <div class="study-top"><div id="study-nav"></div><button id="day-back" hidden>Daylight</button><button id="leave">Close ×</button></div>
 <div class="study-grid">
 <div class="scene">
+<section id="reserve-nav" hidden aria-label="Storage views">
+<nav><button id="rack-view">Battery rack</button><button id="drawer-view">Open module</button><button id="cell-view">Inside a cell</button></nav>
+<p id="pack-caption"></p><button id="fill-rack" hidden>Compare a 10 kWh reserve</button></section>
 <section id="sky" hidden aria-label="Local solar time">
-<nav aria-label="Photovoltaic views"><button id="array-view">Pumping station</button><button id="module-view">Inside a panel</button></nav>
+<nav aria-label="Photovoltaic views"><button id="array-view">Pumping station</button><button id="module-view">Inside a panel</button><button id="reserve-door">Battery</button></nav>
 <div><strong id="sky-angle"></strong><span id="sky-place"></span></div>
 </section>
 <section id="span-view" hidden aria-label="Bridge views">
@@ -99,6 +102,12 @@
 <p id="unavailable" hidden>3D rendering is unavailable. Follow the numbered stages or read the model description below.</p>
 <div class="model-tools"><button id="left" aria-label="Rotate left">↶</button><button id="right" aria-label="Rotate right">↷</button><button id="closer" aria-label="Zoom in on model">+</button><button id="farther" aria-label="Zoom out of model">−</button><button id="home-view">Fit</button><button id="animate">Play flow</button><button id="part">Component</button><button id="frame" aria-pressed="true">Cell edges</button></div>
 <div id="peel" hidden><button>All layers</button><button>Cover glass</button><button>Seal</button><button>Cells</button><button>Backsheet</button></div>
+<div id="pack-clock" hidden>
+<label for="pack-hour">Outage clock</label><output id="pack-time" for="pack-hour"></output>
+<input type="range" min="0" max="24" step="1" id="pack-hour" value="12">
+<div class="reserve-values"><span>Charge left<b id="energy-left"></b></span><span>Water left<b id="water-left"></b></span></div>
+</div>
+<div id="cell-mode" hidden><button id="release">Discharge →</button><button id="store-charge">← Charge</button></div>
 <div id="sun-clock" hidden>
 <p id="sun-live"></p>
 <label for="sun-hour">Local solar time</label><output for="sun-hour" id="sun-time"></output>
@@ -125,9 +134,49 @@
 
 <h3 id="layer-name"></h3><p id="layer-reading" aria-live="polite"></p>
 <button id="back-array">Return to pumping station →</button></section>
+<section id="reserve-notes" hidden>
+<div id="rack-notes">
+<div class="reserve-values"><span>Solar alone<b id="direct-water"></b></span><span>With reserve<b id="reserve-water"></b></span></div>
+<p id="reserve-delta"></p>
+<label for="pack-size">Usable capacity</label><output id="pack-label" for="pack-size"></output>
+<input type="range" min="0" max="20" step="5" id="pack-size" value="0">
+<label for="pack-start">Initial charge</label><output id="start-label" for="pack-start"></output>
+<input type="range" min="0" max="100" step="10" id="pack-start" value="80">
+<div class="reserve-key"><span>Stored energy</span><span>Water in tank</span></div>
+<svg id="reserve-plot" viewBox="0 0 360 109" role="img" aria-label="Usable charge and tank volume as fractions of capacity over six hours">
+<path d="M0 4H360 M0 54H360 M0 104H360" stroke="#476473" stroke-dasharray="3 4"/>
+<path id="pack-fill" fill="#edac55" opacity=".12"/>
+<path id="pack-line" fill="none" stroke="#ffbf69" stroke-width="2.5"/>
+<path id="tank-line" fill="none" stroke="#66ddd8" stroke-width="2.5"/>
+<path id="pack-cursor" stroke="#fff"/>
+<circle id="pack-dot" r="4" fill="#ffbf69"/><circle id="water-dot" r="4" fill="#66ddd8"/>
+</svg>
+<div class="ticks"><span id="pack-first"></span><span id="pack-mid"></span><span id="pack-last"></span></div>
+<p id="dispatch-reading"></p>
+<button id="use-reserve">Run this outage in the district grid →</button>
+<details id="size-options"><summary>Which reserve meets the demand?</summary>
+<p>Compare water delivered from five racks at the same initial percentage. A larger rack starts with more stored energy at the same percentage.</p>
+<div id="capacity-compare" role="group" aria-label="Choose capacity and compare water delivered"></div>
+<p id="minimum-pack"></p></details>
+<details><summary>Trace the energy balance</summary>
+<p id="reserve-balance"></p>
+<p>Solar electricity first powers the pump toward 40 m³/h. Surplus charges the battery, then pumps extra water into storage. When solar falls short, the battery tries to cover the difference. Each direction is limited to 4 kW and 95% efficient. A full charge and discharge cycle returns 90.25% of the energy put in.</p>
+<p>Each interval lasts 15 minutes. The first reading is the initial state. Subsequent readings show the preceding interval. The curves use separate scales of 100% usable charge and 200 m³ of water. Any initial charge comes from before the outage. Water demand totals 240 m³.</p>
+</details>
+</div>
+<div id="cell-notes" hidden>
+<p id="cell-explain"></p>
+<div class="reserve-key"><span>Lithium ions</span><span>Electrons</span></div>
+<p id="half-reaction"></p>
+<div id="cell-parts" role="group" aria-label="Cell materials"></div>
+<h3 id="material-role"></h3><p id="material-note"></p>
+<p>Choose a material to inspect it in the element catalog. The cell shows an idealized process independent of the outage clock. Left and right refer to the starting view.</p>
+</div>
+<button id="reserve-solar">Adjust sunlight and panels</button>
+</section>
 <section id="solar-notes" hidden aria-label="Solar pumping experiment">
 <p id="solar-default" hidden>Globe coordinates unavailable. Starting at 35° N.</p>
-<div id="solar-meter"><span>Electricity<b id="solar-kw"></b></span><span>Pump flow<b id="solar-flow"></b></span></div>
+<div id="solar-meter"><span>Electricity<b id="solar-kw"></b></span><span>Solar-only flow<b id="solar-flow"></b></span></div>
 <svg viewBox="0 0 360 105" id="sun-plot" role="img" aria-label="Daily pump flow from zero to 60 cubic metres per hour. Shading shows the outage window.">
 <rect id="pv-window" x="135" width="90" height="101" fill="#a67436" opacity=".24"/><rect id="pv-wrap" width="0" height="101" fill="#a67436" opacity=".24"/>
 <path d="M0 1H360 M0 51H360 M0 101H360" stroke="#415663" stroke-dasharray="3 4"/>
@@ -149,7 +198,7 @@
 <details><summary>Follow the energy from silicon to water</summary>
 <p>Light can free charge carriers in crystalline silicon. A cell junction separates them. Connected cells supply a drive that regulates motor speed. The impeller raises the water against a pressure difference.</p>
 <p>Multiplying 0.8 kW/m² by area, 20% conversion and the cosine of incidence gives electrical power while the Sun is above the horizon and in front of the panels. The array faces the equator, south at 0°. We assume 65% electrical-to-water efficiency, a 30 m head and a 60 m³/h pump limit.</p>
-<p>For each kW, flow is 3,600 × 0.65 ÷ (9.81 × 30) m³/h before the cap. The outage uses quarter-hour midpoints starting at the selected local solar time, wrapping past midnight when necessary. Without batteries, excess energy is lost. The tank starts with 100 m³ and demand is 40 m³/h.</p></details>
+<p>For each kW, flow is 3,600 × 0.65 ÷ (9.81 × 30) m³/h before the cap. The outage uses quarter-hour midpoints starting at the selected local solar time, wrapping past midnight when necessary. The daily curve shows solar-only flow. The battery view adds an optional reserve for the selected outage window. The tank starts with 100 m³ and demand is 40 m³/h.</p></details>
 </section>
 <div id="bridge-notes" hidden><p id="bridge-origin" hidden></p>
 <div id="truss-panel">
@@ -239,7 +288,7 @@
 <label>Outage duration <output id="duration-value"></output><input id="duration" type="range" min="0" max="6" step=".5" value="4"></label>
 <label>Backup flow <select id="backup"><option value="0">None</option><option value="20">20 m³/h</option><option value="40">40 m³/h</option><option value="solar" id="pv-option" disabled>Solar profile</option></select></label>
 <p id="pv-snapshot" hidden></p>
-<button id="power-solar">Explore solar backup →</button><button id="to-tank">View this tank in the district →</button><p id="summary-grid" role="status"></p>
+<button id="power-reserve">Test battery storage →</button><button id="power-solar">Explore solar backup →</button><button id="to-tank">View this tank in the district →</button><p id="summary-grid" role="status"></p>
 <details><summary>How the balance works</summary><p>At hour zero a power loss stops a 60 m³/h pump. The tank holds 100 of 200 m³. Demand stays at 40 m³/h. During the amber interval, only backup pumping can refill the tank. At full capacity the pump throttles back. At empty, incoming water goes directly to users.</p><p>Without backup, 100 ÷ 40 gives 2.5 hours of supply. Compare 20 m³/h backup. The net draw is then 20 m³/h, so storage lasts five hours. Earlier shortfalls are never counted as later deliveries.</p></details>
 </div>
 <p id="study-geography" hidden></p>
@@ -279,11 +328,13 @@
 <div class="day-locations"><h3>Six hours off grid</h3><span>Demand 240 m³</span></div>
 <div id="day-active"></div><div id="day-saved" hidden></div>
 <p id="day-hint" role="status"></p><div id="day-actions" hidden><button id="day-swap">Swap sites</button><button id="day-clear">Clear pin</button></div>
+<label id="day-reserve">Battery reserve<select id="day-pack"><option value="0">Solar only</option><option value="5">5 kWh</option><option value="10">10 kWh</option><option value="15">15 kWh</option><option value="20">20 kWh</option></select></label>
 <p id="day-summary"></p>
+<button id="day-storage">Inspect battery and water reserves →</button>
 <button id="day-transfer">Follow sunlight to the pumps →</button>
 <details id="day-method"><summary>Model, imagery and limits</summary>
 <p>Both sites experience the same outage instant. Every 15° east adds one solar hour. At the subsolar point the Sun is overhead. As Earth rotates, this point travels west. The grid spacing is 30°. Clocks round to the nearest minute and use apparent solar time, independent of time zones. The geometric horizon excludes refraction. At an equinox the exact poles are on the horizon all day.</p>
-<p>Both tanks start at 100 m³ and supply up to 40 m³/h. Each bar shows water delivered in one quarter hour. Panels face the equator. Only the idealized direct beam drives the pumps. Clouds and glow are illustrative. These are hypothetical stations, including at sea.</p>
+<p>Both tanks start at 100 m³ and supply up to 40 m³/h. A battery can cover pump demand when solar power falls short. Its initial charge is adjustable in the rack view. Both sites use the same battery settings. Each bar shows water delivered in one quarter hour. Panels face the equator. Only the idealized direct beam drives the pumps. Clouds and glow are illustrative. These are hypothetical stations, including at sea.</p>
 <p>NASA July 2004 surface and example cloud textures. Season changes the lighting only. Country names use generalized boundaries and may omit islands. <a href="../assets/EARTH_SOURCES.txt" target="_blank" rel="noopener">Imagery provenance</a></p>
 </details></section></div>
 </dialog>

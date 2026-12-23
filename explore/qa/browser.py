@@ -1,4 +1,5 @@
 """Browser qualification against a loopback-only server. No deployment."""
+from reserve import reserve_math, reserve
 from daylight import daylight_math, daylight
 from solar import solar_math, solar
 from bridge import equilibrium, crossing
@@ -90,6 +91,12 @@ def screenshot(page, name, target):
           greenwich:document.getElementById('day-time').value,
           declination:document.getElementById('day-season').value,
           reference:document.getElementById('day-saved').hidden?null:document.getElementById('day-saved').textContent
+        }:null,
+        reserve:document.getElementById('study').dataset.view==='battery'?{
+          capacity:document.getElementById('pack-size').value,
+          initial:document.getElementById('pack-start').value,
+          interval:document.getElementById('pack-hour').value,
+          delivered:document.getElementById('reserve-water').textContent
         }:null,
         scenario:document.getElementById('study').dataset.view==='power' ? {
           backup:document.getElementById('backup').value, hour:document.getElementById('elapsed').value,
@@ -515,6 +522,8 @@ def main():
                         require(receipt["storm_cases"]==73593,"Incomplete storm coverage")
                         receipt["plant_cases"]=equations(page)
                         require(receipt["plant_cases"]==2132,"Incomplete plant calculations")
+                        receipt["reserve_cases"]=reserve_math(page)
+                        require(receipt["reserve_cases"]==13200,"Incomplete battery dispatch coverage")
                         receipt["daylight_cases"]=daylight_math(page)
                         require(receipt["daylight_cases"]==18144,"Incomplete orbital coverage")
                         receipt["solar_cases"]=solar_math(page)
@@ -534,6 +543,8 @@ def main():
                       lambda: solar(page,origin,label,screenshot))
                 check(label+" daylight / paired stations / local outage / district",
                       lambda: daylight(page,origin,label,screenshot))
+                check(label+" battery / electrochemistry / delivery / storage",
+                      lambda: reserve(page,origin,label,screenshot))
                 if w==390:
                     check("WebGL 2 unavailable / accessible lesson and balance",
                           lambda: fallback_model(page,origin))

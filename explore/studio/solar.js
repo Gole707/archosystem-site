@@ -1,3 +1,4 @@
+import {reserveStudy} from './reserve.js';
 import {clock} from './daylight.js';
 import {light,profile} from './sunlight.js';
 import {station,laminate} from './array.js';
@@ -5,11 +6,12 @@ import {supply} from './supply.js';
 
 const q=id=>document.getElementById(id);
 const num=id=>Number(q(id).value);
-const settings=()=>({start:q('pv-start').value?q('pv-start').valueAsNumber/3600000:9,latitude:num('sun-lat'),declination:num('season'),tilt:num('sun-tilt'),area:num('collector')});
+const settings=()=>({capacity:num('pack-size'),initial:num('pack-start'),start:q('pv-start').value?q('pv-start').valueAsNumber/3600000:9,latitude:num('sun-lat'),declination:num('season'),tilt:num('sun-tilt'),area:num('collector')});
 const degrees=n=>Math.abs(n).toFixed(1)+'°'+(n<0?' S':n>0?' N':'');
 const stamp=()=>q('pv-start').value+' start · '+degrees(num('sun-lat'))+' · '+q('season').selectedOptions[0].text+' · '+num('collector')+' m² · '+num('sun-tilt')+'° tilt';
+const reserveLabel=()=>num('pack-size')?' · '+num('pack-size')+' kWh at '+num('pack-start')+'%':' · Solar only';
 
-export function solarStudy({engine,send,silicon,element,link,stop}){
+export function solarStudy({engine,send,silicon,element,link,stop,material,solar}){
   let timer,meshKey,inside=false,depth=0,stationPose,modulePose;
   const layers=[
     ['From light to current','The cyan cover faces the sky. Two amber polymer sheets enclose a blue cell matrix. Below them, a backsheet protects the electrical connections.'],
@@ -86,11 +88,11 @@ export function solarStudy({engine,send,silicon,element,link,stop}){
     q('sun-live').textContent=kw.toFixed(2)+' kW   ·   '+rate.toFixed(1)+' m³/h';
     q('solar-kw').textContent=kw.toFixed(2)+' kW';
     q('solar-flow').textContent=rate.toFixed(1)+' m³/h';
-    if(!enter&&q('sun-plot').dataset.key===stamp()){
+    if(!enter&&q('sun-plot').dataset.key===stamp()+reserveLabel()){
       cursor(hour,rate);
       return;
     }
-    q('sun-plot').dataset.key=stamp();
+    q('sun-plot').dataset.key=stamp()+reserveLabel();
     const curve=Array.from({length:97},(_,i)=>[i*3.75,101-light(config,i/4).rate*100/60].join(','));
     q('flow-line').setAttribute('d','M'+curve.join('L'));
     q('flow-area').setAttribute('d','M0 101L'+curve.join('L')+'L360 101Z');
@@ -100,8 +102,9 @@ export function solarStudy({engine,send,silicon,element,link,stop}){
     q('pv-window').setAttribute('x',x);
     q('pv-window').setAttribute('width',Math.min(90,360-x));
     q('pv-wrap').setAttribute('width',Math.max(0,x-270));
-    q('solar-yield').textContent=clock(config.start)+'–'+clock(config.start+6)+(config.start+6>=24?' next day':'')+' · '+(rates.reduce((a,b)=>a+b,0)/4).toFixed(1)+' m³ available to pump';
-    q('solar-result').textContent='With this backup, '+total.delivered.toFixed(1)+' of 240 m³ reach users. Without backup, storage alone supplies 100 m³.';
+    q('solar-yield').textContent=clock(config.start)+'–'+clock(config.start+6)+(config.start+6>=24?' next day':'')+' · '+(rates.reduce((a,b)=>a+b,0)/4).toFixed(1)+' m³ available to pump'+(config.capacity?' with reserve enabled':'');
+    q('reserve-door').textContent=config.capacity?'Battery · '+config.capacity+' kWh':'Battery';
+    q('solar-result').textContent='Backup'+reserveLabel()+'. '+total.delivered.toFixed(1)+' of 240 m³ reach users. Without backup, storage alone supplies 100 m³.';
   }
   function cursor(hour,rate){
     q('now-line').setAttribute('d','M'+hour*15+' 0v101');
@@ -133,10 +136,12 @@ export function solarStudy({engine,send,silicon,element,link,stop}){
     if(!q('pv-start').value)q('pv-start').value='09:00';
     stop();update();
   };
-  q('apply-sun').onclick=()=>{
-    if(q('pv-start').reportValidity())send(profile(settings()),stamp());
+  const submit=()=>{
+    if(q('pv-start').reportValidity())send(profile(settings()),stamp()+reserveLabel());
   };
-  return {play,enter(fromEarth){
+  q('apply-sun').onclick=submit;
+  const reserve=reserveStudy({engine,settings,stamp,send:submit,element,material,link,stop,solar});
+  return {reserve,play,enter(fromEarth){
     if(fromEarth)inside=false;
     q('study-type').textContent='Solar energy / Water supply';
     q('model-limit').textContent='Ideal direct beam only. Geometry and lighting are illustrative. Weather, diffuse light, terrain, row shading losses, start-up thresholds and electrical protection are excluded. This is not a site forecast or a backup design.';
