@@ -67,6 +67,9 @@ const results = find('#matches');
 function destinations() {
   const items = [];
   const add = (group,label,go) => items.push({group,label,go});
+  add('3D study','Water treatment and wastewater',() => find('.hero-actions [data-study=water]').click());
+  add('3D study','Water molecule H₂O',() => find('[data-study=H2O]').click());
+  add('Experiment','Tank storage and flow',() => find('[data-study=storage]').click());
   add('Earth','Historical globe',() => find('#launch-earth').click());
   for (const a of document.querySelectorAll('[data-lens],.site-head nav a')) {
     add('Destination',a.textContent,() => a.click());
@@ -91,7 +94,8 @@ function render() {
   const query = term.value.trim().toLowerCase();
   const items = destinations().filter(item => item.label.toLowerCase().includes(query));
   const exact = item => item.label.toLowerCase().endsWith('('+query+')');
-  items.sort((a,b) => Number(exact(b))-Number(exact(a)));
+  const rank = item => exact(item) ? 2 : Number(item.label.toLowerCase()===query);
+  items.sort((a,b) => rank(b)-rank(a));
   find('#count').textContent = items.length ? items.length+' results' : 'No match. Try an element symbol or a system name.';
   results.replaceChildren(...items.map(item => {
     const button = document.createElement('button');

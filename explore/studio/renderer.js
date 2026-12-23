@@ -1,0 +1,160 @@
+// Orthographic camera keeps distances comparable as the model rotates.
+const vertex = `#version 300 es
+layout(location=0) in vec3 pos;
+layout(location=1) in vec3 normal;
+layout(location=2) in vec3 tint;
+layout(location=3) in vec2 meta;
+uniform vec2 angles, scaleXY;
+uniform vec3 center;
+uniform float volume;
+out vec3 N,base;
+out vec2 tag;
+vec3 rotate(vec3 p) {
+  vec2 c=cos(angles),s=sin(angles);
+  float z=p.z*c.x-p.x*s.x;
+  return vec3(p.x*c.x+p.z*s.x,p.y*c.y-z*s.y,p.y*s.y+z*c.y);
+}
+void main(){
+  vec3 local=pos;
+  if(meta.x==9.) local.y=(local.y+.46)*volume-.46;
+  vec3 p=rotate(local-center);
+  gl_Position=vec4(p.xy*scaleXY,-p.z*.04,1.);
+  N=rotate(normal); base=tint; tag=meta.x==9.?vec2(3.,0.):meta;
+}`;
+const fragment = `#version 300 es
+precision highp float;
+in vec3 N,base;
+in vec2 tag;
+uniform float clock,selected;
+out vec4 pixel;
+void main(){
+  vec3 n=normalize(N), light=normalize(vec3(-.55,.84,.56));
+  float spec=pow(max(dot(n,normalize(light+vec3(0,0,1))),0.),36.);
+  float rim=pow(1.-abs(n.z),3.);
+  vec3 c=base*(.48+.62*max(dot(n,light),0.)+.11*n.y)+spec*.36+rim*vec3(.08,.16,.19);
+  if(selected>0. && tag.x>0.) c*=abs(selected-tag.x)<.1?1.2:.67;
+  if(tag.y>0.) c+=vec3(.55,.85,.95)*smoothstep(.78,1.,cos(6.283*(tag.y-clock)));
+  pixel=vec4(c,1.);
+}`;
+
+export function renderer(canvas, onError) {
+  const gl = canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'});
+  if (!gl) throw Error('WebGL 2 unavailable');
+  const program = gl.createProgram();
+  for (const [type,src] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader,src);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
+    gl.attachShader(program,shader);
+    gl.deleteShader(shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  const u = Object.fromEntries(['scaleXY','angles','center','clock','selected','volume'].map(k=>[k,gl.getUniformLocation(program,k)]));
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+  for(let i=0;i<4;i++) {
+    gl.vertexAttribPointer(i,i===3?2:3,gl.FLOAT,false,44,i*12);
+    gl.enableVertexAttribArray(i);
+  }
+  gl.enable(gl.DEPTH_TEST);
+  let volume=.425, pins=[], dirty=true;
+  let count=0, span, pitch, yaw, zoom, target, focus, selection, moving=false, visible=false;
+  let request=0, last=0, phase=0, lost=false;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  function paint(now) {
+    request=0;
+    if (!visible || document.hidden || lost || !count) return;
+    const elapsed=Math.min(80,now-last);
+    const tween = focus.some((v,i)=>Math.abs(v-target[i])>.002);
+    if (moving || tween) schedule();
+    if (moving && !tween && elapsed<29) return;
+    last=now;
+    if (moving) phase=(phase+elapsed*.00065)%1;
+    focus = target.map((v,i)=>reduce.matches || !tween ? v : focus[i]+(v-focus[i])*.18);
+    const aspect=canvas.width/canvas.height;
+    const k=zoom*focus[3]/Math.max(span[0],span[1]*aspect);
+    if (dirty || tween) {
+      for (const {element,point} of pins) {
+        const [x,y,z]=point.map((v,i)=>v-focus[i]);
+        const u=x*Math.cos(yaw)+z*Math.sin(yaw);
+        const v=y*Math.cos(pitch)-(z*Math.cos(yaw)-x*Math.sin(yaw))*Math.sin(pitch);
+        element.style.left=(50+50*u*k)+'%';
+        element.style.top=(50-50*v*k*aspect)+'%';
+      }
+      dirty=tween;
+    }
+    gl.uniform1f(u.volume,volume);
+    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.uniform2f(u.scaleXY,k,k*aspect);
+    gl.uniform2f(u.angles,yaw,pitch);
+    gl.uniform3f(u.center,...focus.slice(0,3));
+    gl.uniform1f(u.clock,phase);
+    gl.uniform1f(u.selected,selection);
+    gl.drawArrays(gl.TRIANGLES,0,count);
+    canvas.dataset.frame=String(Number(canvas.dataset.frame||0)+1);
+  }
+  function schedule() {
+    if (!request && visible && !document.hidden && !lost) request=requestAnimationFrame(paint);
+  }
+  function resize() {
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    if (!w || !h) return;
+    dirty=true;
+    const d=Math.min(devicePixelRatio,1.75,(moving?640:1600)/Math.max(w,h));
+    canvas.width=Math.round(w*d);
+    canvas.height=Math.round(h*d);
+    schedule();
+  }
+  new ResizeObserver(resize).observe(canvas);
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting; schedule()}).observe(canvas);
+  document.addEventListener('visibilitychange',schedule);
+  canvas.addEventListener('webglcontextlost',()=>{lost=true; onError()});
+  const clamp = (x,min,max)=>Math.max(min,Math.min(max,x));
+  function adjust(x,y,z=1) {
+    dirty=true;
+    yaw+=x;
+    pitch=clamp(pitch+y,-1.48,1.48);
+    zoom=clamp(zoom*z,.6,2.4);
+    schedule();
+  }
+  let drag;
+  canvas.onpointerdown=e=>{
+    if (!e.isPrimary || e.button!==0) return;
+    canvas.setPointerCapture(e.pointerId);
+    drag=e;
+  };
+  canvas.onpointermove=e=>{
+    if (drag?.pointerId!==e.pointerId) return;
+    adjust((e.clientX-drag.clientX)*.009,(e.clientY-drag.clientY)*.009);
+    drag=e;
+  };
+  canvas.onlostpointercapture=()=>{drag=null};
+  canvas.onkeydown=e=>{
+    const d={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.12],ArrowDown:[0,.12],'+':[0,0,1.15],'-':[0,0,.87]}[e.key];
+    if (d) {e.preventDefault();adjust(...d)}
+  };
+  function reset() {
+    dirty=true;
+    yaw=span[2];pitch=span[3];zoom=1;
+    schedule();
+  }
+  return {
+    load(mesh,view) {
+      gl.bufferData(gl.ARRAY_BUFFER,mesh,gl.STATIC_DRAW);
+      count=mesh.length/11;
+      span=view;
+      selection=0;
+      target=focus=[0,0,0,1];
+      reset();
+      resize();
+    },
+    focus(id,point) {selection=id;target=point; schedule()},
+    play(value) {if (moving!==value) {moving=value;resize()}},
+    level(value) {volume=value; schedule()},
+    markers(items) {pins=items;dirty=true;schedule()},
+    adjust,reset
+  };
+}

@@ -1,5 +1,6 @@
 """Browser qualification against a loopback-only server. No deployment."""
 from atlas import exercise_atlas
+from studies import studies, fallback_model
 import functools
 import hashlib
 import json
@@ -67,6 +68,7 @@ def screenshot(page, name, target):
         ocean_layer:document.querySelector('canvas[data-earth-globe]')?.dataset.oceanLayer||'off',
         population_layer:document.querySelector('canvas[data-earth-globe]')?.dataset.populationLayer||'off',
         selected_element:document.querySelector('#element-select').value,
+        study:document.getElementById('study').open ? document.getElementById('study-title').textContent : null,
         focus:document.activeElement.id||document.activeElement.tagName
     })""")
     require((width,height)==(state["viewport"]["width"],state["viewport"]["height"]),
@@ -111,7 +113,7 @@ def main():
                         screenshot(page,label+"-guided",".guided")
                     require(page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),"unified arrival overflow")
                     expect(page.locator(".journey")).to_have_count(3)
-                    expect(page.locator("#institution a:not([data-resume])")).to_have_count(6)
+                    expect(page.locator("#institution a:not([data-resume])")).to_have_count(9)
                     expect(page.locator("#connected-reading .reading-grid a")).to_have_count(3)
                     page.locator('[data-start="people"]').click()
                     expect(page.locator('[data-lens="people"]')).to_have_attribute("aria-current","location")
@@ -466,6 +468,23 @@ def main():
                 screenshot(page,"390x844-forced-fallback","#globe-frame")
             check("forced WebGL unavailable",fallback)
             context.close()
+            receipt["performance"]={}
+            for w,h in [(1440,900),(390,844),(320,568)]:
+                label=f"{w}x{h}"
+                context=browser.new_context(viewport={"width":w,"height":h}, reduced_motion="reduce",has_touch=w<500)
+                external=[]; errors=[]; failed=[]
+                context.route("**/*",route_handler)
+                page=context.new_page()
+                page.on("pageerror",lambda error: errors.append(str(error)))
+                page.on("response",lambda response: failed.append(response.url) if response.status>=400 else None)
+                check(label+" district / molecular and material models / globe handoff",
+                      lambda: studies(page,origin,label,screenshot,receipt["performance"]))
+                if w==390:
+                    check("WebGL 2 unavailable / accessible lesson and balance",
+                          lambda: fallback_model(page,origin))
+                receipt["request_audit"][label+"-studies"]={"external_requests":external,"http_errors":failed,"page_errors":errors}
+                check(label+" study audit",lambda:require(not (external or errors or failed),str(external+errors+failed)))
+                context.close()
             browser.close()
     finally:
         server.shutdown();server.server_close()

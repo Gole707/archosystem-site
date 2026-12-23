@@ -15,7 +15,7 @@ export function bindRotation(canvas) {
   function refresh() {
     const ready = data.earthRenderer === 'webgl' && data.earthState !== 'fallback' && Number(data.earthFrame) > 0;
     if (!canvas.hasAttribute('tabindex') || canvas.tabIndex !== (ready ? 0 : -1)) canvas.tabIndex = ready ? 0 : -1;
-    coords.hidden = !ready;
+    if (coords.hidden !== !ready) coords.hidden = !ready;
     help.hidden = !ready || document.querySelector('#globe-frame').hidden;
     if (!ready) return;
     const [lon,lat] = center();
