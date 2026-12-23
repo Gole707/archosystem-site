@@ -57,11 +57,18 @@ def screenshot(page, name, target):
     """Capture the named state at its actual viewport size, with reproducible context."""
     page.evaluate("window.scrollTo({top:0,left:0,behavior:'instant'})")
     page.locator(target).first.evaluate("e=>e.scrollIntoView({block:'start',behavior:'instant'})")
-    page.wait_for_function("""() => [...document.images].every(img => {
+    # Await visible image readiness without Playwright's string-eval polling.
+    page.evaluate("""async () => {
+      const deadline=performance.now()+10000;
+      while([...document.images].some(img=>{
         const r=img.getBoundingClientRect();
-        return !img.getClientRects().length || r.bottom<=0 || r.top>=innerHeight ||
-               (img.complete && img.naturalWidth>0);
-    })""",timeout=10000)
+        return img.getClientRects().length && r.bottom>0 && r.top<innerHeight &&
+               (!img.complete || !img.naturalWidth);
+      })){
+        if(performance.now()>deadline)throw Error('Visible image did not load');
+        await new Promise(resolve=>requestAnimationFrame(resolve));
+      }
+    }""")
     path=OUT/(name+".png")
     require(not any(r["file"]==path.name for r in captures),"Duplicate capture path: "+path.name)
     page.screenshot(path=str(path),full_page=False,animations="disabled")
@@ -252,7 +259,7 @@ def main():
                     motion=page.locator("[data-earth-motion]")
                     motion.click()
                     expect(motion).to_have_text("Pause Earth motion")
-                    page.wait_for_function("Number(document.querySelector('canvas[data-earth-globe]').dataset.earthFrame)>1")
+                    page.wait_for_selector('canvas[data-earth-globe][data-earth-frame]:not([data-earth-frame="1"]):not([data-earth-frame="0"])')
                     motion.click()
                     expect(motion).to_have_text("Play Earth motion")
                     a=canvas.get_attribute("data-earth-frame")

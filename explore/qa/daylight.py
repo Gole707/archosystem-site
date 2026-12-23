@@ -63,7 +63,7 @@ def daylight(page,origin,label,screenshot):
     page.goto(origin+'/explore/')
     page.click('#day-launch')
     globe=page.locator('#sun-earth')
-    page.wait_for_function("()=>+document.getElementById('sun-earth').dataset.draws>0")
+    page.wait_for_selector('#sun-earth[data-draws]',state='visible')
     expect(page.locator('#day-local')).to_have_text('14:24')
     expect(page.locator('#day-length')).to_have_text('12.0 h')
 
@@ -143,7 +143,7 @@ def daylight(page,origin,label,screenshot):
     page.click('#launch-earth')
     page.wait_for_selector('#coordinates')
     page.evaluate("async()=> (await import('./orientation.js')).apply(20,45)")
-    page.wait_for_function("()=>document.querySelector('[data-earth-globe]').dataset.earthLatitude==='45'")
+    expect(page.locator('canvas[data-earth-globe]')).to_have_attribute('data-earth-latitude','45')
     page.click('#day-center')
     expect(page.locator('#day-coords')).to_contain_text('45.0° N')
     page.keyboard.press('Escape')

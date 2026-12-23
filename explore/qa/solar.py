@@ -45,7 +45,7 @@ def solar(page,origin,label,screenshot):
     page.click('#launch-earth')
     page.wait_for_selector('#coordinates')
     page.evaluate("async()=> (await import('./orientation.js')).apply(12,55)")
-    page.wait_for_function("()=>document.querySelector('[data-earth-globe]').dataset.earthLatitude==='55'")
+    expect(page.locator('canvas[data-earth-globe]')).to_have_attribute('data-earth-latitude','55')
     page.click('#sun-door')
     expect(page.locator('#sun-lat')).to_have_value('55')
     expect(page.locator('#model')).to_be_visible()
