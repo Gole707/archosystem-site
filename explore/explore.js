@@ -57,3 +57,7 @@ document.querySelector('#zoom-in').addEventListener('click',()=>{zoom=Math.min(2
 document.querySelector('#zoom-out').addEventListener('click',()=>{zoom=Math.max(100,zoom-50);applyZoom()});
 document.querySelector('#zoom-reset').addEventListener('click',()=>{zoom=100;applyZoom();frame.scrollLeft=0;frame.scrollTop=0});
 window.addEventListener('hashchange',sync);sync();applyZoom();
+
+// Guided entry reuses the existing hash navigation and metric controls.
+document.querySelectorAll('[data-start]').forEach(a=>a.addEventListener('click',()=>{const id=a.dataset.start;if(id==='earth'||id==='people')document.querySelector('[data-metric="'+(id==='earth'?'ocean':'population')+'"]').click();}));
+document.querySelectorAll('[data-activate]').forEach(b=>b.addEventListener('click',()=>document.querySelector('[data-metric="'+b.dataset.activate+'"]').click()));

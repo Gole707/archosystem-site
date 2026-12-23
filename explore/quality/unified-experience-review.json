@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "W3-R03E",
+  "baseline": "1ddc6f52d4db1c882e4bd1c1caf215fe0e951777",
+  "qa08": {
+    "run": 51178076090,
+    "conclusion": "success",
+    "artifact_id": 17596653575,
+    "artifact_sha256": "62e4db44719dbcd914a9dab568891e6b6b2b46a3f0b44a475cf2b4d6014dd21d"
+  },
+  "design_intent": [
+    "question-led arrival",
+    "single persistent observation owner",
+    "connected publications",
+    "truthful institutional presentation"
+  ],
+  "gates": {
+    "Q01": "candidate; screenshot review pending",
+    "Q02": "existing evidence boundaries retained; independent review open",
+    "Q03": "guided journeys implemented; browser run pending",
+    "Q04": "original editorial copy; owner review open",
+    "Q05": "responsive hierarchy; physical-device/accessibility review open",
+    "Q06": "local assets only; measured performance review open",
+    "Q07": "research and operational readiness distinguished; claims review open",
+    "Q08": "existing routes/state retained; regressions pending",
+    "Q09": "no release authorization"
+  },
+  "production_authorized": false
+}

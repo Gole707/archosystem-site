@@ -47,3 +47,6 @@ Four selected element journeys: Fe, Si, Ca from the existing public intelligence
 
 ## R03D.2 elemental identities and relationship graph
 118 independently transcribed factual elemental identities (IUPAC 2022 reference), original scrollable grid and accessible selector. Four existing journeys rendered from typed edges, with sixteen separate evidence records carrying inherited pathway-level source references and explicit pending edge-specific review. No detailed properties or unsupported journeys. Structural validator and browser suite extended. No private imports. Independent transcription, scientific and public-experience review remain open.
+
+## R03E unified experience candidate
+Existing artwork, cinematic arrival, three question-led entry journeys, shared exploration workspace and connected reading/institutional sections. No extra renderer or data owner, no new public claims about operational readiness. Existing controls remain intact. Guided transitions and institutional link presence added to QA. This is an author design candidate; visual, editorial, accessibility, performance, rights/security and owner acceptance remain open under ARCHO-Q01.
