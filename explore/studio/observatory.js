@@ -1,6 +1,6 @@
 import {activeRoute,routeLabel} from "./hydraulics.js";
-import {population} from '../population-layer.js';
-import {countryAt,surfacePoint} from './geography.js';
+import {population,loadPopulation} from '../population-layer.js';
+import {regionalLines,countryAt,surfacePoint} from './geography.js';
 import {clock,evaluate,meridian,overhead} from './daylight.js';
 
 const q=id=>document.getElementById(id);
@@ -61,7 +61,23 @@ function strip(host){
 }
 export function observatory(transfer){
   let site=locations[0],saved=null,render,loading,frame=0,flight=0,timer=0,drag,eye=site;
-  let resume=false,lines=true;
+  let resume=false,lines=true,scale=1,zoomFrame=0;
+  q('region').onclick=()=>{
+    const regional=q('region').getAttribute('aria-pressed')!=='true';
+    q('region').setAttribute('aria-pressed',regional);
+    q('region').textContent=regional?'Globe ×1':'Region ×4';
+    q('radii').hidden=!regional;
+    if(regional&&!population)loadPopulation().then(draw).catch(()=>{q('radii').textContent='500 / 1,000 km · borders unavailable'});
+    const start=performance.now(),from=scale,to=regional?4:1;
+    cancelAnimationFrame(zoomFrame);
+    function zoom(t){
+      const f=reduce.matches||!modal.open?1:Math.min(1,Math.max(0,(t-start)/660));
+      scale=from+(to-from)*f*f*(3-2*f);
+      zoomFrame=f<1?requestAnimationFrame(zoom):0;
+      draw();
+    }
+    zoom(start);
+  };
   const active=strip(q('day-active')),compare=strip(q('day-saved'));
   const hour=()=>+q('day-hour').value/60;
   function draw(){
@@ -70,11 +86,17 @@ export function observatory(transfer){
       frame=0;
       if(!modal.open||!render)return;
       const dec=config().declination;
-      render(eye,hour(),dec,lines,!!(drag||flight||timer));
+      const overlay=q('region-lines');
+      overlay.hidden=scale!==4||!!(zoomFrame||drag||flight)||!population;
+      if(!overlay.hidden&&overlay.dataset.eye!==[eye.longitude,eye.latitude,canvas.clientWidth].join()){
+        regionalLines(overlay,population.features,eye);
+        overlay.dataset.eye=[eye.longitude,eye.latitude,canvas.clientWidth].join();
+      }
+      render(eye,hour(),dec,lines,!!(drag||flight||timer||zoomFrame),scale);
       const [x,y,z]=overhead(eye,hour(),dec);
-      q('zenith').hidden=z<=0||z>.998;
-      q('zenith').style.left=(50+x*45.75)+'%';
-      q('zenith').style.top=(50-y*45.75)+'%';
+      q('zenith').hidden=z<=0||z>.998||Math.max(Math.abs(x),Math.abs(y))*scale>1.04;
+      q('zenith').style.left=(50+x*45.75*scale)+'%';
+      q('zenith').style.top=(50-y*45.75*scale)+'%';
     });
   }
   function update(){
@@ -129,6 +151,7 @@ export function observatory(transfer){
   }
   function fallback(){
     render=null;q('zenith').hidden=true;
+    q("region-lines").hidden=q("region").hidden=q("radii").hidden=true;
     canvas.hidden=q('day-target').hidden=q('day-grid').hidden=true;
     q('day-fallback').hidden=false;
   }
@@ -187,7 +210,7 @@ export function observatory(transfer){
   q('day-clear').onclick=()=>{saved=null;update();q('day-pin').textContent='Pin to compare';q('day-hint').textContent=''};
   q('day-swap').onclick=()=>{const next=saved;saved=site;move(next)};
   let departure=q('day-transfer');
-  q('trace-launch').onclick=q('day-service').onclick=q('day-lift').onclick=q('day-storage').onclick=q('day-transfer').onclick=event=>{
+  q('world-launch').onclick=q('trace-launch').onclick=q('day-service').onclick=q('day-lift').onclick=q('day-storage').onclick=q('day-transfer').onclick=event=>{
     departure=event.currentTarget;
     stop();cancel();eye=site;draw();
     transfer(site,config(),evaluate(site,hour(),config()).hour,departure);
@@ -203,13 +226,13 @@ export function observatory(transfer){
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     if(!drag.moved&&Math.hypot(dx,dy)<5)return;
     drag.moved=true;
-    const k=145/canvas.clientWidth;
+    const k=145/canvas.clientWidth/scale;
     move(locationAt(drag.origin.longitude-k*dx,drag.origin.latitude+k*dy),false);
   };
   canvas.onpointerup=e=>{
     if(drag?.id!==e.pointerId)return;
     if(!drag.moved){
-      const point=surfacePoint(e.clientX,e.clientY,canvas.getBoundingClientRect(),eye.longitude,eye.latitude);
+      const point=surfacePoint(e.clientX,e.clientY,canvas.getBoundingClientRect(),eye.longitude,eye.latitude,0,scale);
       move(point?locationAt(...point):site);
     }
     drag=null;draw();

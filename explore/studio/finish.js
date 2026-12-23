@@ -82,7 +82,12 @@ vec3 illuminate(vec3 n,vec3 pigment){
   vec3 c=dye*(ambient+direct)*(metal?.26:1.);
   float highlight=max(0.,dot(reflect(vec3(0,0,-1),n),key));
   c+=(kind==7?.12:1.)*fresnel*(env*(.32+.68*lit)+vec3(5.,4.,3.)*pow(highlight,96.)*lit)*(1.-rough*.95);
-  if(surfaceWater)c+=vec3(.012,.12,.19)*(.28+.72*sky)*(1.+.42*sin(t+world.x*2.+world.z));
+  if(surfaceWater){
+    float swell=sin(t+world.x*2.+world.z);
+    float sparkle=pow(max(0.,dot(reflect(vec3(0,0,-1),n),key)),24.);
+    c+=vec3(.006,.076,.113)*(.28+.72*sky)*(1.+.35*swell);
+    c+=vec3(.45,.71,.79)*sparkle*lit*.32;
+  }
   else if(water)c+=vec3(.01,.064,.09);
   c*=contact*contact;
   // Soft shoulder on high radiances, with headroom for flow indicators.

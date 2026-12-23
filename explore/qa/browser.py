@@ -1,6 +1,6 @@
 """Browser qualification against a loopback-only server. No deployment."""
 from atelier import atelier
-from flowline import conservation, trace
+from flowline import conservation, trace, world
 from collection import collection_math, collection
 from service import service_math, service
 from lift import lift_math, lift
@@ -597,6 +597,8 @@ def main():
                       lambda: atelier(page,origin,label,screenshot))
                 check(label+" Earth / shared clock / gravity / settling / silicon / return",
                       lambda: trace(page,origin,label,screenshot))
+                check(label+" regional projection / district / outfall / solids mixing",
+                      lambda: world(page,origin,label,screenshot))
                 if w==390:
                     check("WebGL 2 unavailable / accessible lesson and balance",
                           lambda: fallback_model(page,origin))

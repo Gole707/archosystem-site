@@ -20,3 +20,15 @@ export function flowline(settings){
       streams:[row.outside,row.transit,row.stored,row.excess,row.sent]};
   });
 }
+
+// Counterfactual batch mixing only. Both volumes refer to the same elapsed
+// window. Assume no water loss and a fixed upstream background of 5 mg/L.
+export function blend(frame,removal,riverRate){
+  const volume=frame.row.sent;
+  const upstream=riverRate*frame.tick/4;
+  const captured=frame.solids.remaining*removal/100;
+  const released=frame.solids.remaining-captured;
+  const mixed=volume+upstream;
+  return {upstream,captured,released,
+    concentration:mixed?(released*1000+5*upstream)/mixed:null};
+}

@@ -15,7 +15,7 @@ def ready(page):
 
 def conservation(page):
     return page.evaluate("""async()=>{
-      const {flowline}=await import('./studio/flowline.js');
+      const {flowline,blend}=await import('./studio/flowline.js');
       const {clarifier}=await import('./studio/clarifier.js');
       const mesh=clarifier();
       if(!mesh.length||mesh.length%33||!mesh.every(Number.isFinite))throw Error('Bad clarifier geometry');
@@ -36,6 +36,15 @@ def conservation(page):
           check(row.delivered*.8,row.arrived+row.transit);
           check(solids.settled+solids.remaining,row.sent*.22);
           check(solids.settled,row.sent*.22*capture/100);
+          for(const removal of [0,75,100])for(const rate of [0,100,500]){
+            const result=blend({row,solids,tick},removal,rate);
+            check(result.released+result.captured,solids.remaining);
+            check(result.captured,solids.remaining*removal/100);
+            const upstream=rate*tick/4,volume=upstream+row.sent;
+            check(result.upstream,upstream);
+            if(volume)check(result.concentration*volume,result.released*1000+5*upstream);
+            else if(result.concentration!==null)throw Error("Dry mixture has no concentration");
+          }
           if(streams.some(v=>v< -1e-7)||charge<0||charge>capacity||pumping>generated+capacity*.8+1e-7)
             throw Error('Water or energy bound');
           if(tick===27)check(row.transit,0);
@@ -103,4 +112,48 @@ def trace(page,origin,label,screenshot):
     expect(page.locator('#trace-time')).not_to_have_value('27')
     page.click('#trace-play')
     page.click('#leave')
+    page.click('#day-close')
+
+
+def world(page,origin,label,screenshot):
+    page.goto(origin+'/explore/')
+    page.click('#day-launch')
+    page.click('#region')
+    page.wait_for_selector('#region-lines[data-eye]')
+    expect(page.locator('#world-launch')).to_be_visible()
+    screenshot(page,label+'-regional','#day-close')
+    globe=page.locator('#sun-earth')
+    rect=globe.bounding_box()
+    globe.click(position={'x':.6*rect['width'],'y':.5*rect['height']})
+    expect(page.locator('#day-coords')).to_contain_text('5.1° W')
+    page.click('#day-sites button:first-child')
+    page.click('#world-launch')
+    def shot(name):
+        ready(page)
+        assert page.locator('#study').evaluate('s=>s.scrollWidth<=s.clientWidth+1')
+        screenshot(page,label+'-world-'+name,'#leave')
+    expect(page.locator('#world-pins button')).to_have_count(5)
+    shot('district')
+    page.click('#world-pins button:last-child')
+    quick=page.locator('#river-quick')
+    expect(quick).to_contain_text('7.04 mg/L')
+    expect(quick).to_be_in_viewport()
+    shot('river')
+    page.select_option('#trace-var','riverRate')
+    page.locator('#trace-input').press('Home')
+    expect(quick).to_contain_text('22.00 mg/L')
+    page.locator('#trace-time').press('Home')
+    expect(quick).to_contain_text('No water')
+    page.locator('#trace-time').press('End')
+    page.click('#trace-picks button:last-child')
+    page.locator('#study').evaluate('s=>s.scrollTop=0')
+    shot('ports')
+    page.click('#trace-open')
+    expect(page.locator('#study-title')).to_have_text('Separating solids')
+    page.click('#trace-nav button:nth-child(7)')
+    page.click('#world-pins button:nth-child(2)')
+    expect(page.locator('#study-title')).to_have_text('Gravity to the tap')
+    expect(page.locator('#trace-time')).to_have_value('27')
+    page.click('#trace-earth')
+    expect(page.locator('#world-launch')).to_be_focused()
     page.click('#day-close')

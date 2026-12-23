@@ -9,8 +9,8 @@ const q = id => document.getElementById(id);
 const study=q('study'), canvas=q('model');
 let journey,departure;
 const resumeDay=observatory((site,settings,hour,button)=>{
-  if(button===q('trace-launch')){
-    departure={site,settings:{...settings,latitude:site.latitude,start:hour}};
+  if(button===q('trace-launch')||button===q('world-launch')){
+    departure={site,world:button===q('world-launch'),settings:{...settings,latitude:site.latitude,start:hour}};
     launch(button,'trace');
     return;
   }
@@ -271,6 +271,7 @@ function show(next,i=0,asPart=false,overview=false,restore=false,facility) {
   q('part').hidden=battery||sun||span||plant||storm||power||water||h2o;
   q('part').textContent=part?'Crystal':'Component';
   q('pins').hidden=!water||failed;
+  q('world-pins').hidden=true;
   engine?.markers([]);
   q('study-links').parentElement.open=false;
   q('element-link').disabled=q('element-select').disabled;
