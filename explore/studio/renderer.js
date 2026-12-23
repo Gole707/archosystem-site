@@ -1,3 +1,4 @@
+import {optics} from './optics.js';
 import {playback} from './playback.js';
 import {lightSpace,surface,sunMap} from './finish.js';
 // Orthographic camera keeps distances comparable as the model rotates.
@@ -65,7 +66,8 @@ void main(){
   float day=max(0.,dot(normal,normalize(vec3(-.67,1.,.46))));
   light=vec3(day,normal.y,pow(1.-abs(N.z),3.));
 #endif
-  kind=-1;
+  kind=id==9.||id==10.||id==11.?2:meta.y!=0.?3:0;
+  if(id<300. && baking)gl_Position=id>=9.?vec4(2.,2.,2.,1.):vec4(sunSpace(pos),1.);
   if(id>=300.) {
     tag.x=floor((id-300.)/10.);
     kind=int(mod(id,10.));
@@ -145,7 +147,7 @@ ${surface}` : ''}
 void main(){
 ${plant?`
   motion=vec4(0);
-  if(baking){pixel=vec4(1);return;}
+  if(baking||depthOnly){pixel=vec4(1);return;}
   vec3 c=illuminate(normalize(N),base);
 ` : `  vec3 n=normalize(N), light=normalize(vec3(-.55,.84,.56));
   float spec=pow(max(dot(n,normalize(light+vec3(0,0,1))),0.),36.);
@@ -170,8 +172,7 @@ ${plant?`  if(caching){
 export function renderer(canvas, onError) {
   const gl = canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'});
   if (!gl) throw Error('WebGL 2 unavailable');
-  // Keep the sampler and second colour attachment out of the simpler
-  // studies. Compile each variant once, on its first use.
+  // Compile the lightweight playback variants on first use.
   const variants=new Map();
   function compile(plant) {
     const program = gl.createProgram();
@@ -186,10 +187,10 @@ export function renderer(canvas, onError) {
     }
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
-    const u = Object.fromEntries(['daylight','scaleXY','angles','center','clock','selected','volume','feed','weather','coverage','baking','caching','vehicle','axial[0]','inspected','coloured'].map(k=>[k,gl.getUniformLocation(program,k)]));
+    const u = Object.fromEntries(['studio','relief','depthOnly','plate','detail','daylight','scaleXY','angles','center','clock','selected','volume','feed','weather','coverage','baking','caching','vehicle','axial[0]','inspected','coloured'].map(k=>[k,gl.getUniformLocation(program,k)]));
     variants.set(plant,{program,u});
   }
-  let program,u,bake,traffic;
+  let program,u,bake,traffic,depth,plate=false;
   function activate(key){
     if(!variants.has(key))compile(key);
     ({program,u}=variants.get(key));
@@ -262,6 +263,10 @@ export function renderer(canvas, onError) {
       gl.uniform3f(u.center,...focus.slice(0,3));
       gl.uniform1f(u.clock,phase);
       gl.uniform1f(u.selected,selection);
+      const detail=!moving&&!tween&&!drag;
+      gl.uniform1i(u.detail,Number(detail));
+      gl.uniform1i(u.plate,Number(plate));
+      if(detail)depth(count,canvas.width,canvas.height);
       gl.drawArrays(gl.TRIANGLES,0,ready?staticCount:count);
     }
     if(ready){
@@ -309,7 +314,7 @@ export function renderer(canvas, onError) {
     adjust((e.clientX-drag.clientX)*.009,(e.clientY-drag.clientY)*.009);
     drag=e;
   };
-  canvas.onlostpointercapture=()=>{drag=null};
+  canvas.onlostpointercapture=()=>{drag=null;schedule()};
   canvas.onkeydown=e=>{
     const d={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.12],ArrowDown:[0,.12],'+':[0,0,1.15],'-':[0,0,.87]}[e.key];
     if (d) {e.preventDefault();adjust(...d)}
@@ -327,12 +332,12 @@ export function renderer(canvas, onError) {
       if(turn)while(staticCount&&mesh[(staticCount-1)*11+9]===511)staticCount--;
       pendingSun=null;
       facility=sun;dynamic=false;rotor=turn;
-      activate(sun);
-      if(sun){
-        gl.uniform4fv(u.daylight,light?[...light,1]:[0,0,0,0]);
-        bake??=sunMap(gl,u);
-        bake(count,light?640:1536);
-      }
+      activate(true);
+      depth??=optics(gl,u,()=>{dirty=true;schedule()});
+      gl.uniform4fv(u.daylight,light?[...light,1]:[0,0,0,0]);
+      bake??=sunMap(gl,u);
+      bake(count,light?640:1536);
+      if(!sun&&moving&&!plate)activate(false);
       span=view;
       selection=0;
       target=focus=[0,0,0,1];
@@ -351,9 +356,15 @@ export function renderer(canvas, onError) {
       schedule();
     },
     focus(id,point) {dirty=true;selection=id;target=point; schedule()},
+    illustration(value){
+      plate=value;
+      if(moving&&!facility)activate(plate);
+      dirty=true;schedule();
+    },
     play(value) {
       if(moving===value)return;
       moving=value;
+      if(!facility && program)activate(!moving||plate);
       if(dynamic){
         activate(moving?'travel':true);
         vehicle(...traffic);

@@ -43,23 +43,32 @@ void main(){
   vec3 base=texture(land,uv).rgb;
   float water=smoothstep(.025,.16,base.b-base.r);
   float clouds=texture(veil,uv).a;
-  float shadow=texture(veil,uv+vec2(.0012,.0016)).a;
-  base=mix(base,vec3(.015,.17,.32)+base*.64,water*.78);
-  base=mix(base*(1.-.34*shadow),vec3(.98,.985,1.),clouds*.76);
+  // Project a short distance sunward on the sphere. Keep the lookup
+  // continuous across the date line and soften the low-angle shadow.
+  vec3 high=normalize(g+sun*(.005/max(.24,mu)));
+  vec2 upwind=vec2(atan(high.x,high.z),asin(clamp(high.y,-1.,1.)))/vec2(2.*PI,PI)+.5;
+  float shadow=texture(veil,upwind).a;
+  float silver=max(0.,clouds-shadow);
+  base=mix(base,vec3(.008,.125,.265)+base*.73,water*.78);
+  base=mix(base*(1.-.52*shadow),vec3(.92,.955,1.)+silver*.24,clouds*.85);
   float noon=smoothstep(-.075,.14,mu);
   float day=sqrt(max(0.,mu));
   vec3 night=vec3(.006,.017,.042)+base*vec3(.11,.18,.26);
   vec3 c=mix(night,base*(.32+.87*day),noon);
   float glint=max(0.,dot(world(reflect(vec3(0,0,-1),n)),sun));
   c+=vec3(1.,.85,.6)*water*(1.-clouds)*(.18*pow(glint,18.)+.53*pow(glint,110.))*noon;
-  c+=peach*.3*line(mu-.04,.16)*(.25+clouds);
+  float air=pow(1.-n.z,1.7)*haze;
+  c=mix(c,vec3(.19,.54,.94),air*.49);
+  c+=vec3(.34,.64,.92)*pow(glint,6.)*.13*water*noon;
+  c+=peach*.42*line(mu-.04,.16)*(.25+clouds);
   c+=blue*pow(1.-n.z,3.)*(.2+.8*haze);
   c+=mix(blue,peach,line(mu,.22))*line(1.-r,.016)*(.14+.49*haze);
   if(grid>.5){
     vec2 d=abs(fract(ll*6./PI+.5)-.5);
-    float lines=max(line(d.x,.009)*cos(ll.y),line(d.y,.009));
+    vec2 width=clamp(fwidth(ll)*6./PI,.006,.045);
+    float lines=max(line(d.x,width.x)*cos(ll.y),line(d.y,width.y));
     c=mix(c,vec3(.6,.88,.94),lines*.32);
-    c=mix(c,vec3(1.,.76,.42),.9*line(mu,.005));
+    c=mix(c,vec3(1.,.76,.42),.9*line(mu,clamp(fwidth(mu)*1.65,.004,.015)));
   }
   pixel=vec4(c,1.);
 }`;

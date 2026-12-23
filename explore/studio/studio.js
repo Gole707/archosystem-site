@@ -1,3 +1,4 @@
+import {desk} from './desk.js';
 import {observatory} from './observatory.js';
 import {clock} from './daylight.js';
 import './earth.js';
@@ -80,6 +81,8 @@ function unavailable() {
   q('pins').hidden=true;
   q('service-pins').hidden=true;
   q('works-pins').hidden=q('grid-pins').hidden=q('rain-pins').hidden=true;
+  q('presentation').hidden=true;
+  study.removeAttribute('data-wide');
   q('unavailable').hidden=false;
   document.querySelector('.model-tools').hidden=true;
   q('model-help').hidden=true;
@@ -194,6 +197,20 @@ function show(next,i=0,asPart=false,overview=false,restore=false,facility) {
   q('si-solar').hidden=mode!=='Si'||originScene==='solar';
   q('district-doors').hidden=!water;
   study.dataset.view=layer();
+  q('view-label').textContent=layer()==='matter'?'Material study':layer()==='bridge'?'Structural study':'System study';
+  q('field-note').open=false;
+  q('field-question').textContent=({
+    power:'When the grid fails, a full tank can hide a stopped pump. Compare motor power and measured discharge over the same interval.',
+    solar:'Compare irradiance on the tilted array with pump power and delivered volume. A noon reading cannot establish daily yield.',
+    lift:'Measure suction and discharge pressures at the same flow. A pressure rise must also overcome friction along the route.',
+    battery:'Log charge at both ends of the outage. Integrate pump power over time and account for conversion losses before sizing storage.',
+    rain:'A gauge measures depth at one point. Compare several gauges with the basin level and outlet record before attributing overflow to paving.',
+    sewer:'Pair the inlet hydrograph with upstream levels. A rise before the inlet peak can reveal temporary storage along the route.',
+    service:'A level sensor measures stored head. Check pressure at the highest tap under peak demand to test whether the supply reaches it.',
+    works:'Match inlet and outlet samples to travel time. Multiply concentration by measured flow to compare mass per day when dilution changes.',
+    matter:'A lattice describes repeating sites. To qualify a tank material, inspect its composition, fabrication history and exposure tests in the intended water.',
+    bridge:'A member force alone cannot qualify a support. Check joint details, corrosion and load combinations before assessing a crossing.'
+  })[layer()]||'A steady tank level can mean zero flow or equal inflow and outflow. Read both meters over the same interval to distinguish them.';
   engine?.feed(1);
   q('return-context').hidden=battery||sun||span||plant||water||storm;
   q('steel-door').hidden=mode!=='Fe'||originScene==='bridge';
@@ -299,6 +316,7 @@ async function launch(button,scene) {
   const realm=q('realm-selection').textContent;
   const i=key==='realm'?({'Wastewater':4,'Drinking Water':1,'Energy':3}[realm]??0):entry[key]??0;
   q('day-back').hidden=!q('day-world').open;
+  for(const button of q('study-nav').querySelectorAll('button'))button.disabled=true;
   study.showModal();
   study.setAttribute('aria-busy','true');
   q('study-title').textContent='Preparing the study…';
@@ -378,6 +396,7 @@ async function launch(button,scene) {
     unavailable();
     q('study-title').textContent='The model could not load. Close this view and reload to retry.';
   } finally {
+    for(const button of q('study-nav').querySelectorAll('button'))button.disabled=false;
     study.removeAttribute('aria-busy');
   }
 }
@@ -523,3 +542,5 @@ q('linked-hour').oninput=()=>{
   calculate();
 };
 q('elapsed').addEventListener('input',()=>run(false));
+
+desk(study,()=>engine);

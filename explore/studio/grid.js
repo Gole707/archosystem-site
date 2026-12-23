@@ -12,7 +12,7 @@ export function grid() {
   for(const [x] of nodes)g.box([x,-.83,0],[2.6,.16,2.9],0x627c85);
 
   // Tapered four-legged tower, cross braces, insulators and suspended leads.
-  g.group(1);
+  g.group(311);
   const foot=(side,k)=>{
     const w=.62-.095*k;
     return [-4.35+[1,1,-1,-1][side]*w,-.75+k*.6,[1,-1,-1,1][side]*w];
@@ -32,7 +32,7 @@ export function grid() {
     for(let i=0;i<9;i++)rod(wire(i/9),wire((i+1)/9),.023,gold);
   }
 
-  g.group(2);
+  g.group(321);
   g.box([-1.65,-.58,0],[1.7,.25,2.25],navy);
   g.box([-1.65,.6,0],[1.7,.14,2.15],navy);
   for(const z of [-.55,.55]){
@@ -43,7 +43,7 @@ export function grid() {
   for(let i=-4;i<=4;i++)g.box([-2.49,.05,i*.22],[.19,1.12,.065],iron);
   g.tube([-.92,-.32,0],[.51,-.32,0],.075,gold,14,2);
 
-  g.group(3);
+  g.group(331);
   g.box([1.38,-.59,0],[1.97,.26,1.44],navy);
   g.tube([.42,-.05,0],[1.57,-.05,0],.46,0x278b96);
   for(let i=0;i<9;i++)g.tube([.49+i*.104,-.05,0],[.53+i*.104,-.05,0],.5,0x4faab0);
@@ -51,7 +51,7 @@ export function grid() {
   g.tube([1.89,-.05,1.87],[1.89,-.05,.38],.18,0x3dd2dc,20,1.5);
   g.tube([2.03,-.05,0],[3.53,-.05,0],.19,0x3dd2dc,20,2);
   for(const x of [2.43,3.11])g.tube([x,-.05,0],[x+.08,-.05,0],.29,iron);
-  g.group(4);
+  g.group(341);
   const cylinder=(a,b,r,c)=>g.tube([4.36,a,0],[4.36,b,0],r,c,44);
   cylinder(-.76,-.46,1.11,navy);
   cylinder(-.46,1.26,1,0xb4c8ce);

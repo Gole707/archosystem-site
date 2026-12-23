@@ -1,4 +1,4 @@
-import {geometry,color} from './geometry.js';
+import {crown,geometry,color} from './geometry.js';
 import {groupCode} from './finish.js';
 const tau=2*Math.PI;
 const ivory=0xefe3ca,steel=0xb6c7c8,amber=0xffae42,cyan=0x3ddad6,
@@ -98,7 +98,7 @@ export function street(){
     const x=-6.56+i*1.4;
     finish(0,'leaf');
     tube([x,.24,2.17],[x,.95,2.17],.045,0x664631,7);
-    for(let j=0;j<3;j++)sphere([x+Math.sin(j*3.7)*.15,.96+j*.14,2.17],.28,[0x386544,0x4e8860,0x7caa51][j],7);
+    crown(g,x,1.09,2.17,.33);
     finish(1,'steel');
     tube([x,.23,.03],[x,1.29,.03],.023,slate,7);
     box([x,1.29,.16],[.09,.06,.35],steel);

@@ -98,6 +98,7 @@ export function observatory(transfer){
       compare(saved,evaluate(saved,hour(),settings));
       q('day-hint').textContent=saved===site?'Pinned '+site.name+'. Choose another location to compare.':'Each bar shows 15 minutes of water delivered, up to 10 m³.';
     }
+    q('day-volume').textContent='6 h off grid · '+reading.delivered.toFixed(1)+' m³ delivered · '+reading.unmet.toFixed(1)+' m³ unmet';
     q('day-summary').textContent=(settings.capacity?settings.initial+'% initial charge · ':'')+settings.area+' m² array · '+settings.tilt+'° tilt · '+reading.stored.toFixed(1)+' m³ left · '+reading.unmet.toFixed(1)+' m³ unmet'+routeLabel();
     draw();
   }

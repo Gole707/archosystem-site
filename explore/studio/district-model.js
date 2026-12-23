@@ -1,4 +1,4 @@
-import {geometry,color} from './geometry.js';
+import {crown,geometry,color} from './geometry.js';
 import {groupCode} from './finish.js';
 
 const tau=Math.PI*2,teal=0x197586,glass=0x245067,stone=0xc9d1c6,steel=0x9eb7bf,
@@ -78,8 +78,7 @@ export function districtModel(detail){
       const size=.14+.08*Math.sin(i*4)**2;
       finish(0,'leaf');
       tube([tx,h,tz],[tx,h+.39,tz],.033,0x674331,6);
-      sphere([tx,h+.42,tz],size,i%2?0x427b54:0x266044,7);
-      sphere([tx+.05,h+.58,tz],size*.71,0x78a951,6);
+      crown(g,tx,h+.46,tz,size);
     }
   }
   // Flights between the three terrace levels behind the buildings.

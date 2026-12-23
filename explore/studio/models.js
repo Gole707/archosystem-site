@@ -24,18 +24,20 @@ export function crystal(symbol,showFrame) {
     if (symbol==='Si') for (const p of inside) for (const q of outer)
       if (p.every((v,i)=>Math.abs(v-q[i])===.5)) g.tube(p,q,.032,0xb3b0e3,10);
   }
-  for(const p of [...outer,...inside]) g.sphere(p,symbol==='Si'?.155:.23,tint,18);
+  g.group(301);
+  for(const p of [...outer,...inside]) g.sphere(p,symbol==='Si'?.155:.23,tint,36);
   return g.finish();
 }
 export function molecule() {
   const g=geometry();
+  g.group(303);
   const a=52.25*Math.PI/180;
   for (const sign of [-1,1]) {
     const h=[sign*Math.sin(a)*1.65,.36-Math.cos(a)*1.65,0];
     g.tube([0,.36,0],h,.115,0xb0c2d5);
-    g.sphere(h,.39,0xe0ecf6);
+    g.sphere(h,.39,0xe0ecf6,36);
   }
-  g.sphere([0,.36,0],.68,0xf06b4d,32);
+  g.sphere([0,.36,0],.68,0xf06b4d,48);
   return g.finish();
 }
 

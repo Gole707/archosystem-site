@@ -1,4 +1,5 @@
 """Browser qualification against a loopback-only server. No deployment."""
+from atelier import atelier
 from collection import collection_math, collection
 from service import service_math, service
 from lift import lift_math, lift
@@ -583,6 +584,8 @@ def main():
                       lambda: service(page,origin,label,screenshot))
                 check(label+" district / collection / pipe / iron / storage / treatment",
                       lambda: collection(page,origin,label,screenshot))
+                check(label+" illustration / mobile controls / field evidence",
+                      lambda: atelier(page,origin,label,screenshot))
                 if w==390:
                     check("WebGL 2 unavailable / accessible lesson and balance",
                           lambda: fallback_model(page,origin))

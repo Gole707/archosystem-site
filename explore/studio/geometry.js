@@ -80,3 +80,26 @@ export function geometry() {
   }
   return {vertex,box,tube,sphere,ring,group:id => group=id,finish:() => buffer.slice(0,cursor)};
 }
+
+// A lobed crown sampled along latitude rings. Vary silhouette and upper
+// foliage per site, deterministically, so scenario comparisons stay aligned.
+export function crown(g,x,y,z,r){
+  const seed=11*x+5*z;
+  const rings=[];
+  for(let j=0;j<=7;j++){
+    const row=[],b=Math.PI*(j/7-.5);
+    for(let i=0;i<12;i++){
+      const a=tau*i/12+j*.21;
+      const n=[Math.cos(b)*Math.cos(a),Math.sin(b),Math.cos(b)*Math.sin(a)];
+      const radial=r*(1+.16*Math.cos(4*a+seed+b)*Math.cos(b)+.11*Math.sin(5*b+seed+i));
+      const p=[x+n[0]*radial,y+n[1]*r*1.42,z+n[2]*radial];
+      const light=.8+.24*n[1]+.12*Math.sin(seed+i+j*17);
+      row.push([p,n,scale(color(j<4?0x37755c:0x76ac65),light)]);
+    }
+    rings.push(row);
+  }
+  for(let j=0;j<7;j++)for(let i=0;i<12;i++){
+    const a=rings[j],b=rings[j+1],k=(i+1)%12;
+    for(const v of [a[i],b[i],a[k],a[k],b[i],b[k]])g.vertex(...v);
+  }
+}

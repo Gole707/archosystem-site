@@ -1,4 +1,4 @@
-import {geometry} from './geometry.js';
+import {crown,geometry} from './geometry.js';
 
 const pine=0x267764, lawn=0x63a878, soil=0x805e48, water=0x30b6d1;
 const edge=0xc3c9ba, paving=0x5c7281, coal=0x203845;
@@ -6,7 +6,7 @@ export const landmarks=[[-3.55,1.55,-1.86],[-2.45,.54,1.52],[1.23,.42,.58],[4.42
 export const sections=[[0,1.23,0],[0,.32,0],[0,-.54,0],[0,-1.28,0]];
 function tree(g,x,y,z,h) {
   g.tube([x,y,z],[x,y+h*.63,z],.055,soil,7);
-  for(let i=0;i<3;i++)g.tube([x,y+h*(.38+.2*i),z],[x,y+h*(.65+.19*i),z],(.31-.06*i)*h,i===2?0x78b778:pine,8);
+  crown(g,x,y+h*.72,z,h*.30);
 }
 
 export function landscape(sealed) {
@@ -25,8 +25,16 @@ export function landscape(sealed) {
     g.box([x,.35+h/2,-2.34],[1.06,h,1.47],i%2?0xbac5c1:0xe1c89e);
     g.box([x,.36+h,-2.34],[1.13,.09,1.55],coal);
     g.box([x,.46+h,-2.34],[.84,.12,1.25],0x8fa6ab);
+    // Parapet, roof drains and louvred mechanical housing.
+    for(const side of [-1,1]){
+      g.box([x+.45*side,.52+h,-2.34],[.04,.07,1.36],edge);
+      g.box([x,.52+h,-2.34+.66*side],[.93,.07,.04],edge);
+    }
+    g.box([x-.14,.59+h,-2.53],[.4,.14,.47],paving);
+    for(let j=0;j<6;j++)g.box([x-.14,.67+h,-2.71+.07*j],[.35,.012,.035],coal);
     for(let k=.6;k<h+.24;k+=.32) {
       g.box([x,k,-1.595],[.82,.135,.035],0x315269);
+      for(const dx of [-.24,0,.24])g.box([x+dx,k,-1.57],[.024,.14,.027],edge);
       g.box([x-.54,k,-2.34],[.018,.135,1.07],0x3d6577);
     }
     g.tube([x+.49,.36+h,-1.54],[x+.49,.34,-1.54],.042,water,8,2);
@@ -67,7 +75,9 @@ export function landscape(sealed) {
   g.tube([4.56,.45,-1.92],[4.56,-.62,-1.92],.115,water,14,1);
   g.group(4);
   g.box([3.26,-.4,0],[.83,.88,7.15],lawn);
+  g.group(342);
   g.box([4.54,-.71,0],[1.74,.37,7.16],0x2581a4);
+  g.group(4);
   g.box([5.66,-.42,0],[.55,.88,7.16],lawn);
   for(let j=0;j<9;j++){
     tree(g,5.63,0,-3.13+j*.78,.54+.33*Math.sin(j+1)**2);

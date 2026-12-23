@@ -1,8 +1,8 @@
-import {geometry} from './geometry.js';
+import {crown,geometry} from './geometry.js';
 import {groupCode} from './finish.js';
 
 const concrete=0xc4c6bb, steel=0x778d99, ink=0x253e4c, brass=0xe9a34c;
-const blue=0x1e91a8, teal=0x178b84, sand=0xac7853, moss=0x427466;
+const blue=0x1e91a8, teal=0x178b84, sand=0xac7853;
 const tau=2*Math.PI;
 
 // A shared fabrication kit. X and Z locate equipment on the site plan.
@@ -96,7 +96,7 @@ function workshop() {
       g.vertex([x+a*k,y+b*k,z+c*k],data.subarray(i+3,i+6),[.78,.72,.6]);
     }
   }
-  return {site,block,post,line,rim,rail,clarifier,channels,tank,hall,stone,finish:g.finish};
+  return {g,site,block,post,line,rim,rail,clarifier,channels,tank,hall,stone,finish:g.finish};
 }
 export const plans={
   waste:[[-4.8,.92,1.7],[-2.36,1.12,1.75],[.02,.95,-.98],[1.46,1.2,1.68],[4.41,.82,.8],[-3.83,2.35,-1.8]],
@@ -119,7 +119,8 @@ export function works(type) {
   for(let i=0;i<27;i++){
     const x=-6.12+i*.38,z=i%2?3.84:-3.86,h=.29+.34*Math.sin(i*29)**2;
     post(x,z,0,.034,.27,ink,'stone',6);
-    for(let j=0;j<3;j++)post(x,z,.18+j*h*.26,h*(.37-.085*j),h*.41,j===2?0x86ad7c:moss,'leaf',9);
+    kit.g.group(groupCode(0,'leaf'));
+    crown(kit.g,x,.18+h*.4,z,h*.35);
   }
   if(type==='waste'){
     site(1);channels(-4.98,1.78,1.45,2.13,3,0x715849);
