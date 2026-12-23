@@ -181,6 +181,7 @@ export function renderer(canvas, onError) {
   let weather=[0,0,0], feed=1, volume=.425, pins=[], dirty=true;
   let count=0, span, pitch, yaw, zoom, target, focus, selection, moving=false, visible=false;
   let cache,facility=false,ready=false,dynamic=false;
+  let pendingSun=null;
   let request=0, last=0, phase=0, lost=false;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   function paint(now) {
@@ -193,6 +194,11 @@ export function renderer(canvas, onError) {
     last=now;
     if (moving) phase=(phase+elapsed*.00065)%1;
     focus = target.map((v,i)=>reduce.matches || !tween ? v : focus[i]+(v-focus[i])*(1-Math.exp(-elapsed/118)));
+    if(pendingSun){
+      gl.uniform4fv(u.daylight,[...pendingSun,1]);
+      bake(count,640);
+      pendingSun=null;
+    }
     const aspect=canvas.width/canvas.height;
     const k=zoom*focus[3]/Math.max(span[0],span[1]*aspect);
     if (dirty || tween) {
@@ -277,12 +283,13 @@ export function renderer(canvas, onError) {
     load(mesh,view,sun=false,light=null) {
       gl.bufferData(gl.ARRAY_BUFFER,mesh,gl.STATIC_DRAW);
       count=mesh.length/11;
+      pendingSun=null;
       facility=sun;dynamic=false;
       activate(sun);
       if(sun){
         gl.uniform4fv(u.daylight,light?[...light,1]:[0,0,0,0]);
         bake??=sunMap(gl,u);
-        bake(count);
+        bake(count,light?640:1536);
       }
       span=view;
       selection=0;
@@ -291,8 +298,7 @@ export function renderer(canvas, onError) {
       resize();
     },
     sunlight(direction) {
-      gl.uniform4fv(u.daylight,[...direction,1]);
-      bake(count);
+      pendingSun=direction;
       dirty=true;
       schedule();
     },

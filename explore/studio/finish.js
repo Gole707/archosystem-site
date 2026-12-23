@@ -30,7 +30,8 @@ vec3 illuminate(vec3 n,vec3 pigment){
   vec2 grad=vec2(dFdx(s.z),dFdy(s.z));
   s.z-=.0018+min(.008,length(grad)*.48);
   float lit=0.;
-  for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)
+  if(daylight.w>0.)lit=texture(shade,s);
+  else for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)
     lit+=texture(shade,s+vec3(vec2(i,j)/1536.,0.))/9.;
   vec3 key=normalize(rotate(daylight.w>0.?daylight.xyz:vec3(-.67,1.,.46)));
   float noon=daylight.w>0.?smoothstep(-.08,.35,daylight.y):1.;
@@ -78,7 +79,7 @@ export function sunMap(gl,u) {
   gl.bindTexture(target,map);
   // A complete sampler is required even when the shader skips shadows.
   gl.texImage2D(target,0,gl.DEPTH_COMPONENT24,1,1,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
-  let allocated=false;
+  let allocated=0;
   for(const key of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(target,key,gl.LINEAR);
   for(const key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(target,key,gl.CLAMP_TO_EDGE);
   gl.texParameteri(target,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE);
@@ -87,14 +88,14 @@ export function sunMap(gl,u) {
   gl.drawBuffers([gl.NONE]);
   gl.readBuffer(gl.NONE);
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);
-  return count=>{
-    if(!allocated){
-      gl.texImage2D(target,0,gl.DEPTH_COMPONENT24,1536,1536,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
-      allocated=true;
+  return (count,size=1536)=>{
+    if(allocated!==size){
+      gl.texImage2D(target,0,gl.DEPTH_COMPONENT24,size,size,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
+      allocated=size;
     }
     gl.bindFramebuffer(gl.FRAMEBUFFER,fb);
     gl.bindTexture(target,null);
-    gl.viewport(0,0,1536,1536);
+    gl.viewport(0,0,size,size);
     gl.clear(gl.DEPTH_BUFFER_BIT);
     gl.uniform1i(u.baking,1);
     gl.drawArrays(gl.TRIANGLES,0,count);
