@@ -1,6 +1,6 @@
 """Browser qualification against a loopback-only server. No deployment."""
 from atlas import exercise_atlas
-from studies import studies, fallback_model
+from studies import studies, fallback_model, motion_and_keyboard
 import functools
 import hashlib
 import json
@@ -485,6 +485,14 @@ def main():
                 receipt["request_audit"][label+"-studies"]={"external_requests":external,"http_errors":failed,"page_errors":errors}
                 check(label+" study audit",lambda:require(not (external or errors or failed),str(external+errors+failed)))
                 context.close()
+            context=browser.new_context(viewport={"width":1024,"height":768}, reduced_motion="no-preference")
+            external=[]
+            context.route("**/*",route_handler)
+            page=context.new_page()
+            check("motion preference / nested focus / keyboard launch / lost WebGL 2 context",
+                  lambda: motion_and_keyboard(page,origin))
+            require(not external,"external request during motion checks")
+            context.close()
             browser.close()
     finally:
         server.shutdown();server.server_close()

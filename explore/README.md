@@ -58,3 +58,58 @@ The [review record](quality/W3-Q01-reference-review.md) evaluates W3-R03E agains
 The baseline QA09 archive passed 12 automated groups, but 29 full-page images repeated opening pixels after 8,192px. Browser qualification now captures named viewport states and retains a context/hash manifest. Candidate verification and owner visual acceptance remain separate. No production deployment, merge, additional material-data scope or private imports are authorized.
 
 W3-Q01 correction qualification: commit `85e082e5ac098bc23345949c1b9d04c90780bf7c`, run [51216897827](https://github.com/Gole707/archosystem-site/actions/runs/51216897827), 15/15 groups passed. All 134 viewport image hashes and dimensions were verified and selected desktop/tablet/mobile captures visually reviewed. The review record now contains dispositions and the W3-R03E.1 follow-on brief. Owner visual acceptance and production authorization remain open.
+
+## Interactive Earth and water studies
+
+Use the isolated /explore/ route. The search shortcut is / outside editable controls.
+Search for “Tank storage” or open the water study from the landing page. Use the
+numbered stage buttons as a keyboard alternative to the projected location markers.
+Select an element tab to compare an elemental unit cell with a simplified component.
+The three-dimensional models are original procedural geometry. They use one lazy
+WebGL 2 context separate from the existing globe. With no WebGL 2, the lessons
+and balance still work. Reload to retry after a lost context.
+
+The district is a teaching example with one possible sequence and no site coordinates.
+Cyan and amber pulses indicate direction. They do not encode flow rate, travel time
+or water quality. Country totals retain their own source and year and never enter
+the storage calculation. The one-hour balance is V₁ = 100 + (Qin − Qout) × 1 h
+in cubic metres, with rates from 0 to 100 m³/h and no other inputs or losses.
+The gauge assumes a constant cross section. The component models omit detailed
+connections, scale and material grades. An elemental lattice does not represent
+the microstructure of concrete, structural steel or glazing.
+
+### Renderer choice
+
+The package comparison used npm registry metadata for fixed reference versions.
+Unpacked package size measures distribution contents. Actual browser cost depends
+on imports, compression, bundling and runtime workload.
+
+| Project | Version inspected | Declared license | Unpacked bytes | Direct dependencies |
+| --- | --- | --- | ---: | ---: |
+| [Three.js](https://github.com/mrdoob/three.js) | three 0.180.0 | MIT | 30,764,975 | 0 |
+| [Babylon.js](https://github.com/BabylonJS/Babylon.js) | @babylonjs/core 8.32.0 | Apache-2.0 | 57,840,858 | 0 |
+| [Cesium](https://github.com/CesiumGS/cesium) | @cesium/engine 20.0.0 | Apache-2.0 | 22,688,213 | 21 |
+
+Three.js is a candidate for imported meshes and richer lighting. Babylon offers
+a broader scene engine. Cesium is useful when georeferenced terrain or tiled
+data justify its additional dependencies. The current finite scenes need only
+a triangle buffer, an orthographic camera and a few uniforms. The local renderer
+keeps the existing CSP, requires no external tile service or keys and submits one
+draw per model frame. The maintenance tradeoff is ownership of projection math,
+shaders and interaction tests. No external package was installed or imported.
+None of the three manifests declared postinstall. This limited metadata review
+does not establish package safety. Before adoption, review the exact tarball,
+license and notices, dependency graph, advisories and measured delivery cost.
+Separate asset and data licenses still apply.
+
+### Verification
+
+Run `python3 explore/validate.py`, `node --test tests/*.cjs` and
+`python3 explore/qa/browser.py` at repository root. Set CHROMIUM_PATH to a
+system Chromium executable if the Playwright browser is unavailable. The receipt
+records build revision, source hashes, browser version, request audit and timings.
+Measurements use a loopback server and software WebGL. Flow submissions count
+draw calls over a 2.5-second interval, not display refreshes. Opening time includes
+automation polling and two animation frames. Use repeated runs on target hardware
+for performance decisions. Browser checks do not verify outbound destinations
+or substitute for technical review of the educational material.

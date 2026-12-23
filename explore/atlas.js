@@ -119,7 +119,10 @@ find('#find').onclick = () => {
 find('#dismiss').onclick = () => finder.close();
 term.oninput = render;
 term.onkeydown = e => {
-  if (e.key === 'Enter' && !e.isComposing) results.firstElementChild?.click();
+  if (e.key === 'Enter' && !e.isComposing) {
+    e.preventDefault();
+    results.firstElementChild?.click();
+  }
 };
 document.addEventListener('keydown', e => {
   if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !document.querySelector('dialog[open]') &&
