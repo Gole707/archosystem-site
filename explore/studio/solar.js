@@ -1,3 +1,5 @@
+import {liftStudy} from './lift.js';
+import {activeRoute,routeLabel} from './hydraulics.js';
 import {reserveStudy} from './reserve.js';
 import {clock} from './daylight.js';
 import {light,profile} from './sunlight.js';
@@ -6,9 +8,9 @@ import {supply} from './supply.js';
 
 const q=id=>document.getElementById(id);
 const num=id=>Number(q(id).value);
-const settings=()=>({capacity:num('pack-size'),initial:num('pack-start'),start:q('pv-start').value?q('pv-start').valueAsNumber/3600000:9,latitude:num('sun-lat'),declination:num('season'),tilt:num('sun-tilt'),area:num('collector')});
+const settings=()=>({route:activeRoute,capacity:num('pack-size'),initial:num('pack-start'),start:q('pv-start').value?q('pv-start').valueAsNumber/3600000:9,latitude:num('sun-lat'),declination:num('season'),tilt:num('sun-tilt'),area:num('collector')});
 const degrees=n=>Math.abs(n).toFixed(1)+'°'+(n<0?' S':n>0?' N':'');
-const stamp=()=>q('pv-start').value+' start · '+degrees(num('sun-lat'))+' · '+q('season').selectedOptions[0].text+' · '+num('collector')+' m² · '+num('sun-tilt')+'° tilt';
+const stamp=(withRoute=true)=>q('pv-start').value+' start · '+degrees(num('sun-lat'))+' · '+q('season').selectedOptions[0].text+' · '+num('collector')+' m² · '+num('sun-tilt')+'° tilt'+(withRoute?routeLabel():'');
 const reserveLabel=()=>num('pack-size')?' · '+num('pack-size')+' kWh at '+num('pack-start')+'%':' · Solar only';
 
 export function solarStudy({engine,send,silicon,element,link,stop,material,solar}){
@@ -102,6 +104,7 @@ export function solarStudy({engine,send,silicon,element,link,stop,material,solar
     q('pv-window').setAttribute('x',x);
     q('pv-window').setAttribute('width',Math.min(90,360-x));
     q('pv-wrap').setAttribute('width',Math.max(0,x-270));
+    q('station-lift').textContent='Pump route'+(routeLabel()||' · 30 m reference')+' →';
     q('solar-yield').textContent=clock(config.start)+'–'+clock(config.start+6)+(config.start+6>=24?' next day':'')+' · '+(rates.reduce((a,b)=>a+b,0)/4).toFixed(1)+' m³ available to pump'+(config.capacity?' with reserve enabled':'');
     q('reserve-door').textContent=config.capacity?'Battery · '+config.capacity+' kWh':'Battery';
     q('solar-result').textContent='Backup'+reserveLabel()+'. '+total.delivered.toFixed(1)+' of 240 m³ reach users. Without backup, storage alone supplies 100 m³.';
@@ -141,7 +144,8 @@ export function solarStudy({engine,send,silicon,element,link,stop,material,solar
   };
   q('apply-sun').onclick=submit;
   const reserve=reserveStudy({engine,settings,stamp,send:submit,element,material,link,stop,solar});
-  return {reserve,play,enter(fromEarth){
+  const lift=liftStudy({engine,settings,stamp,send:submit,element,material,link,stop,solar});
+  return {lift,reserve,play,enter(fromEarth){
     if(fromEarth)inside=false;
     q('study-type').textContent='Solar energy / Water supply';
     q('model-limit').textContent='Ideal direct beam only. Geometry and lighting are illustrative. Weather, diffuse light, terrain, row shading losses, start-up thresholds and electrical protection are excluded. This is not a site forecast or a backup design.';

@@ -1,8 +1,9 @@
 // Local apparent solar time. World axes east, up, south. Declination fixed
 // over the day. An ideal direct beam isolates the incidence-angle effect.
 const rad=Math.PI/180;
-export const flowPerKW=3600*.65/(9.81*30);
-export function light({latitude,declination,tilt,area},hour){
+import {powerAt,flowAt} from './hydraulics.js';
+export {flowPerKW} from './hydraulics.js';
+export function light({latitude,declination,tilt,area,route},hour){
   const p=latitude*rad,d=declination*rad,h=(hour-12)*15*rad;
   const east=-Math.cos(d)*Math.sin(h);
   const up=Math.sin(p)*Math.sin(d)+Math.cos(p)*Math.cos(d)*Math.cos(h);
@@ -10,8 +11,8 @@ export function light({latitude,declination,tilt,area},hour){
   const a=tilt*rad*(latitude<0?-1:1);
   const incidence=up>1e-8?Math.max(0,up*Math.cos(a)+south*Math.sin(a)):0;
   const kw=area*.8*.2*incidence;
-  // 65% electrical-to-hydraulic efficiency, 30 m head, 60 m³/h cap.
-  const rate=Math.min(60,kw*flowPerKW);
+  // 65% electrical-to-hydraulic efficiency, variable head, 60 m³/h cap.
+  const rate=flowAt(kw,route);
   return {sun:[east,up,south],altitude:Math.asin(Math.min(1,Math.max(-1,up)))/rad,kw,rate};
 }
 // Six-hour load-following dispatch, in electrical kWh per quarter hour.
@@ -19,7 +20,7 @@ export function light({latitude,declination,tilt,area},hour){
 // Energy at the terminals is distinct from energy stored inside the cells.
 export function dispatch(settings){
   const {capacity=0,initial=80,start=9}=settings;
-  const efficiency=.95,dt=.25,limit=4*dt,target=40*dt/flowPerKW;
+  const efficiency=.95,dt=.25,limit=4*dt,target=powerAt(40,settings.route)*dt;
   let energy=capacity*initial/100;
   return Array.from({length:24},(_,i)=>{
     const hour=start+(i+.5)*dt;
@@ -29,10 +30,10 @@ export function dispatch(settings){
     const discharge=Math.min(Math.max(0,target-pv),limit,energy*efficiency);
     energy=Math.max(0,Math.min(capacity,energy+charge*efficiency-discharge/efficiency));
     const available=pv+discharge-charge;
-    const pump=Math.min(available,60*dt/flowPerKW);
+    const pump=Math.min(available,powerAt(60,settings.route)*dt);
     const loss=charge*(1-efficiency)+discharge*(1/efficiency-1);
     return {hour,pv,charge,discharge,before,energy,pump,loss,unused:available-pump,
-      rate:pump*flowPerKW/dt};
+      rate:flowAt(pump/dt,settings.route)};
   });
 }
 export function profile(settings){

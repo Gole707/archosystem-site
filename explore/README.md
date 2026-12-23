@@ -272,3 +272,35 @@ Use kWh and a 0.25 h interval. Direct photovoltaic production first serves the p
 The cutaway uses schematic devices. Inside the cell, moving pulses distinguish the electrolyte and external circuit. Graphite, a porous separator, lithium iron phosphate and current collectors illustrate the roles of six elements. The ideal end-member reactions balance lithium and electron transfer. The pure iron crystal is a separate comparison to iron in phosphate. The cell animation can be reversed independently of dispatch.
 
 Qualification includes 13,200 combinations across capacity, charge, array area, latitude, start time and season, with quarter-hour conservation, efficiency and hydraulic checks plus mesh checks. The browser route covers the city comparison, module, cell, iron, grid, tank and return. All geometry and controls use the local renderer and existing data.
+
+## Build 10 · River to tank
+
+From Daylight choose Trace water uphill. A route can also be opened from
+the solar station, battery or grid. Inspect the impeller and follow Cu, Fe
+or water into Matter. Returning restores the camera and material selection.
+Changing the curve cursor only inspects the duty point. Changing the pipe
+previews a six-hour run. Apply the route to use it for both Earth locations,
+the array and battery comparisons. Running the route in Power also saves
+the 24 rates. Subsequent edits leave that snapshot intact. Restore the
+reference to use 30 m constant head for new comparisons.
+
+For flow Q in m³/s, speed v = 4Q/(πD²) and head H = rise +
+(0.020 L/D + 3)v²/(2g), in metres. Use g = 9.81 m/s² and electrical input
+9.81 Q H / 0.65 kW. Each quarter hour uses bisection on the increasing
+cubic power requirement up to 60 m³/h. The battery targets the input for
+40 m³/h. Unused power at the cap is tracked separately. Tank curtailment
+does not feed back to dispatch. Grid power and the separate works lesson
+retain their previous assumptions. This is a steady, hypothetical comparison.
+The constant Darcy factor and lumped local coefficient are illustrative.
+No measured terrain, water quality, pump envelope or equipment suitability
+is inferred. Pipe length affects the calculation while the scene compresses
+distance. The inlet is shown schematically and the exposed runner omits its
+front cover. Rotating geometry receives static shadows and casts none.
+
+The original procedural models use the existing WebGL 2 renderer without
+new assets, dependencies or remote requests. For rotor playback the renderer
+caches colour, motion phase and depth for stationary parts, then draws the
+rotating triangles against that depth. Pausing restores full resolution.
+The curve, comparisons, material descriptions and navigation work without
+WebGL. The browser suite includes independent power and energy checks,
+a Sydney reference comparison, route transfer, reset and fallback checks.

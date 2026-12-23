@@ -1,3 +1,4 @@
+import {activeRoute,routeLabel} from "./hydraulics.js";
 import {population} from '../population-layer.js';
 import {countryAt,surfacePoint} from './geography.js';
 import {clock,evaluate,meridian,overhead} from './daylight.js';
@@ -9,7 +10,7 @@ const locations=[
 const modal=q('day-world'),canvas=q('sun-earth'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const coord=(n,a,b)=>Math.abs(n).toFixed(1)+'° '+(n<0?a:b);
 const round=n=>Math.round(n*10)/10;
-const config=()=>({capacity:+q('pack-size').value,initial:+q('pack-start').value,declination:+q('day-season').value,area:+q('collector').value,tilt:+q('sun-tilt').value});
+const config=()=>({route:activeRoute,capacity:+q('pack-size').value,initial:+q('pack-start').value,declination:+q('day-season').value,area:+q('collector').value,tilt:+q('sun-tilt').value});
 function locationAt(lon,lat){
   const latitude=round(Math.max(-90,Math.min(90,lat))),longitude=round(meridian(lon));
   return locations.find(p=>p.longitude===longitude&&p.latitude===latitude)||
@@ -97,7 +98,7 @@ export function observatory(transfer){
       compare(saved,evaluate(saved,hour(),settings));
       q('day-hint').textContent=saved===site?'Pinned '+site.name+'. Choose another location to compare.':'Each bar shows 15 minutes of water delivered, up to 10 m³.';
     }
-    q('day-summary').textContent=(settings.capacity?settings.initial+'% initial charge · ':'')+settings.area+' m² array · '+settings.tilt+'° tilt · '+reading.stored.toFixed(1)+' m³ left · '+reading.unmet.toFixed(1)+' m³ unmet';
+    q('day-summary').textContent=(settings.capacity?settings.initial+'% initial charge · ':'')+settings.area+' m² array · '+settings.tilt+'° tilt · '+reading.stored.toFixed(1)+' m³ left · '+reading.unmet.toFixed(1)+' m³ unmet'+routeLabel();
     draw();
   }
   function stop(){
@@ -185,7 +186,7 @@ export function observatory(transfer){
   q('day-clear').onclick=()=>{saved=null;update();q('day-pin').textContent='Pin to compare';q('day-hint').textContent=''};
   q('day-swap').onclick=()=>{const next=saved;saved=site;move(next)};
   let departure=q('day-transfer');
-  q('day-storage').onclick=q('day-transfer').onclick=event=>{
+  q('day-lift').onclick=q('day-storage').onclick=q('day-transfer').onclick=event=>{
     departure=event.currentTarget;
     stop();cancel();eye=site;draw();
     transfer(site,config(),evaluate(site,hour(),config()).hour,departure);

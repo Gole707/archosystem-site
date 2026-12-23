@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080e16"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Archo Intelligence | Public exploration lab</title><link rel="stylesheet" href="./explore.css"><link rel="stylesheet" href="./unified.css"><script defer src="../assets/globe.js"></script><script type="module" src="./explore.js"></script><script type="module" src="./glance.js"></script><script type="module" src="./orientation.js"></script><script type="module" src="./matter.js"></script><link rel="stylesheet" href="./atlas.css"><script type="module" src="./atlas.js"></script><link rel="stylesheet" href="./studio/studio.css"><script type="module" src="./studio/studio.js"></script><link rel="icon" href="../assets/archo-logo.png"><link rel="stylesheet" href="./studio/journey.css"><link rel="stylesheet" href="./studio/rain.css"><link rel="stylesheet" href="./studio/works.css"><link rel="stylesheet" href="./studio/bridge.css"><link rel="stylesheet" href="./studio/day.css"><link rel="stylesheet" href="./studio/reserve.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080e16"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Archo Intelligence | Public exploration lab</title><link rel="stylesheet" href="./explore.css"><link rel="stylesheet" href="./unified.css"><script defer src="../assets/globe.js"></script><script type="module" src="./explore.js"></script><script type="module" src="./glance.js"></script><script type="module" src="./orientation.js"></script><script type="module" src="./matter.js"></script><link rel="stylesheet" href="./atlas.css"><script type="module" src="./atlas.js"></script><link rel="stylesheet" href="./studio/studio.css"><script type="module" src="./studio/studio.js"></script><link rel="icon" href="../assets/archo-logo.png"><link rel="stylesheet" href="./studio/journey.css"><link rel="stylesheet" href="./studio/rain.css"><link rel="stylesheet" href="./studio/works.css"><link rel="stylesheet" href="./studio/bridge.css"><link rel="stylesheet" href="./studio/day.css"><link rel="stylesheet" href="./studio/reserve.css"><link rel="stylesheet" href="./studio/lift.css"></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-head"><a class="brand" href="../"><img src="../assets/archo-logo.png" alt="" width="32" height="32"> ARCHO SYSTEM</a><nav aria-label="Main navigation"><a href="#perspectives">Explore</a><a href="#realm-deck">Systems</a><a href="#connected-reading">Read</a><a href="#institution">About</a><button hidden id="find">Search</button></nav><span class="preview-label">Development preview</span></header>
 <main id="main"><section class="world" aria-labelledby="title"><img src="../assets/earth-horizon-20261030.webp" alt="" fetchpriority="high"><div class="intro"><p class="eyebrow">EARTH OBSERVATION DECK</p><h1 id="title">Welcome to Earth.</h1><p class="hero-mission">Understand Earth. Build within it.</p><p class="hero-description">Choose a place on Earth. Follow water through a district, interrupt its power supply and look inside the materials that keep it running.</p><div class="hero-actions" role="group" aria-label="Enter exploration">
 <button hidden class="action" id="launch-earth">Explore the globe</button>
@@ -80,6 +80,10 @@
 <div class="study-top"><div id="study-nav"></div><button id="day-back" hidden>Daylight</button><button id="leave">Close ×</button></div>
 <div class="study-grid">
 <div class="scene">
+<section id="lift-nav" hidden>
+<nav aria-label="Pump views"><button id="valley-view">River to tank</button><button id="impeller-view">Inside the pump</button></nav>
+<p id="lift-caption"></p>
+</section>
 <section id="reserve-nav" hidden aria-label="Storage views">
 <nav><button id="rack-view">Battery rack</button><button id="drawer-view">Open module</button><button id="cell-view">Inside a cell</button></nav>
 <p id="pack-caption"></p><button id="fill-rack" hidden>Compare a 10 kWh reserve</button></section>
@@ -134,6 +138,30 @@
 
 <h3 id="layer-name"></h3><p id="layer-reading" aria-live="polite"></p>
 <button id="back-array">Return to pumping station →</button></section>
+<section id="lift-notes" hidden>
+<div id="pump-parts" hidden>
+<nav aria-label="Pump materials"><button id="coil">Cu · Windings</button><button id="wheel">Fe · Impeller</button><button id="eye">H₂O · Inlet</button></nav>
+<p id="pump-story"></p><button id="pump-matter"></button></div>
+<div class="reserve-values"><span>30 m reference<b id="lift-base"></b></span><span>Route delivery<b id="lift-water"></b></span></div>
+<p id="lift-result" role="status"></p>
+<label>Static rise <output id="rise-out" for="rise"></output><input type="range" id="rise" min="10" max="60" step="5" value="30"></label>
+<label>Pipe length <output id="run-out" for="pipe-run"></output><input type="range" id="pipe-run" min="250" max="2000" step="50" value="1000"></label>
+<label for="bore">Inside diameter</label>
+<select id="bore"><option value="80">80 mm</option><option value="100" selected>100 mm</option><option value="125">125 mm</option><option value="150">150 mm</option><option value="200">200 mm</option></select>
+<div class="reserve-key"><span>Static lift</span><span>Pipe and fittings</span></div>
+<svg id="head-chart" viewBox="0 0 340 118" role="img" aria-label="Required head against flow from zero to 60 cubic metres per hour">
+<path id="head-static"/><path id="head-loss"/><path id="head-line"/><path id="head-marker"/><circle id="head-dot" r="5"/>
+<text x="4" y="15" id="head-peak"></text><text x="4" y="114">0</text><text x="336" y="114" text-anchor="end">60 m³/h</text></svg>
+<label>Inspect flow <output id="rate-out" for="duty-rate"></output><input id="duty-rate" type="range" min="0" max="60" value="40"></label>
+<p id="lift-duty"></p>
+<button id="use-lift">Apply route to both sites</button>
+<button id="lift-grid">Run route through the grid →</button>
+<button id="lift-reset">Restore 30 m reference</button><button id="lift-sun">Adjust solar array →</button>
+<details><summary>How head changes delivery</summary>
+<p>At rest the pump must overcome the difference in water levels. In motion each bend and each metre of pipe dissipates energy. Doubling flow quadruples those losses at constant friction factor. A wider bore slows water at the same flow.</p>
+<p>For speed v in m/s, add (0.020 L/D + 3)v²/(2g) metres to the static rise. L and D are in metres. Use water at 1,000 kg/m³, g = 9.81 m/s² and 65% electrical efficiency. Electrical power in kW is 9.81 × flow in m³/s × total head / 0.65.</p>
+<p>Each quarter hour we solve for flow at the available power, capped at 60 m³/h. Battery dispatch targets 40 m³/h. The chart cursor only inspects the curve. Both tanks start with 100 m³. Applying a route updates solar comparisons. A saved grid run stays fixed until replaced.</p></details>
+</section>
 <section id="reserve-notes" hidden>
 <div id="rack-notes">
 <div class="reserve-values"><span>Solar alone<b id="direct-water"></b></span><span>With reserve<b id="reserve-water"></b></span></div>
@@ -172,6 +200,7 @@
 <h3 id="material-role"></h3><p id="material-note"></p>
 <p>Choose a material to inspect it in the element catalog. The cell shows an idealized process independent of the outage clock. Left and right refer to the starting view.</p>
 </div>
+<button id="battery-lift">Trace water uphill →</button>
 <button id="reserve-solar">Adjust sunlight and panels</button>
 </section>
 <section id="solar-notes" hidden aria-label="Solar pumping experiment">
@@ -186,7 +215,7 @@
 </svg>
 <div class="ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
 <label>Outage starts at <input type="time" id="pv-start" value="09:00" required></label>
-<p id="solar-yield"></p>
+<p id="solar-yield"></p><button id="station-lift">Pump route</button>
 <label>Season <select id="season"><option value="23.44">June solstice</option><option value="0" selected>Equinox</option><option value="-23.44">December solstice</option></select></label>
 <label>Collector area <select id="collector"><option>10</option><option>20</option><option selected>30</option><option>40</option></select> m²</label>
 <label for="sun-lat">Latitude</label><output id="sun-place" for="sun-lat"></output>
@@ -197,7 +226,7 @@
 <p id="solar-result"></p>
 <details><summary>Follow the energy from silicon to water</summary>
 <p>Light can free charge carriers in crystalline silicon. A cell junction separates them. Connected cells supply a drive that regulates motor speed. The impeller raises the water against a pressure difference.</p>
-<p>Multiplying 0.8 kW/m² by area, 20% conversion and the cosine of incidence gives electrical power while the Sun is above the horizon and in front of the panels. The array faces the equator, south at 0°. We assume 65% electrical-to-water efficiency, a 30 m head and a 60 m³/h pump limit.</p>
+<p>Multiplying 0.8 kW/m² by area, 20% conversion and the cosine of incidence gives electrical power while the Sun is above the horizon and in front of the panels. The array faces the equator, south at 0°. We assume 65% electrical-to-water efficiency, a 30 m reference head unless a route is applied and a 60 m³/h pump limit.</p>
 <p>For each kW, flow is 3,600 × 0.65 ÷ (9.81 × 30) m³/h before the cap. The outage uses quarter-hour midpoints starting at the selected local solar time, wrapping past midnight when necessary. The daily curve shows solar-only flow. The battery view adds an optional reserve for the selected outage window. The tank starts with 100 m³ and demand is 40 m³/h.</p></details>
 </section>
 <div id="bridge-notes" hidden><p id="bridge-origin" hidden></p>
@@ -288,7 +317,7 @@
 <label>Outage duration <output id="duration-value"></output><input id="duration" type="range" min="0" max="6" step=".5" value="4"></label>
 <label>Backup flow <select id="backup"><option value="0">None</option><option value="20">20 m³/h</option><option value="40">40 m³/h</option><option value="solar" id="pv-option" disabled>Solar profile</option></select></label>
 <p id="pv-snapshot" hidden></p>
-<button id="power-reserve">Test battery storage →</button><button id="power-solar">Explore solar backup →</button><button id="to-tank">View this tank in the district →</button><p id="summary-grid" role="status"></p>
+<button id="power-lift">Explore the pump route →</button><button id="power-reserve">Test battery storage →</button><button id="power-solar">Explore solar backup →</button><button id="to-tank">View this tank in the district →</button><p id="summary-grid" role="status"></p>
 <details><summary>How the balance works</summary><p>At hour zero a power loss stops a 60 m³/h pump. The tank holds 100 of 200 m³. Demand stays at 40 m³/h. During the amber interval, only backup pumping can refill the tank. At full capacity the pump throttles back. At empty, incoming water goes directly to users.</p><p>Without backup, 100 ÷ 40 gives 2.5 hours of supply. Compare 20 m³/h backup. The net draw is then 20 m³/h, so storage lasts five hours. Earlier shortfalls are never counted as later deliveries.</p></details>
 </div>
 <p id="study-geography" hidden></p>
@@ -330,6 +359,7 @@
 <p id="day-hint" role="status"></p><div id="day-actions" hidden><button id="day-swap">Swap sites</button><button id="day-clear">Clear pin</button></div>
 <label id="day-reserve">Battery reserve<select id="day-pack"><option value="0">Solar only</option><option value="5">5 kWh</option><option value="10">10 kWh</option><option value="15">15 kWh</option><option value="20">20 kWh</option></select></label>
 <p id="day-summary"></p>
+<button id="day-lift">Trace water uphill →</button>
 <button id="day-storage">Inspect battery and water reserves →</button>
 <button id="day-transfer">Follow sunlight to the pumps →</button>
 <details id="day-method"><summary>Model, imagery and limits</summary>

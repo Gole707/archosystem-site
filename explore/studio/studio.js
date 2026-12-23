@@ -19,7 +19,7 @@ let rain,works,bridge,solar;
 let part=false, gridModel, gridIndex=0, lastMatter='Cu', lastPart=false, originScene='water';
 let waterIndex=0, linked=false, timer=0, flowRate=1;
 const snapshots=new Map();
-const layer=()=>['battery','solar','bridge','works','power','rain','water'].includes(mode)?mode:'matter';
+const layer=()=>['lift','battery','solar','bridge','works','power','rain','water'].includes(mode)?mode:'matter';
 const sceneKey=()=>mode+(part?'-part':'');
 function remember() {
   if (!mode) return;
@@ -51,6 +51,7 @@ const all=s=>document.querySelectorAll(s);
 function run(value) {
   clearInterval(timer);
   playing=value;
+  if(mode==='lift'&&solar){solar.lift.play(value);return}
   if(mode==='battery'&&solar){solar.reserve.play(value);return}
   if(mode==='solar'&&solar){solar.play(value);return}
   if(mode==='bridge'&&bridge){bridge.play(value);return}
@@ -164,6 +165,7 @@ function link(label,href) {
 }
 function show(next,i=0,asPart=false,overview=false,restore=false,facility) {
   if(study.dataset.active==='yes')remember();
+  if(mode==='lift')solar.lift.play(false);
   if(mode==='battery')solar.reserve.play(false);
   if(mode==='solar')solar.play(false);
   if(mode==='rain')rain.leave();
@@ -173,11 +175,12 @@ function show(next,i=0,asPart=false,overview=false,restore=false,facility) {
   part=asPart;
   mode=next;
   run(false);
-  const battery=mode==='battery',sun=mode==='solar',span=mode==='bridge',plant=mode==='works', storm=mode==='rain', water=mode==='water', h2o=mode==='H2O', power=mode==='power';
+  const lifting=mode==='lift',battery=lifting||mode==='battery',sun=mode==='solar',span=mode==='bridge',plant=mode==='works', storm=mode==='rain', water=mode==='water', h2o=mode==='H2O', power=mode==='power';
   const previous=restore?snapshots.get(sceneKey()):null;
   highlight(plant?'water':layer());
   for(const id of ['sky','sun-clock','solar-notes'])q(id).hidden=!sun;
-  for(const id of ['reserve-nav','reserve-notes'])q(id).hidden=!battery;
+  for(const id of ['reserve-nav','reserve-notes'])q(id).hidden=!battery||lifting;
+  q('lift-nav').hidden=q('lift-notes').hidden=!lifting;
   q('pack-clock').hidden=q('cell-mode').hidden=true;
   q('module-notes').hidden=q('peel').hidden=true;
   q('si-solar').hidden=mode!=='Si'||originScene==='solar';
@@ -189,7 +192,7 @@ function show(next,i=0,asPart=false,overview=false,restore=false,facility) {
   const toBridge=originScene==='bridge';
   const toWorks=originScene==='works';
   const toRain=originScene==='rain';
-  q('return-context').textContent=originScene==='battery'&&!power?'Back to battery':originScene==='solar'&&!power?'Back to solar':toBridge?'Back to bridge':toWorks?'Back to works':toRain?'Back to rain':power?'Return to water':originScene==='power'?'Back to power':'Back to water';
+  q('return-context').textContent=originScene==='lift'&&!power?'Back to lift':originScene==='battery'&&!power?'Back to battery':originScene==='solar'&&!power?'Back to solar':toBridge?'Back to bridge':toWorks?'Back to works':toRain?'Back to rain':power?'Return to water':originScene==='power'?'Back to power':'Back to water';
   q('return-context').onclick=()=>switchScene(power&&!toRain&&!toWorks&&!toBridge?'water':originScene);
   for (const id of ['equipment','grid-readout','outage'])q(id).hidden=!power;
   q('grid-pins').hidden=!power||failed;
@@ -208,7 +211,9 @@ function show(next,i=0,asPart=false,overview=false,restore=false,facility) {
   q('element-link').disabled=q('element-select').disabled;
   q('forward').disabled=h2o && q('element-select').disabled;
   q('realm-link').disabled=q('map-link').disabled=document.querySelector('[data-metric=ocean]').disabled;
-  if(battery){
+  if(lifting){
+    solar.lift.enter(!restore);
+  }else if(battery){
     solar.reserve.enter(!restore);
   }else if(sun){
     solar.enter(!restore);
@@ -325,7 +330,7 @@ async function launch(button,scene) {
       catch {unavailable()}
     }
     if (!study.open)return;
-    if(scene==='observatory')show(button===q('day-storage')?'battery':'solar');
+    if(scene==='observatory')show(button===q('day-lift')?'lift':button===q('day-storage')?'battery':'solar');
     else if(key==='solar'){
       const lat=document.querySelector('#globe-frame canvas')?.dataset.earthLatitude;
       q('sun-lat').value=lat??35;
@@ -387,6 +392,7 @@ function enterWorks(name){show('works',0,false,true,false,name)}
 q('resume-works').onclick=()=>launch(q('resume-works'),'works');
 q('waste-door').onclick=()=>enterWorks('waste');
 q('supply-door').onclick=()=>enterWorks('supply');
+for(const id of ['station-lift','power-lift','battery-lift'])q(id).onclick=()=>show('lift');
 q('reserve-door').onclick=q('power-reserve').onclick=()=>show('battery');
 q('power-solar').onclick=q('si-solar').onclick=()=>switchScene('solar');
 q('steel-door').onclick=()=>switchScene('bridge');

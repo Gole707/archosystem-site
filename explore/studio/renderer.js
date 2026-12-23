@@ -29,7 +29,12 @@ vec3 rotate(vec3 p) {
   return vec3(p.x*c.x+p.z*s.x,p.y*c.y-z*s.y,p.y*s.y+z*c.y);
 }
 void main(){
-  vec3 local=pos;
+  vec3 local=pos,norm=normal;
+  if(meta.x==511.){
+    float a=6.2831853*clock;
+    mat2 spin=mat2(cos(a),sin(a),-sin(a),cos(a));
+    local.xy=spin*local.xy;norm.xy=spin*norm.xy;
+  }
   float id=meta.x;
   if(id==503.)local.x=1.36+(local.x-1.36)*volume;
   if(id==9. || id==10.) local.y=(local.y+.46)*volume-.46;
@@ -43,7 +48,7 @@ void main(){
   if(id>=600.)local.x+=vehicle;
   vec3 p=rotate(local-center);
   gl_Position=vec4(p.xy*scaleXY,-p.z*.04,1.);
-  N=rotate(normal); base=tint; tag=meta;
+  N=rotate(norm); base=tint; tag=meta;
   if(id==9. || id==10.)tag=vec2(id-6.,0.);
   if(id==11.)tag=vec2(3.,0.);
   if(id==12.) {
@@ -62,7 +67,8 @@ void main(){
   if(id>=300.) {
     tag.x=floor((id-300.)/10.);
     kind=int(mod(id,10.));
-    if(baking)gl_Position=id>=600.?vec4(2.,2.,2.,1.):vec4(sunSpace(pos),1.);
+    if(id==511.)tag.x=2.;
+    if(baking)gl_Position=(id==511.||id>=600.)?vec4(2.,2.,2.,1.):vec4(sunSpace(pos),1.);
     if(id>=400. && id<429.){
       int member=int(id)-400;
       float f=axial[member];
@@ -181,7 +187,8 @@ export function renderer(canvas, onError) {
   gl.enable(gl.DEPTH_TEST);
   let weather=[0,0,0], feed=1, volume=.425, pins=[], dirty=true;
   let count=0, span, pitch, yaw, zoom, target, focus, selection, moving=false, visible=false;
-  let cache,facility=false,ready=false,dynamic=false;
+  const caches=new Map();
+  let rotor=false,staticCount,facility=false,ready=false,dynamic=false;
   let pendingSun=null;
   let request=0, last=0, phase=0, lost=false;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -215,8 +222,10 @@ export function renderer(canvas, onError) {
       }
       dirty=tween;
     }
-    if(facility&&!dynamic&&moving&&cache===undefined)cache=playback(gl,program);
-    const reuse=facility&&!dynamic&&moving&&cache&&!tween;
+    const cacheable=facility&&!dynamic&&moving;
+    if(cacheable&&!caches.has(rotor))caches.set(rotor,playback(gl,program,rotor));
+    const cache=caches.get(rotor);
+    const reuse=cacheable&&cache&&!tween;
     if(!reuse||!ready){
       ready=!!reuse&&cache.begin(canvas.width,canvas.height);
       gl.uniform1i(u.caching,Number(ready));
@@ -230,9 +239,16 @@ export function renderer(canvas, onError) {
       gl.uniform3f(u.center,...focus.slice(0,3));
       gl.uniform1f(u.clock,phase);
       gl.uniform1f(u.selected,selection);
-      gl.drawArrays(gl.TRIANGLES,0,count);
+      gl.drawArrays(gl.TRIANGLES,0,ready?staticCount:count);
     }
-    if(ready)cache.display(phase);
+    if(ready){
+      cache.display(phase);
+      if(rotor){
+        gl.uniform1i(u.caching,0);
+        gl.uniform1f(u.clock,phase);
+        gl.drawArrays(gl.TRIANGLES,staticCount,count-staticCount);
+      }
+    }
     canvas.dataset.frame=String(Number(canvas.dataset.frame||0)+1);
   }
   function schedule() {
@@ -242,7 +258,7 @@ export function renderer(canvas, onError) {
     const w=canvas.clientWidth,h=canvas.clientHeight;
     if (!w || !h) return;
     dirty=true;
-    const d=Math.min(devicePixelRatio,1.75,(moving?(dynamic?640:facility?880:640):1600)/Math.max(w,h));
+    const d=Math.min(devicePixelRatio,1.75,(moving?(dynamic?640:rotor?720:facility?880:640):1600)/Math.max(w,h));
     canvas.width=Math.round(w*d);
     canvas.height=Math.round(h*d);
     schedule();
@@ -281,11 +297,13 @@ export function renderer(canvas, onError) {
     schedule();
   }
   return {
-    load(mesh,view,sun=false,light=null) {
+    load(mesh,view,sun=false,light=null,turn=false) {
       gl.bufferData(gl.ARRAY_BUFFER,mesh,gl.STATIC_DRAW);
       count=mesh.length/11;
+      staticCount=count;
+      if(turn)while(staticCount&&mesh[(staticCount-1)*11+9]===511)staticCount--;
       pendingSun=null;
-      facility=sun;dynamic=false;
+      facility=sun;dynamic=false;rotor=turn;
       activate(sun);
       if(sun){
         gl.uniform4fv(u.daylight,light?[...light,1]:[0,0,0,0]);

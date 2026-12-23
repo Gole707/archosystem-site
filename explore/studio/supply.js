@@ -20,7 +20,7 @@ export function supply(hours, outage, backup) {
 export const equipment = [
   ['Fe','Transmission','Steel supports the conductors. Insulators separate the energized lines from the tower.'],
   ['Cu','Transformer','A changing magnetic field links insulated windings. A step-down transformer reduces voltage for the local circuit.'],
-  ['Cu','Pump','A motor turns an impeller. The pump adds energy to water. The flow here is an assumed input, independent of pressure.'],
+  ['Cu','Pump','A motor turns an impeller. The pump adds energy to water. Solar backup can follow a pipe route. Grid and fixed backup rates are assumed.'],
   ['Ca','Reservoir','Storage buys time. Once the usable volume runs out, deliveries cannot exceed incoming flow.']
 ];
 
