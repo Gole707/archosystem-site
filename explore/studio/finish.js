@@ -27,9 +27,9 @@ vec3 illuminate(vec3 n,vec3 pigment){
   vec2 grad=vec2(dFdx(s.z),dFdy(s.z));
   s.z-=.0018+min(.008,length(grad)*.48);
   float lit=0.;
-  if(daylight.w>0.)lit=texture(shade,s);
-  else for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)
-    lit+=texture(shade,s+vec3(vec2(i,j)/1536.,0.))/9.;
+  if(daylight.w>0.||!detail)lit=texture(shade,s);
+  else for(int i=-1;i<=1;i+=2)for(int j=-1;j<=1;j+=2)
+    lit+=texture(shade,s+vec3(vec2(i,j)*.72/1536.,0.))*.25;
   vec3 key=normalize(rotate(daylight.w>0.?daylight.xyz:vec3(-.67,1.,.46)));
   float noon=daylight.w>0.?smoothstep(-.08,.35,daylight.y):1.;
   if(daylight.w>0.)lit*=smoothstep(0.,.12,daylight.y);
@@ -39,16 +39,16 @@ vec3 illuminate(vec3 n,vec3 pigment){
     vec2 texel=1./vec2(textureSize(relief,0));
     vec2 xy=gl_FragCoord.xy;
     float reach=clamp(float(textureSize(relief,0).x)/820.,.45,1.);
-    for(int j=0;j<8;j++){
-      float phi=float(j)*.785398;
-      vec2 dir=vec2(cos(phi),sin(phi));
+    const vec2 offsets[4]=vec2[4](vec2(1.,0.),vec2(-1.,0.),vec2(0.,1.),vec2(0.,-1.));
+    for(int j=0;j<4;j++){
+      vec2 dir=offsets[j];
       float nearZ=texture(relief,(xy+dir*(.62+.73*reach))*texel).r;
       edge=max(edge,reach*smoothstep(.045,.14,50.*(nearZ-gl_FragCoord.z)));
-      float dz=(gl_FragCoord.z-texture(relief,(xy+dir*reach*(3.+4.*float(j%2)))*texel).r)*50.;
+      float dz=(gl_FragCoord.z-texture(relief,(xy+dir*reach*4.5)*texel).r)*50.;
       occlusion+=reach*smoothstep(.025,.21,dz)*(1.-smoothstep(.25,.9,dz));
     }
   }
-  float contact=1.-min(.52,.089*occlusion);
+  float contact=1.-min(.52,.16*occlusion);
   float t=6.283185*clock;
   vec2 grain=fract((world.xz+world.y*vec2(.42,.87))*.64);
   float speck=textureLod(studio,grain,0.).a-.5;

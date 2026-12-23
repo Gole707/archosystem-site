@@ -219,7 +219,7 @@ export function renderer(canvas, onError) {
     request=0;
     if (!visible || document.hidden || lost || !count || !program) return;
     const elapsed=Math.min(200,now-last);
-    const tween = focus.some((v,i)=>Math.abs(v-target[i])>.002);
+    const tween = !reduce.matches && focus.some((v,i)=>Math.abs(v-target[i])>.002);
     if (moving || tween) schedule();
     if (moving && !tween && elapsed<29) return;
     last=now;
@@ -263,7 +263,7 @@ export function renderer(canvas, onError) {
       gl.uniform3f(u.center,...focus.slice(0,3));
       gl.uniform1f(u.clock,phase);
       gl.uniform1f(u.selected,selection);
-      const detail=!moving&&!tween&&!drag;
+      const detail=!moving&&!tween&&!drag&&!settle;
       gl.uniform1i(u.detail,Number(detail));
       gl.uniform1i(u.plate,Number(plate));
       if(detail)depth(count,canvas.width,canvas.height);
@@ -282,21 +282,31 @@ export function renderer(canvas, onError) {
   function schedule() {
     if (!request && visible && !document.hidden && !lost) request=requestAnimationFrame(paint);
   }
+  let cssW,cssH;
   function resize() {
     const w=canvas.clientWidth,h=canvas.clientHeight;
     if (!w || !h) return;
+    cssW=w;cssH=h;
     dirty=true;
     const d=Math.min(devicePixelRatio,1.75,(moving?(dynamic?640:rotor?720:facility?880:640):1600)/Math.max(w,h));
-    canvas.width=Math.round(w*d);
-    canvas.height=Math.round(h*d);
+    const width=Math.round(w*d),height=Math.round(h*d);
+    if(canvas.width!==width)canvas.width=width;
+    if(canvas.height!==height)canvas.height=height;
     schedule();
   }
-  new ResizeObserver(resize).observe(canvas);
+  new ResizeObserver(()=>{
+    if(canvas.clientWidth!==cssW||canvas.clientHeight!==cssH)resize();
+  }).observe(canvas);
   new IntersectionObserver(([e])=>{visible=e.isIntersecting; schedule()}).observe(canvas);
   document.addEventListener('visibilitychange',schedule);
   canvas.addEventListener('webglcontextlost',()=>{lost=true; onError()});
   const clamp = (x,min,max)=>Math.max(min,Math.min(max,x));
+  // Skip the camera depth pass for a stream of orbit or zoom inputs. A
+  // single refinement follows the last input, including keyboard rotation.
+  let settle=0;
   function adjust(x,y,z=1) {
+    clearTimeout(settle);
+    settle=setTimeout(()=>{settle=0;schedule()},180);
     dirty=true;
     yaw+=x;
     pitch=clamp(pitch+y,-1.48,1.48);
@@ -326,6 +336,8 @@ export function renderer(canvas, onError) {
   }
   return {
     load(mesh,view,sun=false,light=null,turn=false) {
+      clearTimeout(settle);
+      settle=0;
       gl.bufferData(gl.ARRAY_BUFFER,mesh,gl.STATIC_DRAW);
       count=mesh.length/11;
       staticCount=count;

@@ -32,6 +32,15 @@ def math_checks(page, origin):
     }""")
 
 
+def wait_for_draw(page):
+    # Measurement follows the queued scene update even on busy software GPUs.
+    # Keep the exact six-pin comparison below, independent of frame rate.
+    page.evaluate("""async()=>{
+        const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+        await frame();await frame();
+    }""")
+
+
 def journey(page,origin,label,screenshot):
     page.set_default_timeout(12000)
     page.goto(origin+'/explore/')
@@ -54,7 +63,7 @@ def journey(page,origin,label,screenshot):
     page.click('#earth-nav [data-scale-view=water]')
     page.click('#stages [data-step="4"]')
     page.locator('#model').press('ArrowRight')
-    page.wait_for_timeout(260)
+    wait_for_draw(page)
     page.locator('#model').blur()
     # Compare the six projected positions. Browser compositing can dither
     # the surrounding radial gradient differently after a layout change.
@@ -70,7 +79,7 @@ def journey(page,origin,label,screenshot):
     page.click('#study-nav [data-scale-view=water]')
     expect(page.locator('#study-type')).to_contain_text('Wastewater')
     page.locator('#model').blur()
-    page.wait_for_timeout(300)
+    wait_for_draw(page)
     assert projection()==start, 'water camera or stage was lost'
     page.click('#study-nav [data-scale-view=power]')
     expect(page.locator('#stored')).to_have_text('0 m³')
