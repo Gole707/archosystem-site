@@ -97,3 +97,10 @@
  .hero-actions #launch-earth,.hero-actions .quiet-action {grid-column:1/-1}
  .hero-actions .open-study {padding-inline:.4rem}
 }
+@media(max-width:760px) {
+  .world:before {background:linear-gradient(180deg,#060e17a3 0%,#06101bce 38%,#07131fc7 62%,#06101b40 78%,#080f16 100%)}
+  .world .hero-description {color:#e6edf3}
+  .world .hero-mission {color:#fff5de}
+  .hero-actions .open-study {background:#0a1929f5}
+  .hero-actions .quiet-action {text-shadow:0 1px 4px #000}
+}
