@@ -52,39 +52,42 @@ void main(){
     if(baking)gl_Position=vec4(sunSpace(pos),1.);
   }
 }`;
-const fragment = `#version 300 es
+const fragment = plant => `#version 300 es
 precision highp float;
 in vec3 N,base;
 in vec2 tag;
 uniform float clock,selected,feed;
-uniform vec2 angles;
+layout(location=0) out vec4 pixel;
+${plant?`uniform vec2 angles;
 vec3 rotate(vec3 p) {
   vec2 c=cos(angles),s=sin(angles);
   float z=p.z*c.x-p.x*s.x;
   return vec3(p.x*c.x+p.z*s.x,p.y*c.y-z*s.y,p.y*s.y+z*c.y);
 }
-layout(location=0) out vec4 pixel;
 layout(location=1) out vec4 motion;
 uniform bool caching;
-${surface}
+${surface}` : ''}
 void main(){
+${plant?`
   motion=vec4(0);
   if(baking){pixel=vec4(1);return;}
-  vec3 n=normalize(N), light=normalize(vec3(-.55,.84,.56));
+  vec3 c=illuminate(normalize(N),base);
+` : `  vec3 n=normalize(N), light=normalize(vec3(-.55,.84,.56));
   float spec=pow(max(dot(n,normalize(light+vec3(0,0,1))),0.),36.);
   float rim=pow(1.-abs(n.z),3.);
   vec3 c=base*(.48+.62*max(dot(n,light),0.)+.11*n.y)+spec*.36+rim*vec3(.08,.16,.19);
   if(selected>0. && tag.x>0.) c*=abs(selected-tag.x)<.1?1.2:.67;
-  if(kind>=0)c=illuminate(n,base);
+`}
   float speed=tag.y<0.?1.:feed;
-  if(caching){
+${plant?`  if(caching){
     bool pipe=tag.y>0.;
     if(pipe || kind==2 || kind==4) {
       float a=pipe?6.283185*tag.y:world.z*42.+world.x*7.+3.*sin(world.x*9.+world.z*4.);
       motion=vec4(.5+.5*cos(a),.5+.5*sin(a),pipe?1.:kind==4?.65:.27,1.);
     }
   }
-  else if(tag.y!=0. && speed==0.) c=vec3(.24,.29,.32);
+  else` : ''}
+  if(tag.y!=0. && speed==0.) c=vec3(.24,.29,.32);
   else if(tag.y!=0.) c+=vec3(.55,.85,.95)*smoothstep(.78,1.,cos(6.283*(abs(tag.y)-clock*speed)));
   pixel=vec4(c,1.);
 }`;
@@ -92,26 +95,31 @@ void main(){
 export function renderer(canvas, onError) {
   const gl = canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'});
   if (!gl) throw Error('WebGL 2 unavailable');
-  const program = gl.createProgram();
-  for (const [type,src] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]) {
-    const shader = gl.createShader(type);
-    gl.shaderSource(shader,src);
-    gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
-    gl.attachShader(program,shader);
-    gl.deleteShader(shader);
+  // Keep the sampler and second colour attachment out of the simpler
+  // studies. Compile each variant once, on its first use.
+  const variants=new Map();
+  function compile(plant) {
+    const program = gl.createProgram();
+    for (const [type,src] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment(plant)]]) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader,src);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
+      gl.attachShader(program,shader);
+      gl.deleteShader(shader);
+    }
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+    const u = Object.fromEntries(['scaleXY','angles','center','clock','selected','volume','feed','weather','baking','caching'].map(k=>[k,gl.getUniformLocation(program,k)]));
+    variants.set(plant,{program,u});
   }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
-  gl.useProgram(program);
-  const u = Object.fromEntries(['scaleXY','angles','center','clock','selected','volume','feed','weather','baking','caching'].map(k=>[k,gl.getUniformLocation(program,k)]));
+  let program,u,bake;
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
   for(let i=0;i<4;i++) {
     gl.vertexAttribPointer(i,i===3?2:3,gl.FLOAT,false,44,i*12);
     gl.enableVertexAttribArray(i);
   }
   gl.enable(gl.DEPTH_TEST);
-  const bake=sunMap(gl,u);
   let weather=[0,0,0], feed=1, volume=.425, pins=[], dirty=true;
   let count=0, span, pitch, yaw, zoom, target, focus, selection, moving=false, visible=false;
   let cache,facility=false,ready=false;
@@ -119,7 +127,7 @@ export function renderer(canvas, onError) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   function paint(now) {
     request=0;
-    if (!visible || document.hidden || lost || !count) return;
+    if (!visible || document.hidden || lost || !count || !program) return;
     const elapsed=Math.min(200,now-last);
     const tween = focus.some((v,i)=>Math.abs(v-target[i])>.002);
     if (moving || tween) schedule();
@@ -212,7 +220,13 @@ export function renderer(canvas, onError) {
       gl.bufferData(gl.ARRAY_BUFFER,mesh,gl.STATIC_DRAW);
       count=mesh.length/11;
       facility=sun;
-      if(sun)bake(count);
+      if(!variants.has(sun))compile(sun);
+      ({program,u}=variants.get(sun));
+      gl.useProgram(program);
+      if(sun){
+        bake??=sunMap(gl,u);
+        bake(count);
+      }
       span=view;
       selection=0;
       target=focus=[0,0,0,1];
