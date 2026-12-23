@@ -7,8 +7,9 @@ def exercise_atlas(page, origin, label, screenshot):
     page.locator("#launch-earth").click()
     canvas = page.locator("#orbit canvas")
     expect(page.locator("#coordinates")).to_be_visible(timeout=15000)
+    latitude = float(canvas.get_attribute("data-earth-latitude"))
     canvas.press("Shift+ArrowUp")
-    expect(canvas).to_have_attribute("data-earth-latitude", "1")
+    expect(canvas).to_have_attribute("data-earth-latitude", f"{min(90, latitude+1):g}")
     lon = canvas.get_attribute("data-earth-longitude")
     rect = canvas.bounding_box()
     x, y = rect["x"] + rect["width"]/2, rect["y"] + rect["height"]/2
