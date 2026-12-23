@@ -4,11 +4,11 @@ import {equipment,experiment} from './supply.js';
 import {lessons} from './lessons.js';
 const q = id => document.getElementById(id);
 const study=q('study'), canvas=q('model');
-let rain,works;
+let rain,works,bridge;
 let part=false, gridModel, gridIndex=0, lastMatter='Cu', lastPart=false, originScene='water';
 let waterIndex=0, linked=false, timer=0, flowRate=1;
 const snapshots=new Map();
-const layer=()=>['works','power','rain','water'].includes(mode)?mode:'matter';
+const layer=()=>['bridge','works','power','rain','water'].includes(mode)?mode:'matter';
 const sceneKey=()=>mode+(part?'-part':'');
 function remember() {
   if (!mode) return;
@@ -39,6 +39,7 @@ const all=s=>document.querySelectorAll(s);
 function run(value) {
   clearInterval(timer);
   playing=value;
+  if(mode==='bridge'&&bridge){bridge.play(value);return}
   if(mode==='rain' && rain){rain.play(value);return}
   const replay=mode==='power';
   q('animate').textContent=replay?(value?'Pause timeline':'Play timeline'):(value?'Pause flow':'Play flow');
@@ -150,31 +151,34 @@ function show(next,i=0,asPart=false,overview=false,restore=false,facility) {
   if(study.dataset.active==='yes')remember();
   if(mode==='rain')rain.leave();
   if(mode==='works')works.leave();
+  if(mode==='bridge')bridge.leave();
   study.dataset.active='yes';
   part=asPart;
   mode=next;
   run(false);
-  const plant=mode==='works', storm=mode==='rain', water=mode==='water', h2o=mode==='H2O', power=mode==='power';
+  const span=mode==='bridge',plant=mode==='works', storm=mode==='rain', water=mode==='water', h2o=mode==='H2O', power=mode==='power';
   const previous=restore?snapshots.get(sceneKey()):null;
   highlight(plant?'water':layer());
   q('district-doors').hidden=!water;
   study.dataset.view=layer();
   engine?.feed(1);
-  q('return-context').hidden=plant||water||storm;
+  q('return-context').hidden=span||plant||water||storm;
+  q('steel-door').hidden=mode!=='Fe'||originScene==='bridge';
+  const toBridge=originScene==='bridge';
   const toWorks=originScene==='works';
   const toRain=originScene==='rain';
-  q('return-context').textContent=toWorks?'Back to works':toRain?'Back to rain':power?'Return to water':originScene==='power'?'Back to power':'Back to water';
-  q('return-context').onclick=()=>switchScene(power&&!toRain&&!toWorks?'water':originScene);
+  q('return-context').textContent=toBridge?'Back to bridge':toWorks?'Back to works':toRain?'Back to rain':power?'Return to water':originScene==='power'?'Back to power':'Back to water';
+  q('return-context').onclick=()=>switchScene(power&&!toRain&&!toWorks&&!toBridge?'water':originScene);
   for (const id of ['equipment','grid-readout','outage'])q(id).hidden=!power;
   q('grid-pins').hidden=!power||failed;
-  document.querySelector('.scene-tabs').hidden=plant||power||storm;
-  q('prompt').hidden=plant||power||storm;
+  document.querySelector('.scene-tabs').hidden=span||plant||power||storm;
+  q('prompt').hidden=span||plant||power||storm;
   for(const button of all('[data-mode]')) button.setAttribute('aria-pressed',button.dataset.mode===mode);
   for(const id of ['stages','animate','realm-link','map-link','crystal-link','case'])q(id).hidden=!water;
   q('linked').hidden=q('balance').hidden=q('study-geography').hidden=true;
   if(power)for(const id of ['animate','realm-link','map-link','crystal-link','case'])q(id).hidden=false;
-  q('frame').hidden=plant||storm||water||power||h2o||part;
-  q('part').hidden=plant||storm||power||water||h2o;
+  q('frame').hidden=span||plant||storm||water||power||h2o||part;
+  q('part').hidden=span||plant||storm||power||water||h2o;
   q('part').textContent=part?'Crystal':'Component';
   q('pins').hidden=!water||failed;
   engine?.markers([]);
@@ -182,7 +186,9 @@ function show(next,i=0,asPart=false,overview=false,restore=false,facility) {
   q('element-link').disabled=q('element-select').disabled;
   q('forward').disabled=h2o && q('element-select').disabled;
   q('realm-link').disabled=q('map-link').disabled=document.querySelector('[data-metric=ocean]').disabled;
-  if (plant) {
+  if(span){
+    bridge.enter();
+  } else if (plant) {
     works.open(facility,!!facility);
   } else if (storm) {
     rain.enter();
@@ -236,7 +242,7 @@ function show(next,i=0,asPart=false,overview=false,restore=false,facility) {
     if(!failed && part)engine.load(models.component(mode),[2.12,2.04,-.58,mode==='Ca'?.79:.34]);
     else if(!failed)engine.load(h2o?models.molecule():models.crystal(mode,frame),h2o?[1.99,1.42,.22,.15]:[2.13,2.04,.61,.36]);
   }
-  if(previous&&!failed&&!plant) {
+  if(previous&&!failed&&!plant&&!span) {
     engine.resume(previous.pose);
     if(water)run(previous.playing&&!motion.matches);
   }
@@ -260,7 +266,7 @@ async function launch(button,scene) {
     },{once:true});
   }
   try {
-    const [library,graphics,grid,storm,plant]=await Promise.all([import('./models.js'),import('./renderer.js').catch(()=>null),import('./grid.js'),import('./rain.js'),import('./works.js')]);
+    const [library,graphics,grid,storm,plant,crossing]=await Promise.all([import('./models.js'),import('./renderer.js').catch(()=>null),import('./grid.js'),import('./rain.js'),import('./works.js'),import('./bridge.js')]);
     rain??=storm.rainStudy({
       getEngine:()=>failed?null:engine,openMaterial:symbol=>show(symbol),
       openPower:()=>switchScene('power'), setElement:elementLink, stop:()=>run(false),
@@ -271,6 +277,10 @@ async function launch(button,scene) {
       district:i=>show('water',i),power:()=>switchScene('power'),link,run,
       realm:i=>exitTo(()=>document.querySelector('[data-deck-realm="'+i+'"]').click())
     });
+    bridge??=crossing.bridgeStudy({
+      engine:()=>failed?null:engine,stop:()=>run(false),element:elementLink,
+      iron:()=>show('Fe'),link,realm:()=>exitTo(()=>document.querySelector('[data-deck-realm="9"]').click())
+    });
     gridModel=grid;
     models=library;
     if (!study.open) return;
@@ -280,6 +290,7 @@ async function launch(button,scene) {
     }
     if (!study.open)return;
     if(scene)switchScene(scene);
+    else if(key==='bridge'||(key==='realm'&&realm==='Bridges'))switchScene('bridge');
     else if(key==='waste'||key==='supply')enterWorks(key);
     else if(key==='realm'&&['Wastewater','Drinking Water'].includes(realm))enterWorks(realm==='Wastewater'?'waste':'supply');
     else if(key==='rain'||(key==='realm'&&realm==='Stormwater'))switchScene('rain');
@@ -334,7 +345,8 @@ function enterWorks(name){show('works',0,false,true,false,name)}
 q('resume-works').onclick=()=>launch(q('resume-works'),'works');
 q('waste-door').onclick=()=>enterWorks('waste');
 q('supply-door').onclick=()=>enterWorks('supply');
-q('home-view').onclick=()=>{if(mode==='works')return works.fit();engine.reset();engine.focus(mode==='rain'?rain.selection():mode==='power'?gridIndex+1:mode==='water'?index+1:0,[0,0,0,1])};
+q('steel-door').onclick=()=>switchScene('bridge');
+q('home-view').onclick=()=>{if(mode==='bridge')return bridge.fit();if(mode==='works')return works.fit();engine.reset();engine.focus(mode==='rain'?rain.selection():mode==='power'?gridIndex+1:mode==='water'?index+1:0,[0,0,0,1])};
 q('left').onclick=()=>engine.adjust(-.28,0);
 q('right').onclick=()=>engine.adjust(.28,0);
 q('closer').onclick=()=>engine.adjust(0,0,1.2);

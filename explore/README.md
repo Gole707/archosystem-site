@@ -210,3 +210,35 @@ buffer and local shaders preserve existing camera and accessibility controls.
 The browser suite checks 2,132 plant calculation cases, finite mesh coordinates,
 cached playback, navigation and accessible fallbacks. It does not validate
 a physical plant or operational performance.
+
+## Build 06 · Bridge crossings
+
+On Earth, open Bridges to locate three real crossings. The simplified
+profiles compare suspension, cantilever and arch load paths. Longitude and
+latitude are approximate navigation targets. The Globe control keeps its
+existing geographic selection when launching other studies. The Bridge tab
+and the Bridges realm open a separate, fictional through truss. The field
+guide passes only descriptive context into that model.
+
+The span is 48 m with eight 6 m panels. A vertical centreline point load
+splits equally between two side trusses. Adjacent floor beams share the
+load according to position. The model uses static, pin-jointed equilibrium
+with a pin and roller. Solving the nine unit load cases gives a piecewise
+linear influence line for every member. The peak search considers all nine
+nodes and chooses the first tied maximum. Reactions combine both trusses.
+Member forces refer to one truss. Steel mass uses gross section and joint
+distance, ignoring fasteners and holes. The web splice illustrates parts
+and assembly. It cannot establish strength, safety or allowable traffic.
+
+Use the position slider or Drive truck to traverse the span. The force
+diagram and member selector share a selection. Change height to compare
+load paths, then open Steel detail to vary the flange thickness or separate
+the assembly. Iron in 3D opens the existing element study. Back to bridge
+restores the selected detail and camera. All calculations and the schematic
+remain usable without WebGL. Playback starts only by request.
+
+The shader updates the vehicle and all side-truss colors without rebuilding
+geometry. A lighter travel pass interpolates lighting while the truck moves.
+The static shadow map excludes the moving truck. The browser suite checks
+6,596 load states against force and moment balance and all joint residuals,
+plus eleven gross sections, mesh validity and Earth to Matter round trips.

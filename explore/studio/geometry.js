@@ -24,12 +24,14 @@ export function geometry() {
   function quad(a,b,c,d,normal,tint) {
     for (const p of [a,b,c,a,c,d]) vertex(p,normal,tint);
   }
-  function box(center,size,hex) {
+  function box(center,size,hex,angle=0) {
+    const c=Math.cos(angle),s=Math.sin(angle);
+    const turn=([x,y,z])=>[x*c-y*s,x*s+y*c,z];
     for (let i=0;i<3;i++) for (const sign of [-1,1]) {
       const normal = [0,0,0];
       normal[i] = sign;
-      const corner = (a,b) => center.map((x,j) => x + size[j]*.5*(i===j ? sign : (i+1)%3===j ? a : b));
-      quad(corner(-1,-1),corner(1,-1),corner(1,1),corner(-1,1),normal,color(hex));
+      const corner = (a,b) => add(center,turn(size.map((v,j)=>v*.5*(i===j?sign:(i+1)%3===j?a:b))));
+      quad(corner(-1,-1),corner(1,-1),corner(1,1),corner(-1,1),turn(normal),color(hex));
     }
   }
   function tube(a,b,r,hex,segments=20,flow=0) {

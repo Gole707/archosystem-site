@@ -45,6 +45,7 @@ document.addEventListener('archo-references-ready', () => {
 });
 export function showRealm(name) {
   const [start,middle,end,related,symbol,question] = paths[name];
+  q('[data-study=realm]').textContent=name==='Bridges'?'Cross the bridge →':'Open district study';
   q('#connections').hidden = false;
   q('#service').replaceChildren(...[start,middle,end].map(label => {
     const item = document.createElement('li');

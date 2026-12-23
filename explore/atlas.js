@@ -41,7 +41,7 @@ function syncLayers() {
   layers.hidden = !orbit.open || find('#globe-frame').hidden;
   const ocean = canvas?.dataset.oceanLayer === 'active';
   const population = canvas?.dataset.populationLayer === 'active';
-  find('#bare').setAttribute('aria-pressed', !population && !ocean);
+  find('#bare').setAttribute('aria-pressed', !population && !ocean && find('#field-guide').hidden);
   find('#seas').setAttribute('aria-pressed', ocean);
   find('#totals').setAttribute('aria-pressed', population);
   for (const button of layers.children) button.disabled = find('[data-metric=ocean]').disabled;
@@ -70,6 +70,7 @@ function destinations() {
   add('3D study','Wastewater treatment and recovery',()=>find('[data-study=waste]').click());
   add('3D study','Drinking water treatment and distribution',()=>find('[data-study=supply]').click());
   add('3D study','Water treatment and wastewater',() => find('.hero-actions [data-study=water]').click());
+  add('3D study','Steel bridge and moving loads',()=>find('[data-scale-view=bridge]').click());
   add('3D study','Rain and stormwater runoff',() => find('[data-study=rain]').click());
   add('Experiment','Power outage and backup pumping',() => find('[data-study=power]').click());
   add('3D study','Water molecule H₂O',() => find('[data-study=H2O]').click());

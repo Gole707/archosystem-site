@@ -4,7 +4,8 @@ export function navigation(visit) {
   const country=document.getElementById('country-select');
   const year=document.getElementById('country-year');
   function refresh() {
-    const text=country.value ? country.selectedOptions[0].textContent+' · '+year.value : 'Global view';
+    const guide=document.getElementById('field-guide');
+    const text=!guide.hidden?document.getElementById('field-title').textContent:country.value ? country.selectedOptions[0].textContent+' · '+year.value : 'Global view';
     for (const {place} of bars) {
       place.textContent=text;
       place.title='Geographic context only · '+text;
@@ -17,7 +18,7 @@ export function navigation(visit) {
     const place=document.createElement('span');
     const brand=document.createElement('strong');
     brand.textContent='ARCHO';
-    for (const [key,title] of Object.entries({earth:'Earth',rain:'Rain',water:'Water',power:'Power',matter:'Matter'})) {
+    for (const [key,title] of Object.entries({earth:'Earth',rain:'Rain',water:'Water',power:'Power',bridge:'Bridge',matter:'Matter'})) {
       const button=document.createElement('button');
       button.textContent=title;
       button.dataset.scaleView=key;
@@ -28,6 +29,7 @@ export function navigation(visit) {
     bars.push({nav,place});
   }
   new MutationObserver(refresh).observe(document.getElementById('country-reading'),{childList:true});
+  new MutationObserver(refresh).observe(document.getElementById('field-guide'),{attributes:true,attributeFilter:['hidden'],childList:true,subtree:true});
   refresh();
   return key=>{
     for (const [i,{nav}] of bars.entries()) for(const b of nav.children) {

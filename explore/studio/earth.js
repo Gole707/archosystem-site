@@ -1,6 +1,7 @@
 import {population} from '../population-layer.js';
 import {countryAt} from './geography.js';
 import {apply} from '../orientation.js';
+import {crossings} from './field-guide.js';
 const q = id=>document.getElementById(id);
 const orbit=q('orbit'), view=q('globe-frame');
 const layers = {
@@ -95,3 +96,5 @@ function series() {
   }
   for(const b of chart.children)b.setAttribute('aria-pressed',b.dataset.year===q('country-year').value);
 }
+
+crossings(zoom);

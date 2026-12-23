@@ -1,7 +1,8 @@
 import {playback} from './playback.js';
 import {lightSpace,surface,sunMap} from './finish.js';
 // Orthographic camera keeps distances comparable as the model rotates.
-const vertex = `#version 300 es
+const vertex = travel => `#version 300 es
+${travel?'#define TRAVEL':''}
 layout(location=0) in vec3 pos;
 layout(location=1) in vec3 normal;
 layout(location=2) in vec3 tint;
@@ -10,7 +11,13 @@ uniform vec2 angles, scaleXY;
 uniform vec3 center;
 uniform float volume,clock;
 uniform vec3 weather;
+uniform float vehicle,axial[29];
+uniform int inspected;
+uniform bool coloured;
 out vec3 N,base;
+#ifdef TRAVEL
+out vec3 light;
+#endif
 out vec2 tag;
 out vec3 world;
 flat out int kind;
@@ -32,6 +39,7 @@ void main(){
     if(seed>=weather.x*260.)local.y=-100.;
   }
   if(id==13. && weather.z<.5)local.y=-100.;
+  if(id>=600.)local.x+=vehicle;
   vec3 p=rotate(local-center);
   gl_Position=vec4(p.xy*scaleXY,-p.z*.04,1.);
   N=rotate(normal); base=tint; tag=meta;
@@ -44,13 +52,51 @@ void main(){
   }
   if(id==13.)tag.x=4.;
   if(id>=14.)tag.x=0.;
-  world=pos;
+  world=local;
+#ifdef TRAVEL
+  float day=max(0.,dot(normal,normalize(vec3(-.67,1.,.46))));
+  light=vec3(day,normal.y,pow(1.-abs(N.z),3.));
+#endif
   kind=-1;
   if(id>=300.) {
     tag.x=floor((id-300.)/10.);
     kind=int(mod(id,10.));
-    if(baking)gl_Position=vec4(sunSpace(pos),1.);
+    if(baking)gl_Position=id>=600.?vec4(2.,2.,2.,1.):vec4(sunSpace(pos),1.);
+    if(id>=400. && id<429.){
+      int member=int(id)-400;
+      float f=axial[member];
+      kind=3;
+      if(coloured){
+        vec3 dye=f<0.?vec3(1.,.39,.16):vec3(.08,.88,.95);
+        base=abs(f)<.0001?vec3(.46,.55,.6):dye*(.67+.33*min(1.,abs(f)/120.));
+      }
+      if(inspected==member+1)base=mix(base,vec3(1.,.92,.52),.79);
+    }
   }
+}`;
+// During travel the vehicle and stressed members change on every frame.
+// Use a single hardware-filtered depth lookup and interpolate sun lighting.
+const travelFragment=`#version 300 es
+precision highp float;
+in vec3 world,base,light;
+flat in int kind;
+uniform highp sampler2DShadow shade;
+uniform float clock;
+uniform bool baking;
+out vec4 pixel;
+${lightSpace}
+void main(){
+  if(baking){pixel=vec4(1.);return;}
+  vec3 s=sunSpace(world)*.5+.5;
+  float lit=texture(shade,s-vec3(0.,0.,.003));
+  vec3 rgb=base*(vec3(.36,.43,.51)+light.y*.18+vec3(.74,.61,.43)*light.x*lit);
+  if(kind==2){
+    float t=6.283185*clock;
+    float ripple=sin(world.z*46.+world.x*7.+t+3.*sin(world.x*6.+world.z*3.+t));
+    rgb+=vec3(.03,.07,.09)*ripple;
+  }
+  if(kind==1)rgb+=.14;
+  pixel=vec4(rgb+light.z*vec3(.045,.09,.12),1.);
 }`;
 const fragment = plant => `#version 300 es
 precision highp float;
@@ -100,7 +146,8 @@ export function renderer(canvas, onError) {
   const variants=new Map();
   function compile(plant) {
     const program = gl.createProgram();
-    for (const [type,src] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment(plant)]]) {
+    for (const [type,src] of [[gl.VERTEX_SHADER,vertex(plant==='travel')],
+                             [gl.FRAGMENT_SHADER,plant==='travel'?travelFragment:fragment(plant)]]) {
       const shader = gl.createShader(type);
       gl.shaderSource(shader,src);
       gl.compileShader(shader);
@@ -110,10 +157,21 @@ export function renderer(canvas, onError) {
     }
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
-    const u = Object.fromEntries(['scaleXY','angles','center','clock','selected','volume','feed','weather','baking','caching'].map(k=>[k,gl.getUniformLocation(program,k)]));
+    const u = Object.fromEntries(['scaleXY','angles','center','clock','selected','volume','feed','weather','baking','caching','vehicle','axial[0]','inspected','coloured'].map(k=>[k,gl.getUniformLocation(program,k)]));
     variants.set(plant,{program,u});
   }
-  let program,u,bake;
+  let program,u,bake,traffic;
+  function activate(key){
+    if(!variants.has(key))compile(key);
+    ({program,u}=variants.get(key));
+    gl.useProgram(program);
+  }
+  function vehicle(position,forces,coloured,inspected){
+    gl.uniform1f(u.vehicle,position);
+    gl.uniform1fv(u['axial[0]'],forces);
+    gl.uniform1i(u.inspected,inspected+1);
+    gl.uniform1i(u.coloured,Number(coloured));
+  }
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
   for(let i=0;i<4;i++) {
     gl.vertexAttribPointer(i,i===3?2:3,gl.FLOAT,false,44,i*12);
@@ -122,7 +180,7 @@ export function renderer(canvas, onError) {
   gl.enable(gl.DEPTH_TEST);
   let weather=[0,0,0], feed=1, volume=.425, pins=[], dirty=true;
   let count=0, span, pitch, yaw, zoom, target, focus, selection, moving=false, visible=false;
-  let cache,facility=false,ready=false;
+  let cache,facility=false,ready=false,dynamic=false;
   let request=0, last=0, phase=0, lost=false;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   function paint(now) {
@@ -150,8 +208,8 @@ export function renderer(canvas, onError) {
       }
       dirty=tween;
     }
-    if(facility&&moving&&cache===undefined)cache=playback(gl,program);
-    const reuse=facility&&moving&&cache&&!tween;
+    if(facility&&!dynamic&&moving&&cache===undefined)cache=playback(gl,program);
+    const reuse=facility&&!dynamic&&moving&&cache&&!tween;
     if(!reuse||!ready){
       ready=!!reuse&&cache.begin(canvas.width,canvas.height);
       gl.uniform1i(u.caching,Number(ready));
@@ -177,7 +235,7 @@ export function renderer(canvas, onError) {
     const w=canvas.clientWidth,h=canvas.clientHeight;
     if (!w || !h) return;
     dirty=true;
-    const d=Math.min(devicePixelRatio,1.75,(moving?(facility?880:640):1600)/Math.max(w,h));
+    const d=Math.min(devicePixelRatio,1.75,(moving?(dynamic?640:facility?880:640):1600)/Math.max(w,h));
     canvas.width=Math.round(w*d);
     canvas.height=Math.round(h*d);
     schedule();
@@ -219,10 +277,8 @@ export function renderer(canvas, onError) {
     load(mesh,view,sun=false) {
       gl.bufferData(gl.ARRAY_BUFFER,mesh,gl.STATIC_DRAW);
       count=mesh.length/11;
-      facility=sun;
-      if(!variants.has(sun))compile(sun);
-      ({program,u}=variants.get(sun));
-      gl.useProgram(program);
+      facility=sun;dynamic=false;
+      activate(sun);
       if(sun){
         bake??=sunMap(gl,u);
         bake(count);
@@ -233,8 +289,22 @@ export function renderer(canvas, onError) {
       reset();
       resize();
     },
+    crossing(position,forces,coloured,inspected) {
+      dynamic=true;
+      traffic=[position,forces,coloured,inspected];
+      vehicle(...traffic);
+      schedule();
+    },
     focus(id,point) {dirty=true;selection=id;target=point; schedule()},
-    play(value) {if (moving!==value) {moving=value;resize()}},
+    play(value) {
+      if(moving===value)return;
+      moving=value;
+      if(dynamic){
+        activate(moving?'travel':true);
+        vehicle(...traffic);
+      }
+      resize();
+    },
     weather(intensity,pumping,spill) {weather=[intensity,Number(pumping),Number(spill)];schedule()},
     feed(rate) {feed=rate;schedule()},
     pose() {return {yaw,pitch,zoom,selection,target}},

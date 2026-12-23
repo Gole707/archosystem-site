@@ -116,6 +116,11 @@ def fallback_model(page, origin):
     page.click('#works-stops [data-stop="4"]')
     expect(page.locator('#works-result')).to_have_text('10 kg/day')
     expect(page.locator('#works-pins')).to_be_hidden()
+    page.click("#study-nav [data-scale-view=bridge]")
+    page.locator("#truck-x").press("End")
+    expect(page.locator("#reaction-b")).to_have_text("200 kN")
+    page.click("#joint-view")
+    expect(page.locator("#gross-area")).to_have_text("13,920 mm²")
 
 
 def motion_and_keyboard(page, origin):
