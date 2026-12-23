@@ -67,6 +67,8 @@ const results = find('#matches');
 function destinations() {
   const items = [];
   const add = (group,label,go) => items.push({group,label,go});
+  add('3D study','Wastewater treatment and recovery',()=>find('[data-study=waste]').click());
+  add('3D study','Drinking water treatment and distribution',()=>find('[data-study=supply]').click());
   add('3D study','Water treatment and wastewater',() => find('.hero-actions [data-study=water]').click());
   add('3D study','Rain and stormwater runoff',() => find('[data-study=rain]').click());
   add('Experiment','Power outage and backup pumping',() => find('[data-study=power]').click());

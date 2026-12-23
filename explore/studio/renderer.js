@@ -1,3 +1,5 @@
+import {playback} from './playback.js';
+import {lightSpace,surface,sunMap} from './finish.js';
 // Orthographic camera keeps distances comparable as the model rotates.
 const vertex = `#version 300 es
 layout(location=0) in vec3 pos;
@@ -10,6 +12,10 @@ uniform float volume,clock;
 uniform vec3 weather;
 out vec3 N,base;
 out vec2 tag;
+out vec3 world;
+flat out int kind;
+uniform bool baking;
+${lightSpace}
 vec3 rotate(vec3 p) {
   vec2 c=cos(angles),s=sin(angles);
   float z=p.z*c.x-p.x*s.x;
@@ -20,7 +26,7 @@ void main(){
   float id=meta.x;
   if(id==9. || id==10.) local.y=(local.y+.46)*volume-.46;
   if(id==11.) local.y=(local.y+.72)*volume-.72;
-  if(id>=14.) {
+  if(id>=14. && id<300.) {
     float seed=id-14.;
     local.y+=.47+3.28*fract(seed*.37743-clock*2.);
     if(seed>=weather.x*260.)local.y=-100.;
@@ -38,21 +44,47 @@ void main(){
   }
   if(id==13.)tag.x=4.;
   if(id>=14.)tag.x=0.;
+  world=pos;
+  kind=-1;
+  if(id>=300.) {
+    tag.x=floor((id-300.)/10.);
+    kind=int(mod(id,10.));
+    if(baking)gl_Position=vec4(sunSpace(pos),1.);
+  }
 }`;
 const fragment = `#version 300 es
 precision highp float;
 in vec3 N,base;
 in vec2 tag;
 uniform float clock,selected,feed;
-out vec4 pixel;
+uniform vec2 angles;
+vec3 rotate(vec3 p) {
+  vec2 c=cos(angles),s=sin(angles);
+  float z=p.z*c.x-p.x*s.x;
+  return vec3(p.x*c.x+p.z*s.x,p.y*c.y-z*s.y,p.y*s.y+z*c.y);
+}
+layout(location=0) out vec4 pixel;
+layout(location=1) out vec4 motion;
+uniform bool caching;
+${surface}
 void main(){
+  motion=vec4(0);
+  if(baking){pixel=vec4(1);return;}
   vec3 n=normalize(N), light=normalize(vec3(-.55,.84,.56));
   float spec=pow(max(dot(n,normalize(light+vec3(0,0,1))),0.),36.);
   float rim=pow(1.-abs(n.z),3.);
   vec3 c=base*(.48+.62*max(dot(n,light),0.)+.11*n.y)+spec*.36+rim*vec3(.08,.16,.19);
   if(selected>0. && tag.x>0.) c*=abs(selected-tag.x)<.1?1.2:.67;
+  if(kind>=0)c=illuminate(n,base);
   float speed=tag.y<0.?1.:feed;
-  if(tag.y!=0. && speed==0.) c=vec3(.24,.29,.32);
+  if(caching){
+    bool pipe=tag.y>0.;
+    if(pipe || kind==2 || kind==4) {
+      float a=pipe?6.283185*tag.y:world.z*42.+world.x*7.+3.*sin(world.x*9.+world.z*4.);
+      motion=vec4(.5+.5*cos(a),.5+.5*sin(a),pipe?1.:kind==4?.65:.27,1.);
+    }
+  }
+  else if(tag.y!=0. && speed==0.) c=vec3(.24,.29,.32);
   else if(tag.y!=0.) c+=vec3(.55,.85,.95)*smoothstep(.78,1.,cos(6.283*(abs(tag.y)-clock*speed)));
   pixel=vec4(c,1.);
 }`;
@@ -72,30 +104,33 @@ export function renderer(canvas, onError) {
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
-  const u = Object.fromEntries(['scaleXY','angles','center','clock','selected','volume','feed','weather'].map(k=>[k,gl.getUniformLocation(program,k)]));
+  const u = Object.fromEntries(['scaleXY','angles','center','clock','selected','volume','feed','weather','baking','caching'].map(k=>[k,gl.getUniformLocation(program,k)]));
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
   for(let i=0;i<4;i++) {
     gl.vertexAttribPointer(i,i===3?2:3,gl.FLOAT,false,44,i*12);
     gl.enableVertexAttribArray(i);
   }
   gl.enable(gl.DEPTH_TEST);
+  const bake=sunMap(gl,u);
   let weather=[0,0,0], feed=1, volume=.425, pins=[], dirty=true;
   let count=0, span, pitch, yaw, zoom, target, focus, selection, moving=false, visible=false;
+  let cache,facility=false,ready=false;
   let request=0, last=0, phase=0, lost=false;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   function paint(now) {
     request=0;
     if (!visible || document.hidden || lost || !count) return;
-    const elapsed=Math.min(80,now-last);
+    const elapsed=Math.min(200,now-last);
     const tween = focus.some((v,i)=>Math.abs(v-target[i])>.002);
     if (moving || tween) schedule();
     if (moving && !tween && elapsed<29) return;
     last=now;
     if (moving) phase=(phase+elapsed*.00065)%1;
-    focus = target.map((v,i)=>reduce.matches || !tween ? v : focus[i]+(v-focus[i])*.18);
+    focus = target.map((v,i)=>reduce.matches || !tween ? v : focus[i]+(v-focus[i])*(1-Math.exp(-elapsed/118)));
     const aspect=canvas.width/canvas.height;
     const k=zoom*focus[3]/Math.max(span[0],span[1]*aspect);
     if (dirty || tween) {
+      ready=false;
       for (const {element,point} of pins) {
         const [x,y,z]=point.map((v,i)=>v-focus[i]);
         const u=x*Math.cos(yaw)+z*Math.sin(yaw);
@@ -107,17 +142,24 @@ export function renderer(canvas, onError) {
       }
       dirty=tween;
     }
-    gl.uniform1f(u.volume,volume);
-    gl.uniform1f(u.feed,feed);
-    gl.uniform3f(u.weather,...weather);
-    gl.viewport(0,0,canvas.width,canvas.height);
-    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    gl.uniform2f(u.scaleXY,k,k*aspect);
-    gl.uniform2f(u.angles,yaw,pitch);
-    gl.uniform3f(u.center,...focus.slice(0,3));
-    gl.uniform1f(u.clock,phase);
-    gl.uniform1f(u.selected,selection);
-    gl.drawArrays(gl.TRIANGLES,0,count);
+    if(facility&&moving&&cache===undefined)cache=playback(gl,program);
+    const reuse=facility&&moving&&cache&&!tween;
+    if(!reuse||!ready){
+      ready=!!reuse&&cache.begin(canvas.width,canvas.height);
+      gl.uniform1i(u.caching,Number(ready));
+      gl.uniform1f(u.volume,volume);
+      gl.uniform1f(u.feed,feed);
+      gl.uniform3f(u.weather,...weather);
+      gl.viewport(0,0,canvas.width,canvas.height);
+      gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      gl.uniform2f(u.scaleXY,k,k*aspect);
+      gl.uniform2f(u.angles,yaw,pitch);
+      gl.uniform3f(u.center,...focus.slice(0,3));
+      gl.uniform1f(u.clock,phase);
+      gl.uniform1f(u.selected,selection);
+      gl.drawArrays(gl.TRIANGLES,0,count);
+    }
+    if(ready)cache.display(phase);
     canvas.dataset.frame=String(Number(canvas.dataset.frame||0)+1);
   }
   function schedule() {
@@ -127,7 +169,7 @@ export function renderer(canvas, onError) {
     const w=canvas.clientWidth,h=canvas.clientHeight;
     if (!w || !h) return;
     dirty=true;
-    const d=Math.min(devicePixelRatio,1.75,(moving?640:1600)/Math.max(w,h));
+    const d=Math.min(devicePixelRatio,1.75,(moving?(facility?880:640):1600)/Math.max(w,h));
     canvas.width=Math.round(w*d);
     canvas.height=Math.round(h*d);
     schedule();
@@ -166,16 +208,18 @@ export function renderer(canvas, onError) {
     schedule();
   }
   return {
-    load(mesh,view) {
+    load(mesh,view,sun=false) {
       gl.bufferData(gl.ARRAY_BUFFER,mesh,gl.STATIC_DRAW);
       count=mesh.length/11;
+      facility=sun;
+      if(sun)bake(count);
       span=view;
       selection=0;
       target=focus=[0,0,0,1];
       reset();
       resize();
     },
-    focus(id,point) {selection=id;target=point; schedule()},
+    focus(id,point) {dirty=true;selection=id;target=point; schedule()},
     play(value) {if (moving!==value) {moving=value;resize()}},
     weather(intensity,pumping,spill) {weather=[intensity,Number(pumping),Number(spill)];schedule()},
     feed(rate) {feed=rate;schedule()},

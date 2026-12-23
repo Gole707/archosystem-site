@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080e16"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Archo Intelligence | Public exploration lab</title><link rel="stylesheet" href="./explore.css"><link rel="stylesheet" href="./unified.css"><script defer src="../assets/globe.js"></script><script type="module" src="./explore.js"></script><script type="module" src="./glance.js"></script><script type="module" src="./orientation.js"></script><script type="module" src="./matter.js"></script><link rel="stylesheet" href="./atlas.css"><script type="module" src="./atlas.js"></script><link rel="stylesheet" href="./studio/studio.css"><script type="module" src="./studio/studio.js"></script><link rel="icon" href="../assets/archo-logo.png"><link rel="stylesheet" href="./studio/journey.css"><link rel="stylesheet" href="./studio/rain.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080e16"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Archo Intelligence | Public exploration lab</title><link rel="stylesheet" href="./explore.css"><link rel="stylesheet" href="./unified.css"><script defer src="../assets/globe.js"></script><script type="module" src="./explore.js"></script><script type="module" src="./glance.js"></script><script type="module" src="./orientation.js"></script><script type="module" src="./matter.js"></script><link rel="stylesheet" href="./atlas.css"><script type="module" src="./atlas.js"></script><link rel="stylesheet" href="./studio/studio.css"><script type="module" src="./studio/studio.js"></script><link rel="icon" href="../assets/archo-logo.png"><link rel="stylesheet" href="./studio/journey.css"><link rel="stylesheet" href="./studio/rain.css"><link rel="stylesheet" href="./studio/works.css"></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-head"><a class="brand" href="../"><img src="../assets/archo-logo.png" alt="" width="32" height="32"> ARCHO SYSTEM</a><nav aria-label="Main navigation"><a href="#perspectives">Explore</a><a href="#realm-deck">Systems</a><a href="#connected-reading">Read</a><a href="#institution">About</a><button hidden id="find">Search</button></nav><span class="preview-label">Development preview</span></header>
 <main id="main"><section class="world" aria-labelledby="title"><img src="../assets/earth-horizon-20261030.webp" alt="" fetchpriority="high"><div class="intro"><p class="eyebrow">EARTH OBSERVATION DECK</p><h1 id="title">Welcome to Earth.</h1><p class="hero-mission">Understand Earth. Build within it.</p><p class="hero-description">Choose a place on Earth. Follow water through a district, interrupt its power supply and look inside the materials that keep it running.</p><div class="hero-actions" role="group" aria-label="Enter exploration">
 <button hidden class="action" id="launch-earth">Explore the globe</button>
@@ -11,8 +11,10 @@
 <section class="feature" aria-labelledby="flow-title" id="fieldwork">
 <div><p class="eyebrow">Interactive study &nbsp; / &nbsp; Water</p>
 <h2 id="flow-title">From river to tap and back.</h2>
-<p>Follow one possible route through six places. Find the point where clean water enters a building, then see what has to happen before it can return to a river.</p>
-<button hidden class="open-study" data-study="water">Explore the water system</button>
+<p>Start at a river intake, cross a drinking water plant and follow used water back to treatment. Take the solids route to see how a second stream can yield energy.</p>
+<button hidden class="open-study" data-study="water">Explore the district</button>
+<button hidden class="open-study" data-study="supply">Drinking water works</button>
+<button hidden class="open-study" data-study="waste">Wastewater works</button>
 <button hidden class="open-study" data-study="power">Test a power outage</button> <button hidden class="open-study" data-study="H2O">Inspect a water molecule</button></div>
 <figure><img width="900" height="520" loading="lazy" src="../assets/portfolio/alexrenew-field.webp" alt="An athletic field built above wastewater storage"><figcaption>A real example of shared space · <a href="../portfolio/alexrenew/">AlexRenew, Limerick Field →</a></figcaption></figure></section>
 <section class="guided" aria-labelledby="guided-title"><p class="eyebrow">BEGIN WITH A QUESTION</p><h2 id="guided-title">One world. Three ways to begin.</h2><p class="section-lead">Choose a journey or explore freely. The observation environment keeps your geographic context.</p><div class="journey-grid"><a class="journey" href="#earth" data-start="earth"><img src="../assets/earth-horizon-20261030.webp" alt="" loading="lazy"><div><span class="eyebrow">01 / EARTH</span><h3>What covers our planet?</h3><p>Follow ocean geography from a number to a source-backed visualization.</p><span class="journey-action">Explore Earth →</span></div></a><a class="journey" href="#people" data-start="people"><img src="../assets/people-cinematic.webp" alt="" loading="lazy"><div><span class="eyebrow">02 / PEOPLE</span><h3>How has humanity changed?</h3><p>Explore population through time and distinguish totals from settlement patterns.</p><span class="journey-action">Explore People →</span></div></a><a class="journey" href="#materials" data-start="materials"><img src="../assets/materials-cinematic.webp" alt="" loading="lazy"><div><span class="eyebrow">03 / MATTER</span><h3>What makes a working system?</h3><p>Follow elements into materials, components and infrastructure.</p><span class="journey-action">Explore Matter →</span></div></a></div><p class="image-note">Illustrative imagery from the existing Archo public visual library.</p></section><section id="perspectives" aria-labelledby="perspective-title"><p class="eyebrow">ONE WORLD / MANY PERSPECTIVES</p><h2 id="perspective-title">Earth at a Glance.</h2><p class="deck-intro">Choose a global reference or switch perspectives. The globe keeps your position as you explore.</p><nav class="lenses" aria-label="Exploration perspectives" id="lenses">
@@ -24,6 +26,9 @@
 <div id="place-tools" hidden><button id="locate">Identify globe center</button>
 <p id="location-result" role="status"></p><label for="place">Country or area</label><select id="place"></select>
 <label for="epoch">Map year</label><select id="epoch"><option>2000</option><option>2010</option><option selected>2023</option></select><div id="series"></div><p id="place-value" aria-live="polite"></p></div>
+<button class="open-study" id="resume-works" hidden>Resume plant study</button>
+<button class="open-study" data-study="waste" hidden>Enter wastewater works →</button>
+<button class="open-study" data-study="supply" hidden>Trace drinking water →</button>
 <button class="open-study" data-study="rain" hidden>Trace rain to the river →</button><button class="open-study" data-study="use" hidden>Follow water to a city →</button></aside>
 <div class="view-tools" id="layers" hidden>
 <button id="bare">Surface</button><button id="seas">Ocean</button><button id="totals">Population</button>
@@ -47,7 +52,7 @@
 <a href="../publications/#flow">Compare steady flow in Publications →</a>
 <a href="../magazine/issue-01/the-water-story-starts-outside-the-fence/">Read the water investigation →</a>
 <a href="../archotank/#applications">Study potential ArchoTank applications →</a></div></div><div class="institution-grid"><div><figure><img loading="lazy" src="../assets/actual-map-20261017.png" alt=""><figcaption>Geographic application · October 2026</figcaption></figure><h3>Archo Intelligence</h3><p>Inspect a population estimate, trace a material or explore a water system. Check the source and date before drawing conclusions. This educational preview has no live operating data.</p><a href="../intelligence/">Archo Intelligence →</a></div><div><figure><img loading="lazy" src="../assets/portfolio/alexrenew-field.webp" alt=""><figcaption>Limerick Field above wastewater storage · AlexRenew</figcaption></figure><h3>Engineering practice</h3><p>See how an athletic field and wastewater storage share a site at AlexRenew. The portfolio describes the founder’s role. ArchoTank is a separate technology under development.</p><a href="../technology/">Technology →</a><a href="../archotank/">ArchoTank →</a><a href="../portfolio/alexrenew/">AlexRenew project and founder’s role →</a></div><div><figure><img loading="lazy" src="../assets/tank-finished-straight-ladder-v3.webp" alt=""><figcaption>ArchoTank · development concept illustration</figcaption></figure><h3>Work with ArchoSystem</h3><p>Bring a research question, a design constraint or a potential collaboration. Describe the system, who uses it and what you need to decide.</p><a href="../company/">About ArchoSystem →</a><a href="../contact/">Contact &amp; collaboration →</a></div></div><p class="image-note">Source organizations are credited for their published information; no endorsement or partnership is implied.</p><p class="section-return"><a href="#earth" data-resume>Return to Earth exploration →</a></p></section></main>
-<footer><a href="../">Current website</a><a href="../company/">Company</a><a href="../portfolio/">Portfolio</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy</a><a href="../accessibility/">Accessibility</a><span>BUILD 04 · Development preview · Not a production release</span></footer><dialog id="finder" aria-labelledby="search-title">
+<footer><a href="../">Current website</a><a href="../company/">Company</a><a href="../portfolio/">Portfolio</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy</a><a href="../accessibility/">Accessibility</a><span>BUILD 05 · Development preview · Not a production release</span></footer><dialog id="finder" aria-labelledby="search-title">
 <button id="dismiss">Close ×</button>
 <h2 id="search-title">Explore Archo</h2>
 <label for="term">Search elements, systems and destinations</label>
@@ -58,11 +63,15 @@
 <div class="study-top"><div id="study-nav"></div><button id="leave">Close ×</button></div>
 <div class="study-grid">
 <div class="scene">
+<div id="works-nav" hidden>
+<nav aria-label="Plant studies"><button id="district-back">District</button><button data-site="waste">Wastewater</button><button data-site="supply">Drinking water</button><button data-site="casting">Pipe</button></nav>
+<p id="works-caption"></p>
+</div>
 <div class="scene-tabs" role="group" aria-label="Study"><button data-mode="water">Water system</button><button data-mode="H2O">H₂O</button><button data-mode="Fe">Fe</button><button data-mode="Si">Si</button><button data-mode="Ca">Ca</button><button data-mode="Cu">Cu</button></div>
 <div id="rain-tools" hidden role="group" aria-label="Storm study">
 <button id="catchment-view">District</button><button id="section-view">Inside the pavement</button></div>
 <div id="equipment" hidden role="group" aria-label="Power system components"></div>
-<div class="viewport"><canvas id="model" tabindex="0" aria-label="Rotatable model" aria-describedby="model-help"></canvas><div id="rain-pins" hidden></div><div id="pins"></div><div id="grid-pins" hidden></div></div>
+<div class="viewport"><canvas id="model" tabindex="0" aria-label="Rotatable model" aria-describedby="model-help"></canvas><div id="works-pins" hidden></div><div id="rain-pins" hidden></div><div id="pins"></div><div id="grid-pins" hidden></div></div>
 <p id="unavailable" hidden>3D rendering is unavailable. Follow the numbered stages or read the model description below.</p>
 <div class="model-tools"><button id="left" aria-label="Rotate left">↶</button><button id="right" aria-label="Rotate right">↷</button><button id="closer" aria-label="Zoom in on model">+</button><button id="farther" aria-label="Zoom out of model">−</button><button id="home-view">Fit</button><button id="animate">Play flow</button><button id="part">Component</button><button id="frame" aria-pressed="true">Cell edges</button></div>
 <div id="rain-time" hidden>
@@ -74,7 +83,23 @@
 <div class="notes">
 <p class="eyebrow" id="study-type"></p><h2 id="study-title" tabindex="-1" aria-live="polite"></h2>
 <nav id="stages" aria-label="Water system stages"></nav>
-<p id="concept"></p><p id="prompt"></p>
+<p id="concept"></p><div id="district-doors" hidden><button id="waste-door">Wastewater works ↗</button><button id="supply-door">Drinking water ↗</button></div>
+<div id="works-notes" hidden>
+<nav id="works-stops" aria-label="Explore process stages"></nav>
+<section id="works-trial" hidden>
+<div><span id="result-name"></span><output id="works-result" for="daily parameter"></output></div>
+<label id="daily-line">Daily flow <output id="flow-value"></output><input id="daily" type="range" min="250" max="5000" step="250"></label>
+<label><span id="parameter-name"></span><output id="parameter-value"></output><input id="parameter" type="range"></label>
+<p id="equation"></p>
+<div id="energy-pair" hidden>
+<div><span>Blowers</span><meter id="air-bar" aria-label="Aeration electricity"></meter><b id="air-total"></b></div>
+<div><span>Generator</span><meter id="gas-bar" aria-label="Gross electricity"></meter><b id="gas-total"></b></div>
+<small>kWh/day · Other plant loads and generator losses beyond the assumed efficiency are excluded.</small>
+</div>
+</section>
+<details id="works-evidence"><summary>Evidence and assumptions</summary><p id="inspection"></p><div id="works-source"></div></details>
+</div>
+<p id="prompt"></p>
 <section id="rain-panel" hidden>
 <div id="rain-stops" role="group" aria-label="Inspect a feature"></div>
 <p id="feature-text"></p>
@@ -117,7 +142,7 @@
 <details><summary>How the balance works</summary><p>At hour zero a power loss stops a 60 m³/h pump. The tank holds 100 of 200 m³. Demand stays at 40 m³/h. During the amber interval, only backup pumping can refill the tank. At full capacity the pump throttles back. At empty, incoming water goes directly to users.</p><p>Without backup, 100 ÷ 40 gives 2.5 hours of supply. Compare 20 m³/h backup. The net draw is then 20 m³/h, so storage lasts five hours. Earlier shortfalls are never counted as later deliveries.</p></details>
 </div>
 <p id="study-geography" hidden></p>
-<div class="study-actions"><button id="return-context" hidden></button><button id="forward"></button><button id="crystal-link"></button><button id="element-link"></button><button id="realm-link"></button><button id="map-link">Population geography</button></div>
+<div class="study-actions"><button id="return-context" hidden></button><button id="forward"></button><button id="works-branch" hidden></button><button id="works-context" hidden></button><button id="works-route" hidden></button><button id="crystal-link"></button><button id="element-link"></button><button id="realm-link"></button><button id="map-link">Population geography</button></div>
 <p id="case"></p><small id="model-limit"></small>
 <details><summary>Further reading and limits</summary><div id="study-links"></div></details>
 </div></div></dialog>

@@ -64,17 +64,17 @@ export function geometry() {
       at(i+1,j); at(i+1,j+1); at(i,j+1);
     }
   }
-  function ring(y,inner,outer,height,hex) {
+  function ring(y,inner,outer,height,hex,x=0,z=0) {
     const tint=color(hex), steps=64;
-    const at=(a,r,h)=>[Math.cos(a)*r,y+h,Math.sin(a)*r];
+    const at=(a,r,h)=>[x+Math.cos(a)*r,y+h,z+Math.sin(a)*r];
     for(let i=0;i<steps;i++) {
       const a=tau*i/steps,b=tau*(i+1)/steps;
       for(const sign of [-1,1]) {
         const h=sign*height/2,r=sign>0?outer:inner;
         quad(at(a,inner,h),at(b,inner,h),at(b,outer,h),at(a,outer,h),[0,sign,0],tint);
-        quad(at(a,r,h),at(b,r,h),at(b,r,-h),at(a,r,-h),at((a+b)/2,sign,-y),tint);
+        quad(at(a,r,h),at(b,r,h),at(b,r,-h),at(a,r,-h),[sign*Math.cos((a+b)/2),0,sign*Math.sin((a+b)/2)],tint);
       }
     }
   }
-  return {box,tube,sphere,ring,group:id => group=id,finish:() => buffer.slice(0,cursor)};
+  return {vertex,box,tube,sphere,ring,group:id => group=id,finish:() => buffer.slice(0,cursor)};
 }

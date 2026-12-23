@@ -4,11 +4,11 @@ import {equipment,experiment} from './supply.js';
 import {lessons} from './lessons.js';
 const q = id => document.getElementById(id);
 const study=q('study'), canvas=q('model');
-let rain;
+let rain,works;
 let part=false, gridModel, gridIndex=0, lastMatter='Cu', lastPart=false, originScene='water';
 let waterIndex=0, linked=false, timer=0, flowRate=1;
 const snapshots=new Map();
-const layer=()=>['power','rain','water'].includes(mode)?mode:'matter';
+const layer=()=>['works','power','rain','water'].includes(mode)?mode:'matter';
 const sceneKey=()=>mode+(part?'-part':'');
 function remember() {
   if (!mode) return;
@@ -60,7 +60,7 @@ function unavailable() {
   run(false);
   canvas.hidden=true;
   q('pins').hidden=true;
-  q('grid-pins').hidden=q('rain-pins').hidden=true;
+  q('works-pins').hidden=q('grid-pins').hidden=q('rain-pins').hidden=true;
   q('unavailable').hidden=false;
   document.querySelector('.model-tools').hidden=true;
   q('model-help').hidden=true;
@@ -146,32 +146,35 @@ function link(label,href) {
   a.textContent=label;a.href=href;
   return a;
 }
-function show(next,i=0,asPart=false,overview=false,restore=false) {
+function show(next,i=0,asPart=false,overview=false,restore=false,facility) {
   if(study.dataset.active==='yes')remember();
   if(mode==='rain')rain.leave();
+  if(mode==='works')works.leave();
   study.dataset.active='yes';
   part=asPart;
   mode=next;
   run(false);
-  const storm=mode==='rain', water=mode==='water', h2o=mode==='H2O', power=mode==='power';
+  const plant=mode==='works', storm=mode==='rain', water=mode==='water', h2o=mode==='H2O', power=mode==='power';
   const previous=restore?snapshots.get(sceneKey()):null;
-  highlight(layer());
+  highlight(plant?'water':layer());
+  q('district-doors').hidden=!water;
   study.dataset.view=layer();
   engine?.feed(1);
-  q('return-context').hidden=water||storm;
+  q('return-context').hidden=plant||water||storm;
+  const toWorks=originScene==='works';
   const toRain=originScene==='rain';
-  q('return-context').textContent=toRain?'Back to rain':power?'Return to water':originScene==='power'?'Back to power':'Back to water';
-  q('return-context').onclick=()=>switchScene(power&&!toRain?'water':originScene);
+  q('return-context').textContent=toWorks?'Back to works':toRain?'Back to rain':power?'Return to water':originScene==='power'?'Back to power':'Back to water';
+  q('return-context').onclick=()=>switchScene(power&&!toRain&&!toWorks?'water':originScene);
   for (const id of ['equipment','grid-readout','outage'])q(id).hidden=!power;
   q('grid-pins').hidden=!power||failed;
-  document.querySelector('.scene-tabs').hidden=power||storm;
-  q('prompt').hidden=power||storm;
+  document.querySelector('.scene-tabs').hidden=plant||power||storm;
+  q('prompt').hidden=plant||power||storm;
   for(const button of all('[data-mode]')) button.setAttribute('aria-pressed',button.dataset.mode===mode);
   for(const id of ['stages','animate','realm-link','map-link','crystal-link','case'])q(id).hidden=!water;
   q('linked').hidden=q('balance').hidden=q('study-geography').hidden=true;
   if(power)for(const id of ['animate','realm-link','map-link','crystal-link','case'])q(id).hidden=false;
-  q('frame').hidden=storm||water||power||h2o||part;
-  q('part').hidden=storm||power||water||h2o;
+  q('frame').hidden=plant||storm||water||power||h2o||part;
+  q('part').hidden=plant||storm||power||water||h2o;
   q('part').textContent=part?'Crystal':'Component';
   q('pins').hidden=!water||failed;
   engine?.markers([]);
@@ -179,7 +182,9 @@ function show(next,i=0,asPart=false,overview=false,restore=false) {
   q('element-link').disabled=q('element-select').disabled;
   q('forward').disabled=h2o && q('element-select').disabled;
   q('realm-link').disabled=q('map-link').disabled=document.querySelector('[data-metric=ocean]').disabled;
-  if (storm) {
+  if (plant) {
+    works.open(facility,!!facility);
+  } else if (storm) {
     rain.enter();
   } else if (power) {
     if(!failed) {
@@ -231,7 +236,7 @@ function show(next,i=0,asPart=false,overview=false,restore=false) {
     if(!failed && part)engine.load(models.component(mode),[2.12,2.04,-.58,mode==='Ca'?.79:.34]);
     else if(!failed)engine.load(h2o?models.molecule():models.crystal(mode,frame),h2o?[1.99,1.42,.22,.15]:[2.13,2.04,.61,.36]);
   }
-  if(previous&&!failed) {
+  if(previous&&!failed&&!plant) {
     engine.resume(previous.pose);
     if(water)run(previous.playing&&!motion.matches);
   }
@@ -255,11 +260,16 @@ async function launch(button,scene) {
     },{once:true});
   }
   try {
-    const [library,graphics,grid,storm]=await Promise.all([import('./models.js'),import('./renderer.js').catch(()=>null),import('./grid.js'),import('./rain.js')]);
+    const [library,graphics,grid,storm,plant]=await Promise.all([import('./models.js'),import('./renderer.js').catch(()=>null),import('./grid.js'),import('./rain.js'),import('./works.js')]);
     rain??=storm.rainStudy({
       getEngine:()=>failed?null:engine,openMaterial:symbol=>show(symbol),
       openPower:()=>switchScene('power'), setElement:elementLink, stop:()=>run(false),
       inspectRealm:()=>exitTo(()=>document.querySelector('[data-deck-realm="6"]').click())
+    });
+    works??=plant.facilities({
+      engine:()=>failed?null:engine,material:symbol=>show(symbol),element:elementLink,
+      district:i=>show('water',i),power:()=>switchScene('power'),link,run,
+      realm:i=>exitTo(()=>document.querySelector('[data-deck-realm="'+i+'"]').click())
     });
     gridModel=grid;
     models=library;
@@ -270,6 +280,8 @@ async function launch(button,scene) {
     }
     if (!study.open)return;
     if(scene)switchScene(scene);
+    else if(key==='waste'||key==='supply')enterWorks(key);
+    else if(key==='realm'&&['Wastewater','Drinking Water'].includes(realm))enterWorks(realm==='Wastewater'?'waste':'supply');
     else if(key==='rain'||(key==='realm'&&realm==='Stormwater'))switchScene('rain');
     else if(key==='matter')switchScene('matter');
     else if(key==='power'||(key==='realm'&&realm==='Energy'))switchScene('power');
@@ -318,7 +330,11 @@ q('frame').onclick=()=>{
   q('frame').setAttribute('aria-pressed',frame);
   show(mode);
 };
-q('home-view').onclick=()=>{engine.reset();engine.focus(mode==='rain'?rain.selection():mode==='power'?gridIndex+1:mode==='water'?index+1:0,[0,0,0,1])};
+function enterWorks(name){show('works',0,false,true,false,name)}
+q('resume-works').onclick=()=>launch(q('resume-works'),'works');
+q('waste-door').onclick=()=>enterWorks('waste');
+q('supply-door').onclick=()=>enterWorks('supply');
+q('home-view').onclick=()=>{if(mode==='works')return works.fit();engine.reset();engine.focus(mode==='rain'?rain.selection():mode==='power'?gridIndex+1:mode==='water'?index+1:0,[0,0,0,1])};
 q('left').onclick=()=>engine.adjust(-.28,0);
 q('right').onclick=()=>engine.adjust(.28,0);
 q('closer').onclick=()=>engine.adjust(0,0,1.2);

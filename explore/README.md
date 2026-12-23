@@ -168,3 +168,45 @@ The scenario uses illustrative values independent of country and year.
 The browser suite checks all 73,593 selectable storm states for conservation,
 pump limits and storage bounds. It exercises the realm entry, comparison,
 material and power round trips and the WebGL fallback.
+
+## Build 05 · Water works
+
+Enter either plant from Earth, the water district, fieldwork, search or its
+infrastructure realm. Numbered markers and named controls share one selection.
+The recovery route branches at settling and clarification. Use the plant tabs
+to inspect a different process or the pipe assembly. Return from Matter or
+Power to restore the study. Earth offers a resume action within the session.
+
+The two hypothetical plants have independent daily flows. Within each plant
+the same flow drives several simplified calculations. Daily wastewater flow
+is treated as effluent flow for the load example. Energy comparisons use
+illustrative fuel input independent of flow, and exclude other plant loads.
+The drinking water contact basin assumes its full volume is available.
+A steady residence time cannot establish disinfection. Pump energy uses
+constant head and efficiency. Storage links to the independent district
+experiment. The tank geometry represents generic covered storage. ArchoTank
+is a development concept, with no product performance inferred here.
+
+The pipe section illustrates feedstock, kiln, reinforcing cage and casting
+at different scales. The calcination balance uses rounded molar masses for
+pure carbonate. It excludes fuel and downstream cement production. The
+element lattice is a separate reference from its compounds.
+
+### Spatial studies and rendering
+
+The local workshop in studio/works-model.js emits meshes in the shared
+interleaved format. Coordinates are illustrative and Y is up. A plan pairs
+each station with a marker and a chapter in works-data.js. Use groupCode
+for station and surface finish. Static directional shadows are regenerated
+on mesh changes. During fixed-camera playback a depth-tested pair of textures
+stores visible colour and animation phase. Camera changes invalidate both.
+Moving geometry would require a separate dynamic pass. Reduced motion skips
+camera interpolation. The same named steps and calculations work without 3D.
+
+Three.js (MIT) and Babylon.js core (Apache-2.0) were considered for model
+import, lighting and animation. No third-party model, library or remote
+runtime dependency was added. For this procedural scene, the shared WebGL 2
+buffer and local shaders preserve existing camera and accessibility controls.
+The browser suite checks 2,132 plant calculation cases, finite mesh coordinates,
+cached playback, navigation and accessible fallbacks. It does not validate
+a physical plant or operational performance.

@@ -1,0 +1,49 @@
+#study[data-works] {background:#07121b}
+#study[data-works] .scene {padding:1rem 0;background:radial-gradient(ellipse at 44% 44%,#294c5a 0,#102734 46%,#07121b 76%)}
+#study[data-works] .notes {padding:clamp(1.15rem,2.2vw,3rem);border-color:#28404d}
+#study[data-works] .notes h2 {font-size:clamp(1.92rem,3vw,3.65rem);letter-spacing:-.035em;text-wrap:balance;margin:.44em 0}
+#study[data-works] #concept {color:#c4d9e1;font-size:1rem;line-height:1.62}
+#study[data-works] #model {height:clamp(300px,62dvh,825px)}
+#study #works-pins button {position:absolute;border-radius:100%;width:30px;min-width:30px;height:30px;min-height:30px;transform:translate(-50%,-50%);padding:0;border:1px solid #ffdfa9;box-shadow:0 0 0 5px #07142044,0 3px 12px #0008;background:#062030e8}
+#study #works-pins button[aria-pressed=true],#study #works-pins button:hover {background:#ffdfa9;color:#081520}
+#works-nav nav,#district-doors {display:flex;gap:.38rem;justify-content:center;flex-wrap:wrap}
+#study #district-doors {justify-content:start}
+#study #district-doors button,#study #works-nav button {color:#98ebe4;background:transparent;border:1px solid #44636e}
+#study #works-nav [aria-pressed=true]{color:#f6d49d;border-color:#e7c189;background:#1c303c}
+#works-caption {text-transform:uppercase;letter-spacing:.24em;color:#b2d0d9;text-align:center;font-size:.76rem;margin:1rem 0 0}
+#works-stops {display:grid;grid-template-columns:1fr 1fr;counter-reset:steps;margin:1.15rem 0}
+#study #works-stops button {text-align:left;counter-increment:steps;background:none;border:0;border-top:1px solid #294050;border-radius:0;padding:.52rem .32rem;font-size:.9rem}
+#works-stops button:before {content:'0' counter(steps);color:#87b3c0;margin-right:.56rem;font-size:.78rem}
+#study #works-stops button:is([aria-pressed=true],:hover){color:#ffdfae;background:linear-gradient(90deg,#20384a,transparent);border-color:#f6c787}
+#works-trial {border-left:2px solid #64d5ce;padding:.2rem .9rem;background:linear-gradient(90deg,#102937,transparent)}
+#works-trial>div {color:#b2d3df;font-size:.87rem}
+#works-result {font-size:1.65rem;display:block;color:#92ede3}
+#works-trial label {display:block;margin:.6rem 0;font-size:.89rem}
+#works-trial label output {float:right;color:#ffdfae}
+#works-trial input {display:block;width:100%;height:26px;accent-color:#85e6da}
+#works-evidence,#equation {font-size:.91rem;color:#b7ced8}
+#study[data-works] .study-actions {margin:.98rem 0}
+#study[data-works] .study-actions button {font-size:.86rem;padding:.4rem .65rem}
+#study[data-works] .model-tools button {background:#102331;border:1px solid #365562;border-radius:40px}
+#study[data-works] #animate {color:#97eee2}
+#instrument button[data-study] {display:block;width:100%;margin:.34rem 0;text-align:left;color:#b3ede5;background:linear-gradient(90deg,#112c3a,#0a1926);border:0;border-left:2px solid #5bafa9}
+#orbit #globe-frame {background:radial-gradient(ellipse at 49% 47%,#164169 0,#0a233b 32%,transparent 68%)}
+@media(max-width:959px){
+ #study[data-works] #model {height:clamp(200px,70vw,47dvh)}
+ #study[data-works] .scene {padding:.6rem 0}
+ #study #works-nav button {font-size:clamp(.77rem,2.8vw,.9rem);padding:.32rem .42rem}
+ #study #works-pins button {width:25px;min-width:25px;height:25px;min-height:25px}
+ #works-nav nav {gap:.2rem}
+ #study[data-works] #model-help {padding:0 .85rem}
+ #study #works-stops button {font-size:.82rem;padding-inline:.1rem}
+}
+@media(max-height:700px){#study[data-works] .scene {position:static}}
+#energy-pair {padding:.5rem 0;border-top:1px solid #30505d}
+#energy-pair>div {display:grid;grid-template-columns:5rem 1fr 3.5rem;align-items:center;gap:.3rem}
+#energy-pair b {text-align:right;font-weight:500}
+#energy-pair meter {width:100%;height:1rem}
+#energy-pair meter::-webkit-meter-bar {background:#243c4d;border:0}
+#energy-pair meter::-webkit-meter-optimum-value {background:#72dbce}
+#energy-pair #air-bar::-webkit-meter-optimum-value {background:#e7bc79}
+#energy-pair small {font-size:.77rem}
+#instrument #resume-works {color:#ffe2ad;border-color:#f6c584}

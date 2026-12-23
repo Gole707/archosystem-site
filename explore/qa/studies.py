@@ -111,6 +111,11 @@ def fallback_model(page, origin):
     expect(page.locator("#spilled")).to_have_text("0 m³")
     page.click("#section-view")
     expect(page.locator("#feature-text")).to_contain_text("Calcium")
+    page.click("#study-nav [data-scale-view=water]")
+    page.click("#waste-door")
+    page.click('#works-stops [data-stop="4"]')
+    expect(page.locator('#works-result')).to_have_text('10 kg/day')
+    expect(page.locator('#works-pins')).to_be_hidden()
 
 
 def motion_and_keyboard(page, origin):
