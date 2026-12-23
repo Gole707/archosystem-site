@@ -15,15 +15,24 @@
     "truthful institutional presentation"
   ],
   "gates": {
-    "Q01": "candidate; screenshot review pending",
+    "Q01": "baseline screenshot review recorded; corrected candidate awaits viewport review and owner judgment",
     "Q02": "existing evidence boundaries retained; independent review open",
-    "Q03": "guided journeys implemented; browser run pending",
+    "Q03": "baseline passed; navigation/loading fixes and targeted qualification added",
     "Q04": "original editorial copy; owner review open",
     "Q05": "responsive hierarchy; physical-device/accessibility review open",
     "Q06": "local assets only; measured performance review open",
     "Q07": "research and operational readiness distinguished; claims review open",
-    "Q08": "existing routes/state retained; regressions pending",
+    "Q08": "shared owner preserved; section continuity fixes await candidate qualification",
     "Q09": "no release authorization"
   },
-  "production_authorized": false
+  "production_authorized": false,
+  "qa09": {
+    "run": 51206063768,
+    "conclusion": "success",
+    "commit": "daf8078e2d07dbded280f7f9818a0bdf98c55eea",
+    "artifact_id": 17609662612,
+    "artifact_sha256": "f56fe9e53ee1dc34de9a5748abf8ffe4527f096ad791ed5ffe83ef082813cbb7",
+    "scope": "12 automated groups passed;29 full-page screenshots have repeated content after8192px and cannot evidence those portions"
+  },
+  "reference_review": "W3-Q01-reference-review.md"
 }

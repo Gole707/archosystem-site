@@ -118,7 +118,7 @@
     "population": {
       "title": "World population",
       "description": "Selected annual world population references as of 1 July. Values through 2023 are estimates; 2026 is a medium-variant projection.",
-      "boundary": "Global scope only. UN DESA World Population Prospects 2024, GEN/01/REV1; converted from thousands to people. Existing source checked 30 October 2026. No regional layer is admitted.",
+      "boundary": "This global series uses UN DESA World Population Prospects 2024, GEN/01/REV1; values converted from thousands to people. Source checked 30 October 2026. The map uses a separate World Bank country-total dataset and year selector; these are different references, not interchangeable measurements.",
       "url": "https://population.un.org/wpp/",
       "label": "UN DESA · World Population Prospects 2024"
     },

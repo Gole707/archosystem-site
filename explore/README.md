@@ -50,3 +50,9 @@ Four selected element journeys: Fe, Si, Ca from the existing public intelligence
 
 ## R03E unified experience candidate
 Existing artwork, cinematic arrival, three question-led entry journeys, shared exploration workspace and connected reading/institutional sections. No extra renderer or data owner, no new public claims about operational readiness. Existing controls remain intact. Guided transitions and institutional link presence added to QA. This is an author design candidate; visual, editorial, accessibility, performance, rights/security and owner acceptance remain open under ARCHO-Q01.
+
+## W3-Q01 — Public Experience Reference Review
+
+The [review record](quality/W3-Q01-reference-review.md) evaluates W3-R03E against ARCHO-Q01 and records the reference framework, observed defects, corrections and remaining gates. The arrival and visual identity are retained. This correction candidate preserves perspective through Read/About and browser history, makes guided entry survive delayed reference data, adds return routes and a single keyboard entry into the element table, simplifies the mobile working path and corrects public evidence language.
+
+The baseline QA09 archive passed 12 automated groups, but 29 full-page images repeated opening pixels after 8,192px. Browser qualification now captures named viewport states and retains a context/hash manifest. Candidate verification and owner visual acceptance remain separate. No production deployment, merge, additional material-data scope or private imports are authorized.
