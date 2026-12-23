@@ -1,0 +1,87 @@
+body:has(#day-world[open]){overflow:hidden}
+#day-world{box-sizing:border-box;width:100%;height:100dvh;max-width:none;max-height:none;padding:0;border:none;color:#e9f4fa;background:radial-gradient(ellipse at 29% 40%,#102840 0%,#050e1b 43%,#040a12 75%);overscroll-behavior:contain;font:400 1rem/1.48 system-ui}
+#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#day-world header,.day-locations,#day-numbers,#day-season-label,#day-actions,#day-sites,#set-site,.day-ticks,.yield-row{display:flex;align-items:center;justify-content:space-between;gap:.55rem}
+#day-world header{position:sticky;top:0;z-index:3;padding:.75rem 4vw;background:#050d19ed;border-bottom:1px solid #9abbd326;color:#9fb9cd}
+#day-world header strong,.day-kicker{font-size:.77rem;text-transform:uppercase;letter-spacing:.21em;color:#f8d49c}
+#day-world header span{margin-right:auto;padding-left:1.5rem}
+#day-world :is(button,select,input[type=number]){font:inherit;font-size:.89rem;color:#dceefa;min-height:44px;border:1px solid #789bb763;border-radius:.4rem;background:#0d1d2c;padding:.45rem .85rem}
+#day-world button:hover,#day-world button[aria-pressed=true]{border-color:#94dce9;background:#173349}
+.day-layout{display:grid;position:relative;grid-template-columns:minmax(0,1fr) clamp(390px,34vw,590px);max-width:1900px;margin:auto}
+#day-stage{position:sticky;top:70px;align-self:start;display:grid;justify-items:center;align-content:center;min-height:calc(100dvh - 70px)}
+#day-sphere{position:relative;width:min(100%,calc(100dvh - 208px));aspect-ratio:1}
+#sun-earth{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#sun-earth:active{cursor:grabbing}
+#day-target{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:23px;height:23px;border-radius:50%;border:1px solid #fff4c5;background:radial-gradient(circle,#ffdf90 0 21%,#11284496 24% 42%,transparent 45%);box-shadow:0 0 0 5px #ebc27338,0 0 17px #071426;pointer-events:none}
+#day-tools{width:min(86%,620px);font-size:.92rem;color:#c1d7e7;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:.35rem .65rem;padding-bottom:.8rem}
+#day-tools label{text-align:right}
+#day-tools output{color:#ffdc99;font-size:1.25rem;font-variant-numeric:tabular-nums}
+#day-hour,.day-ticks{grid-column:1/-1;width:100%}
+#day-hour{accent-color:#f5cd85;height:28px;margin:0}
+.day-ticks{font-size:.76rem;color:#99b5ca}
+#day-inspector{padding:clamp(1.4rem,2.5vw,3rem);background:linear-gradient(110deg,#0d1b2baf,#040c16f2);border-left:1px solid #95c3e229;min-height:calc(100dvh - 70px)}
+#day-world p{margin:.6rem 0}
+#day-world h2{font-size:clamp(2rem,3.2vw,3.8rem);line-height:1.08;margin:.35em 0;font-weight:430;letter-spacing:-.045em}
+#day-world h3{font-size:1.2rem;color:white;margin:0;font-weight:500;line-height:1.3}
+#day-help,#day-summary,#day-method p,#day-numbers,.day-locations span{color:#afc6d6;font-size:.89rem}
+#day-sites,#day-actions{flex-wrap:wrap;justify-content:start;margin:1rem 0;gap:.33rem}
+#day-world #day-sites button{font-size:.83rem;padding:.35rem .55rem}
+#day-world summary{cursor:pointer;color:#f6d9a6;padding:.5rem 0;font-size:.93rem}
+#day-location summary{padding-top:0}
+#day-season-label{margin-top:.45rem}
+#day-numbers{border-block:1px solid #91bdd534;padding:1rem 0;margin:1rem 0;flex-wrap:wrap}
+#day-numbers b{display:block;color:#eefaff;font-size:clamp(1.2rem,1.7vw,1.85rem);font-weight:420;font-variant-numeric:tabular-nums}
+#day-world #day-transfer{background:#f2d29b;color:#142130;font-size:1rem;font-weight:550;width:100%;margin:.55rem 0;padding:.84rem}
+#day-world #day-transfer:hover{background:#fff0c7}
+#day-world #day-pin{flex-shrink:0;color:#92e4dc}
+#day-active,#day-saved{color:#95e8df;margin:.85rem 0;font-size:.88rem}
+#day-saved{color:#ffcd82}
+#day-world svg{display:block;width:100%;height:34px;margin-top:.38rem}
+.yield-row :last-child{white-space:nowrap}
+#set-site input{width:100%;display:block}
+#set-site{align-items:end;font-size:.85rem}
+#study #pv-start{display:inline-block;width:auto;height:44px;font:inherit;color-scheme:dark;padding:.3rem;background:#182e43;color:white;border:1px solid #507080}
+#study #day-back{color:#f8d49c;margin-left:auto;margin-right:.45rem}
+#day-fallback{position:absolute;top:34%;padding:1rem;text-align:center}
+@media(max-width:900px){
+ .day-layout{display:block}
+ #day-stage{position:relative;top:0;min-height:0}
+ #day-sphere{width:min(97vw,66dvh)}
+ #day-world header{padding:.42rem 4vw}
+ #day-world header span{font-size:.85rem;padding:0}
+ #day-tools{width:92%;font-size:.8rem;gap:.22rem .45rem}
+ #day-inspector{padding:1rem 5vw}
+ #day-tools button,#day-world #day-close{padding:.35rem .6rem}
+ #day-tools output{font-size:1rem}
+ #day-world #day-sites button{padding:.3rem .44rem}
+ #study:has(#day-back:not([hidden])) .study-top{flex-wrap:wrap}
+ #study #day-back{margin-left:0}
+ #study:has(#day-back:not([hidden])) #study-nav{width:100%}
+}
+@media(max-height:570px) and (min-width:901px){#day-stage{position:relative;top:0}#day-sphere{width:65vh}}
+#day-status{display:none}
+#day-world #day-events{color:#ffda9c;font-size:.84rem;margin:-.32rem 0 1.2rem}
+#zenith{position:absolute;transform:translate(-50%,-50%);width:14px;height:14px;border:2px solid #fff6ce;border-radius:50%;background:#ffd470;box-shadow:0 0 0 5px #ffb23147,0 0 20px 6px #fda62cb0;pointer-events:none}
+#day-world #day-grid[aria-pressed=true]{color:#ffdd9f}
+#day-world #day-play{min-width:6rem}
+#day-world #day-tools{column-gap:.45rem}
+@media(max-width:900px){
+ #day-status{display:block;color:#f0d5a3;font-size:.85rem;padding:0 .4rem .75rem}
+ #day-world #day-play{min-width:4.8rem}
+ #day-world #day-tools{column-gap:.32rem}
+ #study:has(#day-back:not([hidden])) #study-nav>span{position:absolute;left:50%;bottom:1rem;transform:translateX(-50%);max-width:34vw}
+}
+@media(max-width:500px){.hero-actions #day-launch{grid-column:1/-1}}
+@media(max-height:480px) and (min-width:660px){
+ .day-layout{display:grid;grid-template-columns:1fr 1fr}
+ #day-stage{position:sticky;top:58px}
+ #day-sphere{width:min(48vw,55dvh)}
+ #day-status{display:none}
+ #day-tools{width:93%}
+ #day-tools button{min-height:36px;padding:.3rem}
+}
+#day-sites,#day-location,#day-method{scroll-margin-top:80px}
+#day-world #day-fallback{width:100%;box-sizing:border-box}
+#day-world #day-transfer:focus-visible{outline:3px solid #96e5ff;outline-offset:3px}
+#day-world #day-hint{font-size:.83rem;color:#ffda9c}
+#day-world #day-hint:empty{display:none}

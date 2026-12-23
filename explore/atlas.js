@@ -75,6 +75,7 @@ function destinations() {
   add('Experiment','Power outage and backup pumping',() => find('[data-study=power]').click());
   add('3D study','Water molecule H₂O',() => find('[data-study=H2O]').click());
   add('Experiment','Tank storage and flow',() => find('[data-study=storage]').click());
+  add('Earth','Daylight and solar pumping',()=>find('#day-launch').click());
   add('Earth','Historical globe',() => find('#launch-earth').click());
   for (const a of document.querySelectorAll('[data-lens],.site-head nav a')) {
     add('Destination',a.textContent,() => a.click());

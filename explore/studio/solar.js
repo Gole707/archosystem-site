@@ -1,12 +1,13 @@
+import {clock} from './daylight.js';
 import {light,profile} from './sunlight.js';
 import {station,laminate} from './array.js';
 import {supply} from './supply.js';
 
 const q=id=>document.getElementById(id);
 const num=id=>Number(q(id).value);
-const settings=()=>({latitude:num('sun-lat'),declination:num('season'),tilt:num('sun-tilt'),area:num('collector')});
+const settings=()=>({start:q('pv-start').value?q('pv-start').valueAsNumber/3600000:9,latitude:num('sun-lat'),declination:num('season'),tilt:num('sun-tilt'),area:num('collector')});
 const degrees=n=>Math.abs(n).toFixed(1)+'°'+(n<0?' S':n>0?' N':'');
-const stamp=()=>degrees(num('sun-lat'))+' · '+q('season').selectedOptions[0].text+' · '+num('collector')+' m² · '+num('sun-tilt')+'° tilt';
+const stamp=()=>q('pv-start').value+' start · '+degrees(num('sun-lat'))+' · '+q('season').selectedOptions[0].text+' · '+num('collector')+' m² · '+num('sun-tilt')+'° tilt';
 
 export function solarStudy({engine,send,silicon,element,link,stop}){
   let timer,meshKey,inside=false,depth=0,stationPose,modulePose;
@@ -80,7 +81,8 @@ export function solarStudy({engine,send,silicon,element,link,stop}){
     q('sky-place').textContent=degrees(latitude)+' · '+q('season').selectedOptions[0].text;
     q('sun-place').value=degrees(latitude);
     q('sun-degrees').value=tilt+'°';
-    q('sun-time').value=String(Math.floor(hour)).padStart(2,'0')+':'+String(hour%1*60).padStart(2,'0');
+    q('sun-time').value=hour===24?'24:00':clock(hour);
+    q('sun-hour').setAttribute('aria-valuetext',q('sun-time').value);
     q('sun-live').textContent=kw.toFixed(2)+' kW   ·   '+rate.toFixed(1)+' m³/h';
     q('solar-kw').textContent=kw.toFixed(2)+' kW';
     q('solar-flow').textContent=rate.toFixed(1)+' m³/h';
@@ -94,7 +96,11 @@ export function solarStudy({engine,send,silicon,element,link,stop}){
     q('flow-area').setAttribute('d','M0 101L'+curve.join('L')+'L360 101Z');
     cursor(hour,rate);
     const rates=profile(config),total=supply(6,6,rates);
-    q('solar-yield').textContent='09:00–15:00 · '+(rates.reduce((a,b)=>a+b,0)/4).toFixed(1)+' m³ available to pump';
+    const x=15*config.start;
+    q('pv-window').setAttribute('x',x);
+    q('pv-window').setAttribute('width',Math.min(90,360-x));
+    q('pv-wrap').setAttribute('width',Math.max(0,x-270));
+    q('solar-yield').textContent=clock(config.start)+'–'+clock(config.start+6)+(config.start+6>=24?' next day':'')+' · '+(rates.reduce((a,b)=>a+b,0)/4).toFixed(1)+' m³ available to pump';
     q('solar-result').textContent='With this backup, '+total.delivered.toFixed(1)+' of 240 m³ reach users. Without backup, storage alone supplies 100 m³.';
   }
   function cursor(hour,rate){
@@ -116,7 +122,20 @@ export function solarStudy({engine,send,silicon,element,link,stop}){
   }
   for(const id of ['sun-lat','season','sun-hour','sun-tilt','collector'])
     q(id).oninput=()=>{if(id==='sun-lat')q('solar-default').hidden=true;stop();update()};
-  q('apply-sun').onclick=()=>send(profile(settings()),stamp());
+  q('sun-hour').onkeydown=e=>{
+    const step={ArrowLeft:-.25,ArrowRight:.25,ArrowUp:.25,ArrowDown:-.25,PageUp:1,PageDown:-1}[e.key];
+    if(!step)return;
+    e.preventDefault();
+    q('sun-hour').value=num('sun-hour')+step;
+    stop();update();
+  };
+  q('pv-start').onchange=()=>{
+    if(!q('pv-start').value)q('pv-start').value='09:00';
+    stop();update();
+  };
+  q('apply-sun').onclick=()=>{
+    if(q('pv-start').reportValidity())send(profile(settings()),stamp());
+  };
   return {play,enter(fromEarth){
     if(fromEarth)inside=false;
     q('study-type').textContent='Solar energy / Water supply';

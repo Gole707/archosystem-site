@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080e16"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Archo Intelligence | Public exploration lab</title><link rel="stylesheet" href="./explore.css"><link rel="stylesheet" href="./unified.css"><script defer src="../assets/globe.js"></script><script type="module" src="./explore.js"></script><script type="module" src="./glance.js"></script><script type="module" src="./orientation.js"></script><script type="module" src="./matter.js"></script><link rel="stylesheet" href="./atlas.css"><script type="module" src="./atlas.js"></script><link rel="stylesheet" href="./studio/studio.css"><script type="module" src="./studio/studio.js"></script><link rel="icon" href="../assets/archo-logo.png"><link rel="stylesheet" href="./studio/journey.css"><link rel="stylesheet" href="./studio/rain.css"><link rel="stylesheet" href="./studio/works.css"><link rel="stylesheet" href="./studio/bridge.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080e16"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Archo Intelligence | Public exploration lab</title><link rel="stylesheet" href="./explore.css"><link rel="stylesheet" href="./unified.css"><script defer src="../assets/globe.js"></script><script type="module" src="./explore.js"></script><script type="module" src="./glance.js"></script><script type="module" src="./orientation.js"></script><script type="module" src="./matter.js"></script><link rel="stylesheet" href="./atlas.css"><script type="module" src="./atlas.js"></script><link rel="stylesheet" href="./studio/studio.css"><script type="module" src="./studio/studio.js"></script><link rel="icon" href="../assets/archo-logo.png"><link rel="stylesheet" href="./studio/journey.css"><link rel="stylesheet" href="./studio/rain.css"><link rel="stylesheet" href="./studio/works.css"><link rel="stylesheet" href="./studio/bridge.css"><link rel="stylesheet" href="./studio/day.css"></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-head"><a class="brand" href="../"><img src="../assets/archo-logo.png" alt="" width="32" height="32"> ARCHO SYSTEM</a><nav aria-label="Main navigation"><a href="#perspectives">Explore</a><a href="#realm-deck">Systems</a><a href="#connected-reading">Read</a><a href="#institution">About</a><button hidden id="find">Search</button></nav><span class="preview-label">Development preview</span></header>
 <main id="main"><section class="world" aria-labelledby="title"><img src="../assets/earth-horizon-20261030.webp" alt="" fetchpriority="high"><div class="intro"><p class="eyebrow">EARTH OBSERVATION DECK</p><h1 id="title">Welcome to Earth.</h1><p class="hero-mission">Understand Earth. Build within it.</p><p class="hero-description">Choose a place on Earth. Follow water through a district, interrupt its power supply and look inside the materials that keep it running.</p><div class="hero-actions" role="group" aria-label="Enter exploration">
 <button hidden class="action" id="launch-earth">Explore the globe</button>
+<button hidden class="open-study" id="day-launch">Daylight</button>
 <button hidden class="open-study" data-study="rain">Rain</button>
 <button hidden class="open-study" data-study="water">Water</button>
 <button hidden class="open-study" data-study="power">Power</button>
@@ -41,6 +42,7 @@
 <small>Approximate locations · Profiles simplified</small>
 </section>
 <button class="open-study" id="resume-works" hidden>Resume plant study</button>
+<button hidden class="open-study" id="day-center">Explore day and night →</button>
 <button class="open-study" id="sun-door" data-study="solar" hidden>Test solar pumping at globe center →</button>
 <button class="open-study" data-study="waste" hidden>Enter wastewater works →</button>
 <button class="open-study" data-study="supply" hidden>Trace drinking water →</button>
@@ -75,7 +77,7 @@
 <p id="count" role="status"></p><div id="matches"></div>
 </dialog>
 <dialog id="study" aria-labelledby="study-title">
-<div class="study-top"><div id="study-nav"></div><button id="leave">Close ×</button></div>
+<div class="study-top"><div id="study-nav"></div><button id="day-back" hidden>Daylight</button><button id="leave">Close ×</button></div>
 <div class="study-grid">
 <div class="scene">
 <section id="sky" hidden aria-label="Local solar time">
@@ -100,7 +102,7 @@
 <div id="sun-clock" hidden>
 <p id="sun-live"></p>
 <label for="sun-hour">Local solar time</label><output for="sun-hour" id="sun-time"></output>
-<input type="range" id="sun-hour" min="0" max="24" step=".25" value="10">
+<input type="range" id="sun-hour" min="0" max="24" step="any" value="10">
 <div><span>Midnight</span><span>Noon</span><span>Midnight</span></div>
 </div>
 <div id="truck-panel" hidden>
@@ -126,14 +128,15 @@
 <section id="solar-notes" hidden aria-label="Solar pumping experiment">
 <p id="solar-default" hidden>Globe coordinates unavailable. Starting at 35° N.</p>
 <div id="solar-meter"><span>Electricity<b id="solar-kw"></b></span><span>Pump flow<b id="solar-flow"></b></span></div>
-<svg viewBox="0 0 360 105" id="sun-plot" role="img" aria-label="Daily pump flow from zero to 60 cubic metres per hour. The shaded window spans nine to fifteen solar time.">
-<rect x="135" width="90" height="101" fill="#a67436" opacity=".24"/>
+<svg viewBox="0 0 360 105" id="sun-plot" role="img" aria-label="Daily pump flow from zero to 60 cubic metres per hour. Shading shows the outage window.">
+<rect id="pv-window" x="135" width="90" height="101" fill="#a67436" opacity=".24"/><rect id="pv-wrap" width="0" height="101" fill="#a67436" opacity=".24"/>
 <path d="M0 1H360 M0 51H360 M0 101H360" stroke="#415663" stroke-dasharray="3 4"/>
 <path id="flow-area" fill="#34b8bf" opacity=".21"/>
 <path id="flow-line" fill="none" stroke="#7be0dc" stroke-width="2"/>
 <path id="now-line" stroke="#ffda99"/><circle id="now-point" r="4" fill="#ffda99"/>
 </svg>
 <div class="ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+<label>Outage starts at <input type="time" id="pv-start" value="09:00" required></label>
 <p id="solar-yield"></p>
 <label>Season <select id="season"><option value="23.44">June solstice</option><option value="0" selected>Equinox</option><option value="-23.44">December solstice</option></select></label>
 <label>Collector area <select id="collector"><option>10</option><option>20</option><option selected>30</option><option>40</option></select> m²</label>
@@ -146,7 +149,7 @@
 <details><summary>Follow the energy from silicon to water</summary>
 <p>Light can free charge carriers in crystalline silicon. A cell junction separates them. Connected cells supply a drive that regulates motor speed. The impeller raises the water against a pressure difference.</p>
 <p>Multiplying 0.8 kW/m² by area, 20% conversion and the cosine of incidence gives electrical power while the Sun is above the horizon and in front of the panels. The array faces the equator, south at 0°. We assume 65% electrical-to-water efficiency, a 30 m head and a 60 m³/h pump limit.</p>
-<p>For each kW, flow is 3,600 × 0.65 ÷ (9.81 × 30) m³/h before the cap. The outage uses quarter-hour midpoints starting at 09:00. Without batteries, excess energy is lost. The tank starts with 100 m³ and demand is 40 m³/h.</p></details>
+<p>For each kW, flow is 3,600 × 0.65 ÷ (9.81 × 30) m³/h before the cap. The outage uses quarter-hour midpoints starting at the selected local solar time, wrapping past midnight when necessary. Without batteries, excess energy is lost. The tank starts with 100 m³ and demand is 40 m³/h.</p></details>
 </section>
 <div id="bridge-notes" hidden><p id="bridge-origin" hidden></p>
 <div id="truss-panel">
@@ -245,4 +248,43 @@
 <details><summary>Further reading and limits</summary><div id="study-links"></div></details>
 </div></div></dialog>
 <dialog id="orbit" aria-label="Expanded Earth view"><div id="earth-nav"></div>
-<button id="collapse">Close ×</button></dialog></body></html>
+<button id="collapse">Close ×</button></dialog><dialog id="day-world" aria-labelledby="day-title">
+<canvas id="stars" aria-hidden="true"></canvas>
+<header><strong>ARCHO</strong><span>Earth observatory</span><button id="day-close">Close ×</button></header>
+<div class="day-layout">
+<section id="day-stage" aria-label="Daylight on Earth">
+<div id="day-sphere">
+<canvas id="sun-earth" tabindex="0" aria-label="Earth at the selected solar time" aria-describedby="day-help"></canvas>
+<span id="zenith" hidden aria-hidden="true"></span><span id="day-target" aria-hidden="true"></span>
+<p id="day-fallback" hidden>Globe unavailable. Choose a location or enter coordinates to compare daylight.</p>
+</div>
+<div id="day-status"></div>
+<div id="day-tools"><button id="day-grid" aria-pressed="true">Grid</button><button id="day-play">Play day</button>
+<label for="day-hour">Greenwich solar time</label><output id="day-time" for="day-hour"></output>
+<input type="range" id="day-hour" min="0" max="1439" step="1" value="900">
+<div class="day-ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+</div>
+</section>
+<section id="day-inspector" aria-label="Location comparison">
+<p class="day-kicker">Sunlight &nbsp; / &nbsp; Water supply</p>
+<h2 id="day-title">Follow the daylight</h2>
+<p id="day-help">Tap Earth to move the target, drag to rotate or use the arrow keys. The gold line marks sunset and sunrise. A small sun marks solar noon directly overhead when visible.</p>
+<div id="day-sites" role="group" aria-label="Example locations"></div>
+<div class="day-locations"><h3 id="day-name"></h3><button id="day-pin">Pin to compare</button></div>
+<details id="day-location"><summary id="day-coords"></summary>
+<form id="set-site"><label>Latitude<input type="number" required min="-90" max="90" step=".1" id="day-lat"></label><label>Longitude<input type="number" required min="-180" max="180" step=".1" id="day-lon"></label><button>Go</button></form></details>
+<label id="day-season-label">Season<select id="day-season"><option value="23.44">June solstice</option><option value="0" selected>Equinox</option><option value="-23.44">December solstice</option></select></label>
+<div id="day-numbers"><span>Local solar time<b id="day-local"></b></span><span>Daylight<b id="day-length"></b></span><span>Sun altitude<b id="day-alt"></b></span></div>
+<p id="day-events"></p>
+<div class="day-locations"><h3>Six hours off grid</h3><span>Demand 240 m³</span></div>
+<div id="day-active"></div><div id="day-saved" hidden></div>
+<p id="day-hint" role="status"></p><div id="day-actions" hidden><button id="day-swap">Swap sites</button><button id="day-clear">Clear pin</button></div>
+<p id="day-summary"></p>
+<button id="day-transfer">Follow sunlight to the pumps →</button>
+<details id="day-method"><summary>Model, imagery and limits</summary>
+<p>Both sites experience the same outage instant. Every 15° east adds one solar hour. At the subsolar point the Sun is overhead. As Earth rotates, this point travels west. The grid spacing is 30°. Clocks round to the nearest minute and use apparent solar time, independent of time zones. The geometric horizon excludes refraction. At an equinox the exact poles are on the horizon all day.</p>
+<p>Both tanks start at 100 m³ and supply up to 40 m³/h. Each bar shows water delivered in one quarter hour. Panels face the equator. Only the idealized direct beam drives the pumps. Clouds and glow are illustrative. These are hypothetical stations, including at sea.</p>
+<p>NASA July 2004 surface and example cloud textures. Season changes the lighting only. Country names use generalized boundaries and may omit islands. <a href="../assets/EARTH_SOURCES.txt" target="_blank" rel="noopener">Imagery provenance</a></p>
+</details></section></div>
+</dialog>
+</body></html>

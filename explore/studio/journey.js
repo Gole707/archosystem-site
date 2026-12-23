@@ -5,7 +5,8 @@ export function navigation(visit) {
   const year=document.getElementById('country-year');
   function refresh() {
     const guide=document.getElementById('field-guide');
-    const text=!guide.hidden?document.getElementById('field-title').textContent:country.value ? country.selectedOptions[0].textContent+' · '+year.value : 'Global view';
+    const day=document.getElementById('day-world');
+    const text=day.open?document.getElementById('day-name').textContent+' · Daylight':!guide.hidden?document.getElementById('field-title').textContent:country.value ? country.selectedOptions[0].textContent+' · '+year.value : 'Global view';
     for (const {place} of bars) {
       place.textContent=text;
       place.title='Geographic context only · '+text;
@@ -30,8 +31,10 @@ export function navigation(visit) {
   }
   new MutationObserver(refresh).observe(document.getElementById('country-reading'),{childList:true});
   new MutationObserver(refresh).observe(document.getElementById('field-guide'),{attributes:true,attributeFilter:['hidden'],childList:true,subtree:true});
+  new MutationObserver(refresh).observe(document.getElementById('day-world'),{attributeFilter:['open']});
   refresh();
   return key=>{
+    refresh();
     for (const [i,{nav}] of bars.entries()) for(const b of nav.children) {
       if(b.dataset.scaleView===(i?'earth':key))b.setAttribute('aria-current','page');
       else b.removeAttribute('aria-current');

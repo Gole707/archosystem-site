@@ -1,9 +1,20 @@
+import {observatory} from './observatory.js';
+import {clock} from './daylight.js';
 import './earth.js';
 import {navigation} from './journey.js';
 import {equipment,experiment} from './supply.js';
 import {lessons} from './lessons.js';
 const q = id => document.getElementById(id);
 const study=q('study'), canvas=q('model');
+const resumeDay=observatory((site,settings,hour)=>{
+  q('season').value=settings.declination;
+  q('sun-lat').value=site.latitude;
+  q('pv-start').value=clock(hour);
+  q('sun-hour').value=hour;
+  q('solar-default').hidden=true;
+  launch(q('day-transfer'),'observatory');
+});
+q('day-back').onclick=()=>study.close();
 let rain,works,bridge,solar;
 let part=false, gridModel, gridIndex=0, lastMatter='Cu', lastPart=false, originScene='water';
 let waterIndex=0, linked=false, timer=0, flowRate=1;
@@ -17,6 +28,7 @@ function remember() {
   else originScene=mode;
 }
 function returnEarth() {
+  if(q('day-world').open){study.close();return}
   if(study.open)study.close();
   if(!q('orbit').open)q('launch-earth').click();
   q('orbit').scrollTop=0;
@@ -126,6 +138,7 @@ function step(i,overview=false) {
   } else if(!failed)engine.focus(i+1,[0,0,0,1]);
 }
 function exitTo(callback) {
+  if(q('day-world').open)q('day-world').close();
   study.close();
   if(q('orbit').open) {
     q('orbit').addEventListener('close',callback,{once:true});
@@ -262,6 +275,7 @@ async function launch(button,scene) {
   const key=button.dataset.study;
   const realm=q('realm-selection').textContent;
   const i=key==='realm'?({'Wastewater':4,'Drinking Water':1,'Energy':3}[realm]??0):entry[key]??0;
+  q('day-back').hidden=!q('day-world').open;
   study.showModal();
   study.setAttribute('aria-busy','true');
   q('study-title').textContent='Preparing the study…';
@@ -291,7 +305,7 @@ async function launch(button,scene) {
     solar??=pv.solarStudy({
       engine:()=>failed?null:engine,stop:()=>run(false),element:elementLink,link,
       silicon:()=>show('Si'),send:(rates,label)=>{
-        calculate.applySolar(rates,'Saved solar profile · 09:00 start · '+label);
+        calculate.applySolar(rates,'Saved solar profile · '+label);
         q('duration').value=q('elapsed').value=6;
         switchScene('power');
       }
@@ -304,7 +318,8 @@ async function launch(button,scene) {
       catch {unavailable()}
     }
     if (!study.open)return;
-    if(key==='solar'){
+    if(scene==='observatory')show('solar');
+    else if(key==='solar'){
       const lat=document.querySelector('#globe-frame canvas')?.dataset.earthLatitude;
       q('sun-lat').value=lat??35;
       q('solar-default').hidden=lat!==undefined;
@@ -351,7 +366,7 @@ function updateLinks() {
 }
 document.addEventListener('archo-references-ready',updateLinks);
 new MutationObserver(updateLinks).observe(q('element-select'),{attributeFilter:['disabled']});
-study.onclose=()=>{if(!study.open){remember();study.dataset.active='no';run(false)}};
+study.onclose=()=>{if(!study.open){remember();study.dataset.active='no';run(false);resumeDay()}};
 q('leave').onclick=()=>study.close();
 q('animate').onclick=()=>run(!playing);
 motion.onchange=e=>{if(e.matches)run(false)};
@@ -373,6 +388,7 @@ q('right').onclick=()=>engine.adjust(.28,0);
 q('closer').onclick=()=>engine.adjust(0,0,1.2);
 q('farther').onclick=()=>engine.adjust(0,0,1/1.2);
 q('map-link').onclick=()=>{
+  if(q('day-world').open)q('day-world').close();
   returnEarth();
   if(q('totals').getAttribute('aria-pressed')!=='true')q('totals').click();
 };

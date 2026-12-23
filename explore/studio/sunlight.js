@@ -14,5 +14,5 @@ export function light({latitude,declination,tilt,area},hour){
   return {sun:[east,up,south],altitude:Math.asin(Math.min(1,Math.max(-1,up)))/rad,kw,rate};
 }
 export function profile(settings){
-  return Array.from({length:24},(_,i)=>light(settings,9+(i+.5)/4).rate);
+  return Array.from({length:24},(_,i)=>light(settings,(settings.start??9)+(i+.5)/4).rate);
 }

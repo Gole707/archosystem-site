@@ -1,4 +1,5 @@
 """Browser qualification against a loopback-only server. No deployment."""
+from daylight import daylight_math, daylight
 from solar import solar_math, solar
 from bridge import equilibrium, crossing
 from works import equations, facilities
@@ -75,6 +76,13 @@ def screenshot(page, name, target):
         selected_element:document.querySelector('#element-select').value,
         country:document.getElementById('country-select').value,
         map_year:document.getElementById('country-year').value,
+        daylight:document.getElementById('day-world').open?{
+          site:document.getElementById('day-name').textContent,
+          local:document.getElementById('day-local').textContent,
+          greenwich:document.getElementById('day-time').value,
+          declination:document.getElementById('day-season').value,
+          reference:document.getElementById('day-saved').hidden?null:document.getElementById('day-saved').textContent
+        }:null,
         scenario:document.getElementById('study').dataset.view==='power' ? {
           backup:document.getElementById('backup').value, hour:document.getElementById('elapsed').value,
           outage:document.getElementById('duration').value
@@ -499,6 +507,8 @@ def main():
                         require(receipt["storm_cases"]==73593,"Incomplete storm coverage")
                         receipt["plant_cases"]=equations(page)
                         require(receipt["plant_cases"]==2132,"Incomplete plant calculations")
+                        receipt["daylight_cases"]=daylight_math(page)
+                        require(receipt["daylight_cases"]==18144,"Incomplete orbital coverage")
                         receipt["solar_cases"]=solar_math(page)
                         require(receipt["solar_cases"]==81900,"Incomplete solar coverage")
                         receipt["bridge_cases"]=equilibrium(page)
@@ -514,6 +524,8 @@ def main():
                       lambda: crossing(page,origin,label,screenshot))
                 check(label+" Sun / silicon / solar backup / storage",
                       lambda: solar(page,origin,label,screenshot))
+                check(label+" daylight / paired stations / local outage / district",
+                      lambda: daylight(page,origin,label,screenshot))
                 if w==390:
                     check("WebGL 2 unavailable / accessible lesson and balance",
                           lambda: fallback_model(page,origin))
