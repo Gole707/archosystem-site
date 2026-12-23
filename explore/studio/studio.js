@@ -1,23 +1,64 @@
 import './earth.js';
+import {navigation} from './journey.js';
+import {equipment,experiment} from './supply.js';
 import {lessons} from './lessons.js';
 const q = id => document.getElementById(id);
 const study=q('study'), canvas=q('model');
-let part=false;
+let part=false, gridModel, gridIndex=0, lastMatter='Cu', lastPart=false, originScene='water';
+let waterIndex=0, linked=false, timer=0, flowRate=1;
+const snapshots=new Map();
+const layer=()=>mode==='power'||mode==='water'?mode:'matter';
+const sceneKey=()=>mode+(part?'-part':'');
+function remember() {
+  if (!mode) return;
+  if(engine && !failed)snapshots.set(sceneKey(),{pose:engine.pose(),playing});
+  if(layer()==='matter') {lastMatter=mode;lastPart=part}
+  else originScene=mode;
+}
+function returnEarth() {
+  if(study.open)study.close();
+  if(!q('orbit').open)q('launch-earth').click();
+  q('orbit').scrollTop=0;
+}
+function switchScene(key) {
+  const next=key==='matter'?lastMatter:key;
+  show(next,waterIndex,key==='matter'&&lastPart,true,true);
+}
+const highlight=navigation((key,button)=>{
+  if (key==='earth') returnEarth();
+  else if (study.open) switchScene(key);
+  else launch(button,key);
+});
+highlight('water');
 let engine, models, mode, index, playing=false, frame=true, failed=false;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const entry={water:0,storage:2,use:3};
 const labels=lessons.map(([label])=>label);
 const all=s=>document.querySelectorAll(s);
 function run(value) {
+  clearInterval(timer);
   playing=value;
-  q('animate').textContent=value?'Pause flow':'Play flow';
-  engine?.play(value);
+  const replay=mode==='power';
+  q('animate').textContent=replay?(value?'Pause timeline':'Play timeline'):(value?'Pause flow':'Play flow');
+  if(replay && value){
+    const time=q('elapsed');
+    if(Number(time.value)===6)time.value=0;
+    calculate();
+    timer=setInterval(()=>{
+      if(document.hidden)return;
+      time.value=Number(time.value)+.25;
+      calculate();
+      if(Number(time.value)===6)run(false);
+    },500);
+  }
+  engine?.play(value&&(!replay||flowRate>0));
 }
 function unavailable() {
   failed=true;
   run(false);
   canvas.hidden=true;
   q('pins').hidden=true;
+  q('grid-pins').hidden=true;
   q('unavailable').hidden=false;
   document.querySelector('.model-tools').hidden=true;
   q('model-help').hidden=true;
@@ -32,7 +73,7 @@ function focusStage() {
 }
 function step(i,overview=false) {
   for(const pin of q('pins').children)pin.setAttribute('aria-pressed',pin.dataset.step==i);
-  index=i;
+  index=waterIndex=i;
   const [name,title,concept,prompt,realm,symbol]=lessons[i];
   for (const b of q('stages').children) b.setAttribute('aria-pressed',b.dataset.step==i);
   const cases=[
@@ -53,7 +94,16 @@ function step(i,overview=false) {
   }
   q('concept').textContent=concept;
   q('prompt').textContent=prompt;
-  q('balance').hidden=i!==2;
+  q('linked').hidden=i!==2||!linked;
+  q('balance').hidden=i!==2||linked;
+  if(linked) {
+    calculate();
+    if(i===2) {
+      q('study-title').textContent='How much water is left?';
+      q('concept').textContent='The district now uses the six-hour outage experiment. The gauge shows the usable water remaining at the selected time.';
+      q('prompt').textContent='Move the clock to see when storage runs out. Change the backup supply and compare the same hour.';
+    }
+  }
   q('study-geography').hidden=i!==3 || !q('country-select').value;
   q('study-geography').textContent=q('country-reading').textContent;
   q('forward').textContent=i===5?'Return to intake':labels[i+1]+' →';
@@ -94,16 +144,30 @@ function link(label,href) {
   a.textContent=label;a.href=href;
   return a;
 }
-function show(next,i=0,asPart=false,overview=false) {
+function show(next,i=0,asPart=false,overview=false,restore=false) {
+  if(study.dataset.active==='yes')remember();
+  study.dataset.active='yes';
   part=asPart;
   mode=next;
   run(false);
-  const water=mode==='water', h2o=mode==='H2O';
+  const water=mode==='water', h2o=mode==='H2O', power=mode==='power';
+  const previous=restore?snapshots.get(sceneKey()):null;
+  highlight(layer());
+  study.dataset.view=layer();
+  engine?.feed(1);
+  q('return-context').hidden=water;
+  q('return-context').textContent=power?'Return to water':originScene==='power'?'Back to power':'Back to water';
+  q('return-context').onclick=()=>switchScene(power?'water':originScene);
+  for (const id of ['equipment','grid-readout','outage'])q(id).hidden=!power;
+  q('grid-pins').hidden=!power||failed;
+  document.querySelector('.scene-tabs').hidden=power;
+  q('prompt').hidden=power;
   for(const button of all('[data-mode]')) button.setAttribute('aria-pressed',button.dataset.mode===mode);
   for(const id of ['stages','animate','realm-link','map-link','crystal-link','case'])q(id).hidden=!water;
-  q('balance').hidden=q('study-geography').hidden=true;
-  q('frame').hidden=water||h2o||part;
-  q('part').hidden=water||h2o;
+  q('linked').hidden=q('balance').hidden=q('study-geography').hidden=true;
+  if(power)for(const id of ['animate','realm-link','map-link','crystal-link','case'])q(id).hidden=false;
+  q('frame').hidden=water||power||h2o||part;
+  q('part').hidden=power||water||h2o;
   q('part').textContent=part?'Crystal':'Component';
   q('pins').hidden=!water||failed;
   engine?.markers([]);
@@ -111,7 +175,20 @@ function show(next,i=0,asPart=false,overview=false) {
   q('element-link').disabled=q('element-select').disabled;
   q('forward').disabled=h2o && q('element-select').disabled;
   q('realm-link').disabled=q('map-link').disabled=document.querySelector('[data-metric=ocean]').disabled;
-  if (water) {
+  if (power) {
+    if(!failed) {
+      engine.load(gridModel.grid(),[7.2,3.75,.32,.40]);
+      engine.markers(gridModel.nodes.map((point,j)=>({point,element:q('grid-pins').children[j]})));
+    }
+    q('model-limit').textContent='Illustrative six-hour balance. The timeline controls the tank gauge. Pulses indicate activity only. No utility records or site operating data enter the model.';
+    q('study-links').replaceChildren(link('Steady flow experiment','../publications/#flow'),link('From copper to the grid','../magazine/issue-01/from-copper-to-the-grid/'));
+    q('case').replaceChildren(link('Power has a place and a date','../magazine/issue-01/power-has-a-place-and-a-date/'));
+    q('realm-link').textContent='Energy realm';
+    q('realm-link').onclick=()=>exitTo(()=>document.querySelector('[data-deck-realm="15"]').click());
+    inspectEquipment(gridIndex,true);
+    calculate();
+    run(false);
+  } else if (water) {
     if(!failed)engine.load(models.district(),[7.45,4.45,.42,.57]);
     q('model-limit').textContent='Illustrative district, no scale. Blue marks supply and amber marks the return path. Moving highlights indicate direction only. Actual systems include additional branches and treatment steps.';
     q('study-links').replaceChildren(
@@ -125,7 +202,7 @@ function show(next,i=0,asPart=false,overview=false) {
       balance();
     }
     step(i,overview);
-    if(!motion.matches && !failed)run(true);
+    if(!motion.matches && !failed && !linked)run(true);
   } else {
     const [name,title,concept,prompt] = part ? models.applications[mode] : h2o ?
       ['Water molecule','Why is water bent?','Two hydrogen atoms (white) bond to one oxygen (red). Two lone pairs on oxygen help shape the molecule. The H–O–H angle is about 104.5°.','Oxygen attracts the shared electrons more strongly. The bent shape means the bond dipoles do not cancel. Water is polar.'] :
@@ -148,9 +225,16 @@ function show(next,i=0,asPart=false,overview=false) {
     if(!failed && part)engine.load(models.component(mode),[2.12,2.04,-.58,mode==='Ca'?.79:.34]);
     else if(!failed)engine.load(h2o?models.molecule():models.crystal(mode,frame),h2o?[1.99,1.42,.22,.15]:[2.13,2.04,.61,.36]);
   }
+  if(previous&&!failed) {
+    engine.resume(previous.pose);
+    if(water)run(previous.playing&&!motion.matches);
+  }
+  if (!motion.matches) {
+    document.querySelector('.viewport').animate([{opacity:.45,transform:'scale(.97)'},{opacity:1,transform:'scale(1)'}],{duration:300,easing:'ease-out'});
+  }
   study.scrollTop=0;
 }
-async function launch(button) {
+async function launch(button,scene) {
   const key=button.dataset.study;
   const realm=q('realm-selection').textContent;
   const i=key==='realm'?({'Wastewater':4,'Drinking Water':1,'Energy':3}[realm]??0):entry[key]??0;
@@ -165,14 +249,19 @@ async function launch(button) {
     },{once:true});
   }
   try {
-    const [library,graphics]=await Promise.all([import('./models.js'),import('./renderer.js').catch(()=>null)]);
+    const [library,graphics,grid]=await Promise.all([import('./models.js'),import('./renderer.js').catch(()=>null),import('./grid.js')]);
+    gridModel=grid;
     models=library;
     if (!study.open) return;
     if (!engine && !failed) {
       try {engine=graphics.renderer(canvas,unavailable)}
       catch {unavailable()}
     }
-    if(study.open)show(key==='current'?q('element-select').value:key==='H2O'?key:'water',i,false,key==='water');
+    if (!study.open)return;
+    if(scene)switchScene(scene);
+    else if(key==='matter')switchScene('matter');
+    else if(key==='power'||(key==='realm'&&realm==='Energy'))switchScene('power');
+    else show(key==='current'?q('element-select').value:key==='H2O'?key:'water',i,false,key==='water');
   } catch {
     unavailable();
     q('study-title').textContent='The model could not load. Close this view and reload to retry.';
@@ -195,7 +284,11 @@ lessons.forEach(([name],i)=>{
   q('pins').append(pin);
 });
 for(const b of all('[data-study]')) {b.hidden=false;b.onclick=()=>launch(b)}
-for(const b of all('[data-mode]')) b.onclick=()=>{if(models)show(b.dataset.mode,0,false,true)};
+for(const b of all('[data-mode]')) b.onclick=()=>{
+  if (!models)return;
+  if(b.dataset.mode==='water')switchScene('water');
+  else show(b.dataset.mode,0,false,false,true);
+};
 function updateLinks() {
   q('realm-link').disabled=q('map-link').disabled=document.querySelector('[data-metric=ocean]').disabled;
   q('element-link').disabled=q('element-select').disabled;
@@ -203,7 +296,7 @@ function updateLinks() {
 }
 document.addEventListener('archo-references-ready',updateLinks);
 new MutationObserver(updateLinks).observe(q('element-select'),{attributeFilter:['disabled']});
-study.onclose=()=>run(false);
+study.onclose=()=>{if(!study.open){remember();study.dataset.active='no';run(false)}};
 q('leave').onclick=()=>study.close();
 q('animate').onclick=()=>run(!playing);
 motion.onchange=e=>{if(e.matches)run(false)};
@@ -213,16 +306,14 @@ q('frame').onclick=()=>{
   q('frame').setAttribute('aria-pressed',frame);
   show(mode);
 };
-q('home-view').onclick=()=>{engine.reset();engine.focus(mode==='water'?index+1:0,[0,0,0,1])};
+q('home-view').onclick=()=>{engine.reset();engine.focus(mode==='power'?gridIndex+1:mode==='water'?index+1:0,[0,0,0,1])};
 q('left').onclick=()=>engine.adjust(-.28,0);
 q('right').onclick=()=>engine.adjust(.28,0);
 q('closer').onclick=()=>engine.adjust(0,0,1.2);
 q('farther').onclick=()=>engine.adjust(0,0,1/1.2);
 q('map-link').onclick=()=>{
-  study.close();
-  if(!q('orbit').open)q('launch-earth').click();
-  q('orbit').scrollTop=0;
-  q('totals').click();
+  returnEarth();
+  if(q('totals').getAttribute('aria-pressed')!=='true')q('totals').click();
 };
 function balance() {
   const a=Number(q('inlet').value),b=Number(q('outlet').value);
@@ -234,3 +325,66 @@ function balance() {
 }
 q('inlet').oninput=q('outlet').oninput=balance;
 balance();
+
+const calculate=experiment((reading,backup)=>{
+  q('linked-hour').value=q('elapsed').value;
+  q('linked-time').value=q('elapsed').value+' h';
+  q('linked-value').textContent=reading.stored+' m³ stored · '+reading.unmet+' m³ unmet · '+backup+' m³/h backup';
+  if(failed || (mode!=='power' && !(mode==='water'&&linked)))return;
+  engine.level(reading.stored/200);
+  if(mode==='power') {
+    flowRate=reading.online?1:backup/60;
+    engine.feed(flowRate);
+    engine.play(playing && flowRate>0);
+  }
+});
+function inspectEquipment(i,overview=false) {
+  gridIndex=i;
+  const [symbol,title,description]=equipment[i];
+  for(const container of [q('grid-pins'),q('equipment')]) {
+    for(const button of container.children)button.setAttribute('aria-pressed',button.dataset.unit==i);
+  }
+  q('study-type').textContent='Power to water · '+title;
+  q('study-title').textContent='How long can water keep flowing?';
+  q('concept').textContent=description;
+  canvas.setAttribute('aria-label','Power to water, selected component '+title);
+  elementLink(symbol);
+  q('crystal-link').textContent=symbol+' in 3D';
+  q('crystal-link').onclick=()=>show(symbol);
+  q('forward').textContent=equipment[(i+1)%4][1]+' →';
+  q('forward').onclick=()=>inspectEquipment((i+1)%4);
+  if (!failed) {
+    const [x,,z]=gridModel.nodes[i];
+    engine.reset();
+    engine.focus(i+1,overview?[0,.42,0,1]:[x*.76,.35,z,1.48]);
+  }
+  study.scrollTop=0;
+}
+equipment.forEach(([,title],i)=>{
+  for(const id of ['grid-pins','equipment']) {
+    const b=document.createElement('button');
+    b.dataset.unit=i;
+    b.textContent=id==='equipment'?title:i+1;
+    if(id==='grid-pins'){b.tabIndex=-1;b.setAttribute('aria-label',title)}
+    b.onclick=()=>inspectEquipment(i);
+    q(id).append(b);
+  }
+});
+
+q('to-tank').onclick=()=>{
+  linked=true;
+  show('water',2);
+  run(false);
+};
+q('edit-grid').onclick=q('link-grid').onclick=()=>switchScene('power');
+q('unlink').onclick=()=>{
+  linked=false;
+  balance();
+  step(2);
+  q('inlet').focus();
+};
+q('linked-hour').oninput=()=>{
+  q('elapsed').value=q('linked-hour').value;
+  calculate();
+};
+q('elapsed').addEventListener('input',()=>run(false));

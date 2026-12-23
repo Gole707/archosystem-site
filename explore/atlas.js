@@ -68,6 +68,7 @@ function destinations() {
   const items = [];
   const add = (group,label,go) => items.push({group,label,go});
   add('3D study','Water treatment and wastewater',() => find('.hero-actions [data-study=water]').click());
+  add('Experiment','Power outage and backup pumping',() => find('[data-study=power]').click());
   add('3D study','Water molecule H₂O',() => find('[data-study=H2O]').click());
   add('Experiment','Tank storage and flow',() => find('[data-study=storage]').click());
   add('Earth','Historical globe',() => find('#launch-earth').click());

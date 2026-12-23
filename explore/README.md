@@ -113,3 +113,35 @@ draw calls over a 2.5-second interval, not display refreshes. Opening time inclu
 automation polling and two animation frames. Use repeated runs on target hardware
 for performance decisions. Browser checks do not verify outbound destinations
 or substitute for technical review of the educational material.
+
+## BUILD 03 · Travel between scales
+
+The observatory and studies share Earth, Water, Power and Matter navigation.
+Changing scales keeps the current model camera, water stage, power component
+and selected material in memory. Country and map year are geographic context.
+The district and grid remain illustrative for every country. No country
+population is converted to service area, flow, power or equipment demand.
+
+With Population enabled, tap a location, or rotate the globe and press Enter
+to inspect its center. The orthographic ray is matched to the existing
+generalized polygon source, including holes and multipart boundaries.
+The raster and the boundaries can disagree near coasts and borders.
+Three year bars share a zero baseline and use the largest available total
+for the selected country as their upper limit. Missing values use a dash.
+
+In Power, choose an outage duration and backup flow. The six-hour experiment
+starts at 100 m³ with 200 m³ usable capacity, constant 40 m³/h demand and
+60 m³/h normal pumping. During the initial outage only the chosen backup
+operates. Incoming flow is curtailed at full capacity. Once empty, a tank
+can deliver only the incoming flow. Shortfalls accumulate and do not carry
+forward as new demand. Each interval ends at a supply change or the selected
+hour. Within it the volume change is the net flow times duration, bounded by
+zero and capacity. The trace plots 5-minute samples. The numerical balance
+uses exact interval durations. The animation runs at one simulated hour per
+two seconds and the gauge assumes a constant cross section.
+
+“View this tank in the district” links the district gauge and time slider to
+that experiment. “Separate one-hour test” restores the independent steady-flow
+exercise. Neither model computes pressure, electrical loading or water quality.
+The browser suite checks all 975 slider combinations, country picking and
+camera continuity through the six projected water markers at three widths.

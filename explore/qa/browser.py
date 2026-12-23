@@ -1,5 +1,6 @@
 """Browser qualification against a loopback-only server. No deployment."""
 from atlas import exercise_atlas
+from journey import journey, math_checks
 from studies import studies, fallback_model, motion_and_keyboard
 import functools
 import hashlib
@@ -68,6 +69,12 @@ def screenshot(page, name, target):
         ocean_layer:document.querySelector('canvas[data-earth-globe]')?.dataset.oceanLayer||'off',
         population_layer:document.querySelector('canvas[data-earth-globe]')?.dataset.populationLayer||'off',
         selected_element:document.querySelector('#element-select').value,
+        country:document.getElementById('country-select').value,
+        map_year:document.getElementById('country-year').value,
+        scenario:document.getElementById('study').dataset.view==='power' ? {
+          backup:document.getElementById('backup').value, hour:document.getElementById('elapsed').value,
+          outage:document.getElementById('duration').value
+        }:null,
         study:document.getElementById('study').open ? document.getElementById('study-title').textContent : null,
         focus:document.activeElement.id||document.activeElement.tagName
     })""")
@@ -479,6 +486,14 @@ def main():
                 page.on("response",lambda response: failed.append(response.url) if response.status>=400 else None)
                 check(label+" district / molecular and material models / globe handoff",
                       lambda: studies(page,origin,label,screenshot,receipt["performance"]))
+                if w==1440:
+                    def check_math():
+                        count=math_checks(page,origin)
+                        require(count==975,"Incomplete scenario coverage")
+                        receipt["water_balance_cases"]=count
+                    check("Geographic picking and all pump outage balances",check_math)
+                check(label+" globe / district / power / matter continuity",
+                      lambda: journey(page,origin,label,screenshot))
                 if w==390:
                     check("WebGL 2 unavailable / accessible lesson and balance",
                           lambda: fallback_model(page,origin))

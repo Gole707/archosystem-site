@@ -1,8 +1,9 @@
 // Public-only, bounded administrative totals. No density or projection layer.
+export let population;
 export async function loadPopulation(){
  const r=await fetch('./data/population-country.json');if(!r.ok)throw Error('Population geography unavailable');
  const d=await r.json();if(d.schema_version!==1||d.features.length!==177)throw Error('Unexpected population package');
- return d;
+ population=d;return d;
 }
 export function populationMask(data,year,classes){
  if(!data.years.includes(year))throw Error('Year not admitted');

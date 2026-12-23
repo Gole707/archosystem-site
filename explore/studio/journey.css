@@ -1,0 +1,99 @@
+#study-nav,#earth-nav {display:flex;align-items:center;gap:clamp(.7rem,3vw,3rem);min-width:0}
+#study-nav>strong,#earth-nav>strong {letter-spacing:.25em;color:#f3dec1;font-size:.88rem}
+#study-nav>span,#earth-nav>span {color:#b9d6db;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:.85rem}
+#earth-nav {margin:0;padding:.75rem 3vw;padding-right:8rem;position:sticky;top:0;z-index:4;background:#08131df5;border-bottom:1px solid var(--rule)}
+#study-nav nav,#earth-nav nav {display:flex;gap:.45rem}
+#study-nav nav button,#earth-nav nav button {background:none;color:#cadde6;border:none;border-bottom:2px solid transparent;min-height:44px;font-size:1rem;padding:.45rem .85rem}
+#study-nav nav button[aria-current],#earth-nav nav button[aria-current] {border-color:#ebc68b;color:#ffdfad}
+#study-nav nav button:hover,#earth-nav nav button:hover {background:#163343}
+#orbit #collapse {position:fixed;z-index:6;top:.75rem;right:3vw}
+#orbit .view-tools:first-of-type {margin:0 auto .4rem}
+#orbit #globe-frame {height:min(62dvh,62vw)}
+#orbit #aim {position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);pointer-events:none;width:16px;height:16px;border:2px solid white;box-shadow:0 0 0 1px #101b24,0 0 6px black,inset 0 0 3px black;border-radius:50%}
+#aim:before {content:'';position:absolute;width:4px;height:4px;top:4px;left:4px;background:white;border-radius:50%;box-shadow:0 0 3px black}
+#orbit #location-result {font-size:.82rem;color:#f4d49c;margin:.3rem 0}
+#orbit #series {display:flex;align-items:end;gap:.4rem;margin-top:.65rem}
+#orbit #series button {padding:.25rem;flex:1;background:#112131;border:1px solid #355369;font-size:.8rem}
+#orbit #series button[aria-pressed=true] {border-color:#d9ba7d}
+#series .bar {display:block;height:28px;margin:.2rem .25rem;background:#21394b;position:relative}
+#series .bar i {position:absolute;inset:auto 0 0;background:#6fc2bc}
+#orbit #place-tools select {min-height:42px}
+#orbit #instrument:has(#place-tools:not([hidden])) #layer-title {font-size:1.38rem}
+#orbit #instrument:has(#place-tools:not([hidden])) #layer-summary {margin:.36rem auto}
+#orbit #instrument:has(#place-tools:not([hidden])) .eyebrow {display:none}
+#study #equipment {display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center}
+#study #grid-pins button {position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;min-width:32px;min-height:32px;padding:0;border-radius:100%;border-color:#f4c891}
+#study #grid-readout {display:flex;align-items:center;gap:.9rem;margin:.6rem 0;color:#a5bcc9;font-size:.82rem}
+#power-state {color:#ffd49b}
+#outage {margin:1rem 0}
+.values,.plot>div {display:flex;justify-content:space-between;gap:.8rem;font-size:.85rem;color:var(--muted)}
+.values b {display:block;font-size:1.45rem;font-weight:500;color:#88e7df}
+.values div+div b {color:#ffc68a}
+.plot {margin:.5rem 0 1rem;background:#0e2131;padding:.45rem}
+.plot svg {display:block;width:100%;max-height:140px}
+#outage label {display:block;margin:.5rem 0;font-size:.95rem}
+#outage input {display:block;width:100%;height:26px;accent-color:#91e7de}
+#outage select {background:#163347;padding:.5rem;font:inherit;color:white;border:1px solid #48667a;margin-left:.6rem}
+#outage output {float:right;color:#ffe1aa}
+#study[data-view=power] #concept {font-size:.98rem}
+#study[data-view=power] .notes {padding-top:1.25rem}
+#study[data-view=power] h2 {font-size:clamp(1.65rem,2.5vw,2.5rem)}
+#study[data-view=power] #model {height:clamp(260px,56dvh,760px)}
+#study #return-context {color:#97ede1}
+@media(max-width:959px){
+  #orbit #globe-frame {height:min(53dvh,93vw)}
+  #orbit .view-tools:first-of-type {margin:.4rem auto}
+  #study[data-view=power] #model {height:clamp(185px,60vw,44dvh)}
+  #earth-nav,#study-nav {gap:.7rem}
+  #study-nav>strong,#earth-nav>strong {display:none}
+}
+@media(max-width:680px) {
+  #study-nav,#earth-nav {align-items:start;flex-direction:column;gap:0}
+  #earth-nav {padding:.35rem 3vw .5rem}
+  #study-nav nav,#earth-nav nav {gap:.12rem}
+  #study-nav nav button,#earth-nav nav button {font-size:.84rem;padding:.25rem .5rem}
+  #study-nav>span,#earth-nav>span {font-size:.73rem;max-width:66vw}
+  #orbit #collapse,#study #leave {font-size:.8rem;padding:.42rem}
+  #study #equipment button {padding:.3rem .4rem;font-size:.74rem}
+}
+@media(max-width:365px) {
+  #study-nav nav button,#earth-nav nav button {font-size:.77rem;padding:.25rem .32rem}
+}
+@media(min-width:960px){
+ #orbit #globe-frame {align-self:start;position:sticky;top:5.5rem;height:min(68dvh,61vw)}
+ #orbit #globe-tools {align-self:start}
+ #orbit #place-tools {display:grid;grid-template-columns:minmax(0,1fr) 6rem;gap:.4rem}
+ #place-tools :is(#locate,#location-result,#place-value,#series) {grid-column:1/-1}
+ #place-tools label[for=place] {grid-column:1;grid-row:3}
+ #place-tools label[for=epoch] {grid-column:2;grid-row:3}
+ #place-tools #place {grid-column:1;grid-row:4}
+ #place-tools #epoch {grid-column:2;grid-row:4}
+ #orbit #place-value {margin:.25rem 0}
+ #orbit #series {margin:0}
+ #orbit #place-tools select {margin:0}
+ #orbit #globe-frame:not([hidden]) ~ #globe-tools {grid-row:8}
+}
+#series:empty {display:none!important}
+#series button {min-width:0}
+#orbit #location-result:empty {margin:0}
+#linked {padding:1rem;background:#102534}
+#linked h3 {margin:0}
+#linked input {display:block;accent-color:#81d4cc;width:100%;height:36px}
+#linked-time {float:right}
+#linked-value {color:#9ededa}
+#to-tank,#link-grid,#edit-grid,#unlink {margin-top:.7rem}
+#study #to-tank,#study #link-grid {color:#f5d39b}
+#study .scene {overflow:hidden}
+.hero-actions {gap:.5rem}
+.hero-actions .quiet-action {flex-basis:100%;width:fit-content;margin-top:.5rem}
+.hero-actions .open-study {background:#0c1e2ccf;border-color:#607888}
+.hero-actions .open-study:hover {background:#e6d6b6;color:#091620}
+#orbit #place-tools .bar {overflow:hidden}
+#orbit #place-tools .bar i {max-height:100%}
+#study-nav button,#earth-nav button {touch-action:manipulation}
+#study #grid-pins button:focus-visible {outline-offset:-4px}
+@media(max-width:500px) {
+ .hero-actions {display:grid;grid-template-columns:repeat(3,1fr)}
+ .hero-actions #launch-earth,.hero-actions .quiet-action {grid-column:1/-1}
+ .hero-actions .open-study {padding-inline:.4rem}
+}
