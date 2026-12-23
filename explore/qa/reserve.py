@@ -126,6 +126,7 @@ def reserve(page,origin,label,screenshot):
     expect(page.locator('#day-pack')).to_have_value('10')
     page.click('#day-sites button:nth-child(1)')
     page.click('#day-storage')
+    expect(page.locator('#pack-size')).to_be_visible()
     page.locator('#pack-size').press('Home')
     expect(page.locator('#drawer-view')).to_be_disabled()
     page.click('#day-back')
