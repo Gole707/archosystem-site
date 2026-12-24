@@ -16,7 +16,6 @@ test('Publications and Continuity have working local targets, canonical URLs and
     assert.ok(page.includes('rel="canonical" href="' + url + '"'));
     assert.equal((page.match(/<h1>/g) || []).length, 1);
     assert.doesNotMatch(page, /example\.com|Private design preview|noindex|data:image\//);
-    assert.match(page, /https:\/\/www\.amazon\.com\.br\/[^"]+\/dp\/B0GTNCZMXF"/);
     for (const [, local] of page.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
       const url = new URL(local, 'https://archosystem.com/');
       const file = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname;
@@ -28,6 +27,28 @@ test('Publications and Continuity have working local targets, canonical URLs and
   assert.match(hub, /href="\/magazine\/issue-01\/quincy-a-utility-behind-the-cloud\/"/);
   assert.equal(hub.split('<ul class="books">')[1].split('</ul>')[0].match(/<li>/g).length, 8);
   assert.equal(book.split('<ol>')[1].split('</ol>')[0].match(/<li>/g).length, 14);
+});
+
+test('The homepage, catalog and book page share the second edition cover and Amazon target', () => {
+  const home = read('index.html');
+  const cover = '/publications/continuity-edition-2.jpg';
+  const listing = 'https://www.amazon.com/dp/B0HXD87612';
+  for (const page of [home, hub, book]) {
+    assert.ok(page.includes('src="' + cover + '"'));
+    assert.ok(page.includes('Second edition'));
+    const links = [...page.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>[\s\S]*?<\/a>/g)]
+      .filter(link => link[0].includes(cover) || link[0].includes('View on Amazon'));
+    assert.equal(links.length, 2);
+    for (const [anchor, href] of links) {
+      assert.equal(href, listing);
+      assert.match(anchor, /rel="noopener noreferrer"/);
+    }
+    assert.doesNotMatch(page, /B0GTNCZMXF|0bWAO8w9|continuity-cover\.png/);
+  }
+  assert.ok(book.includes('property="og:image" content="https://archosystem.com' + cover + '"'));
+  assert.ok(home.includes('href="#continuity"'));
+  assert.ok(home.includes('id="continuity"'));
+  for (const page of [home, hub]) assert.ok(page.includes('href="/publications/continuity/"'));
 });
 
 test('The main site and Issue 01 provide a way back to Publications', () => {
