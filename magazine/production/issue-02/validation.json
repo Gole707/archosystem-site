@@ -1,0 +1,44 @@
+{
+  "status": "pass",
+  "web_pages": 10,
+  "local_links_checked": 204,
+  "pdfs": [
+    {
+      "file": "ARCHO_Issue_02_The_Hidden_Resource.pdf",
+      "pages": 17,
+      "bytes": 4623356,
+      "tagged": true,
+      "language": "en",
+      "bookmarks": 17,
+      "links": 58,
+      "sha256": "46055d991d748a8a8bb7b0d9f95f2577c542a8898d41d81a4d04fbe5bbc3472f"
+    },
+    {
+      "file": "ARCHO_Issue_02_LinkedIn_Carousel.pdf",
+      "pages": 6,
+      "bytes": 2004618,
+      "tagged": true,
+      "language": "en",
+      "bookmarks": 11,
+      "links": 5,
+      "sha256": "f76a847f9ccac9c56812fa5f74f39f8a305ad5623b1b5d6bec08428775a67c2c"
+    },
+    {
+      "file": "ARCHO_Issue_02_Decision_Desk_Worksheet.pdf",
+      "pages": 1,
+      "bytes": 38928,
+      "tagged": true,
+      "language": "en",
+      "bookmarks": 1,
+      "links": 0,
+      "sha256": "1b2ac9f47e146f781b4cf2c791a961f203a7420d998bd5f136734ee6da5649c0"
+    }
+  ],
+  "issue_01_pdf_unchanged": true,
+  "errors": [],
+  "limits": [
+    "Independent PDF/UA certification not performed.",
+    "Public Issue 02 URLs are pending deployment.",
+    "Vancouver December 15 Council outcome needs a pre-release check."
+  ]
+}

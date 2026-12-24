@@ -110,3 +110,8 @@ privacy page and remove the endpoint from CSP.
 The scheduled company-page batch uses the existing `linkedin` / `organic_social` / `archo_issue_01` campaign and five additional allowlisted content values: `quincy_diagram`, `decision_desk_guide`, `power_article`, `water_explainer`, and `pearl_street_connection`. Unknown query values continue to be discarded. These labels identify arrivals from individual post links; they do not establish that a reader completed an article or download.
 
 GoatCounter's Campaigns widget groups by `utm_campaign`, not `utm_content` (https://www.goatcounter.com/help/campaigns). For these five allowlisted follow-up links, the adapter therefore reports campaign names `archo_issue_01__quincy_diagram`, `archo_issue_01__decision_desk_guide`, `archo_issue_01__power_article`, `archo_issue_01__water_explainer`, and `archo_issue_01__pearl_street_connection`. The launch remains `archo_issue_01`. This changes only the sanitized analytics payload, not the visitor's URL or the page path. No arbitrary content value can create a campaign.
+
+
+## Issue 02 release preparation
+
+The Issue 02 branch adds the `archo_issue_02` campaign and three distinct PDF-click events: `pdf-download:issue-02`, `pdf-download:issue-02-decision-desk`, and `pdf-download:issue-02-linkedin-carousel`. Follow-up content labels are translated into `archo_issue_02__<content>` campaigns, using the same limited allowlist as Issue 01. Private review URLs do not send analytics. These changes become live only after release approval and deployment.

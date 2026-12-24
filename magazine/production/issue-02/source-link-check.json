@@ -1,0 +1,93 @@
+[
+  {
+    "id": 1,
+    "url": "https://vancouver.ca/home-property-development/sewage-heat-recovery-expansion-project.aspx",
+    "error": "HTTP Error 403: Forbidden",
+    "web_retrieval": "Retrieved 12 December 2026 via web research; valid municipal page or PDF",
+    "web_reference": "turn861055107view0"
+  },
+  {
+    "id": 2,
+    "url": "https://vancouver.ca/news-calendar/energy-centre-expansion-complete-oct-2025.aspx",
+    "error": "HTTP Error 403: Forbidden",
+    "web_retrieval": "Retrieved 12 December 2026 via web research; valid municipal page or PDF",
+    "web_reference": "turn861055107view1"
+  },
+  {
+    "id": 3,
+    "url": "https://vancouver.ca/files/cov/neighbourhood-energy-utility-heat-pump.pdf",
+    "error": "HTTP Error 403: Forbidden",
+    "web_retrieval": "Retrieved 12 December 2026 via web research; valid municipal page or PDF",
+    "web_reference": "turn861055107view2"
+  },
+  {
+    "id": 4,
+    "url": "https://council.vancouver.ca/20261215/documents/r1e.pdf",
+    "error": "HTTP Error 403: Forbidden",
+    "web_retrieval": "Retrieved 12 December 2026 via web research; valid municipal page or PDF",
+    "web_reference": "turn861055107view3"
+  },
+  {
+    "id": 5,
+    "url": "https://council.vancouver.ca/20241203/documents/spec1e.pdf",
+    "error": "HTTP Error 403: Forbidden",
+    "web_retrieval": "Retrieved 12 December 2026 via web research; valid municipal page or PDF",
+    "web_reference": "turn861055107view4"
+  },
+  {
+    "id": 6,
+    "url": "https://www.symbiosis.dk/en/okosystem-bag-kalundborg-symbiose/",
+    "status": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "final_url": "https://www.symbiosis.dk/en/okosystem-bag-kalundborg-symbiose/"
+  },
+  {
+    "id": 7,
+    "url": "https://bigadan.com/cases/kalundborg-bioenergy",
+    "status": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "final_url": "https://bigadan.com/cases/kalundborg-bioenergy"
+  },
+  {
+    "id": 8,
+    "url": "https://www.symbiosis.dk/en/saint-gobain-gyproc/",
+    "status": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "final_url": "https://www.symbiosis.dk/en/saint-gobain-gyproc/"
+  },
+  {
+    "id": 9,
+    "url": "https://www.symbiosis.dk/en/kalundborg-forsyning/",
+    "status": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "final_url": "https://www.symbiosis.dk/en/kalundborg-forsyning/"
+  },
+  {
+    "id": 10,
+    "url": "https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/heat-pumps/heat-pump-basics.html",
+    "status": 200,
+    "content_type": "text/html;charset=utf-8",
+    "final_url": "https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/heat-pumps/heat-pump-basics.html"
+  },
+  {
+    "id": 11,
+    "url": "https://www.symbiosis.dk/en/kalundborg-symbiose/",
+    "status": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "final_url": "https://www.symbiosis.dk/en/kalundborg-symbiose/"
+  },
+  {
+    "id": 12,
+    "url": "https://regnskaber.cvrapi.dk/61038995/amNsb3VkczovLzAzL2IzLzIyL2IzLzJhLzc4MjQtNDcwMS1hNmZhLWNmNzliOTdjOWI4YQ.pdf",
+    "status": 200,
+    "content_type": "application/pdf",
+    "final_url": "https://regnskaber.cvrapi.dk/61038995/amNsb3VkczovLzAzL2IzLzIyL2IzLzJhLzc4MjQtNDcwMS1hNmZhLWNmNzliOTdjOWI4YQ.pdf"
+  },
+  {
+    "id": 13,
+    "url": "https://zogg-engineering.ch/publi/HistoryHP.pdf",
+    "status": 200,
+    "content_type": "application/pdf",
+    "final_url": "https://zogg-engineering.ch/publi/HistoryHP.pdf"
+  }
+]
