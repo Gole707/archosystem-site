@@ -8,9 +8,11 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const hub = read('publications/index.html');
 const book = read('publications/continuity/index.html');
 
-test('Publications and Continuity have working local targets, canonical URLs and sitemap entries', () => {
+const matter = read('publications/matter/index.html');
+
+test('Publications and both books have working local targets, canonical URLs and sitemap entries', () => {
   const sitemap = read('sitemap.xml');
-  for (const [page, route] of [[hub, '/publications/'], [book, '/publications/continuity/']]) {
+  for (const [page, route] of [[hub, '/publications/'], [book, '/publications/continuity/'], [matter, '/publications/matter/']]) {
     const url = 'https://archosystem.com' + route;
     assert.equal(sitemap.split('<loc>' + url + '</loc>').length, 2);
     assert.ok(page.includes('rel="canonical" href="' + url + '"'));
@@ -29,26 +31,49 @@ test('Publications and Continuity have working local targets, canonical URLs and
   assert.equal(book.split('<ol>')[1].split('</ol>')[0].match(/<li>/g).length, 14);
 });
 
-test('The homepage, catalog and book page share the second edition cover and Amazon target', () => {
+test('Both Kindle listings keep their own cover, excerpt, section and Amazon destination', () => {
   const home = read('index.html');
-  const cover = '/publications/continuity-edition-2.jpg';
-  const listing = 'https://www.amazon.com/dp/B0HXD87612';
-  for (const page of [home, hub, book]) {
-    assert.ok(page.includes('src="' + cover + '"'));
-    assert.ok(page.includes('Second edition'));
-    const links = [...page.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>[\s\S]*?<\/a>/g)]
-      .filter(link => link[0].includes(cover) || link[0].includes('View on Amazon'));
-    assert.equal(links.length, 2);
-    for (const [anchor, href] of links) {
-      assert.equal(href, listing);
-      assert.match(anchor, /rel="noopener noreferrer"/);
+  const editions = [
+    ['continuity', 'Continuity', book, 'continuity-edition-2.jpg', 'B0HXD87612'],
+    ['matter', 'Matter', matter, 'matter.jpg', 'B0HXZ3WRRS'],
+  ];
+  for (const [id, title, detail, asset, asin] of editions) {
+    const cover = '/publications/' + asset;
+    const listing = 'https://www.amazon.com/dp/' + asin;
+    assert.ok(detail.includes('property="og:image" content="https://archosystem.com' + cover + '"'));
+    assert.ok(home.includes('href="#' + id + '"'));
+    assert.ok(home.includes('id="' + id + '"'));
+    for (const page of [home, hub]) assert.ok(page.includes('href="/publications/' + id + '/"'));
+    for (const page of [home, hub, detail]) {
+      const sections = page === detail ? [page] : [...page.matchAll(
+        page === home ? /<section\b[\s\S]*?<\/section>/g : /<article\b[\s\S]*?<\/article>/g
+      )].map(match => match[0]).filter(s => s.includes('src="' + cover + '"'));
+      assert.equal(sections.length, 1, 'Section for ' + title);
+      const section = sections[0];
+      assert.ok(section.includes('src="' + cover + '"'));
+      assert.ok(section.includes('Goran Kovačević'));
+      assert.ok(section.includes('Kindle'));
+      assert.ok(section.toLowerCase().includes(title.toLowerCase()));
+      if (id === 'continuity') assert.ok(section.includes('Second edition'));
+      const links = [...section.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>[\s\S]*?<\/a>/g)]
+        .filter(link => link[0].includes(cover) || link[0].includes('View on Amazon'));
+      assert.equal(links.length, 2);
+      assert.ok(links.some(([a]) => a.includes(cover)));
+      assert.ok(links.some(([a]) => a.includes('View on Amazon')));
+      for (const [anchor, href] of links) {
+        assert.equal(href, listing);
+        assert.match(anchor, /target="_blank"/);
+        assert.match(anchor, /rel="noopener noreferrer"/);
+      }
+      assert.doesNotMatch(page, /B0GTNCZMXF|0bWAO8w9|continuity-cover\.png|\bA[0-9][A-Z0-9]{12}\b|in review/i);
+      assert.equal((page.match(/href="https:\/\/www\.amazon\.com\/dp\//g) || []).length, page === detail ? 2 : 4);
     }
-    assert.doesNotMatch(page, /B0GTNCZMXF|0bWAO8w9|continuity-cover\.png/);
   }
-  assert.ok(book.includes('property="og:image" content="https://archosystem.com' + cover + '"'));
-  assert.ok(home.includes('href="#continuity"'));
-  assert.ok(home.includes('id="continuity"'));
-  for (const page of [home, hub]) assert.ok(page.includes('href="/publications/continuity/"'));
+  assert.doesNotMatch(hub, /other seven books/i);
+  assert.match(hub, /six books are in development/);
+  assert.equal(matter.split('<ol>')[1].split('</ol>')[0].match(/<li>/g).length, 14);
+  assert.match(matter, /If everything moves, something is moving\./);
+  assert.match(hub, /href="\/publications\/matter\/">Read the opening/);
 });
 
 test('The main site and Issue 01 provide a way back to Publications', () => {
