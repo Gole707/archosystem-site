@@ -27,6 +27,7 @@
     <meta property="og:url" content="https://archosystem.com/publications/" />
     <meta property="og:image" content="https://archosystem.com/assets/earth-cinematic.webp" />
     <link rel="stylesheet" href="/publications/publications.css?v=2" />
+    <link rel="stylesheet" href="/publications/series/shelf.css?v=1" />
   </head>
   <body data-route="/publications/">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -243,12 +244,59 @@
           </div>
         </div>
       </section>
-      <section class="bottom wrap" id="series">
-        <p class="eyebrow">Archo Series &nbsp; / &nbsp; The collection</p>
-        <h2>Eight ways to look at one system</h2>
-        <p class="intro">
-          <em>Continuity</em> and <em>Matter</em> are available on Kindle. The other six books are in development.
+      <section class="bottom wrap" id="series" aria-labelledby="series-title">
+        <p class="eyebrow">Archo Series</p>
+        <div class="series-heading">
+          <h2 id="series-title">Eight ways to look at one system</h2>
+          <button class="browse" type="button" id="browse" hidden aria-expanded="false" aria-controls="book-questions">Browse books</button>
+        </div>
+        <ul class="jackets" aria-label="Books in order" hidden>
+          <li>
+            <button type="button" aria-haspopup="dialog" class="jacket" data-volume="01" aria-label="View Book 01, Continuity, Kindle">
+              <img width="320" height="480" loading="lazy" decoding="async" src="/publications/series/continuity.webp" alt="Continuity by Goran Kovačević">
+            </button>
+          </li>
+          <li>
+            <button type="button" aria-haspopup="dialog" class="jacket" data-volume="02" aria-label="View Book 02, Matter, Kindle">
+              <img width="320" height="480" loading="lazy" decoding="async" src="/publications/series/matter.webp" alt="Matter by Goran Kovačević">
+            </button>
+          </li>
+          <li>
+            <button type="button" aria-haspopup="dialog" class="jacket" data-volume="03" aria-label="View Book 03, Time, in development, cover preview">
+              <img width="320" height="480" loading="lazy" decoding="async" src="/publications/series/time.svg" alt="Time by Goran Kovačević">
+            </button>
+          </li>
+          <li>
+            <button type="button" aria-haspopup="dialog" class="jacket" data-volume="04" aria-label="View Book 04, Energy, in development, cover preview">
+              <img width="320" height="480" loading="lazy" decoding="async" src="/publications/series/energy.svg" alt="Energy by Goran Kovačević">
+            </button>
+          </li>
+          <li>
+            <button type="button" aria-haspopup="dialog" class="jacket" data-volume="05" aria-label="View Book 05, Life, in development, cover preview">
+              <img width="320" height="480" loading="lazy" decoding="async" src="/publications/series/life.svg" alt="Life by Goran Kovačević">
+            </button>
+          </li>
+          <li>
+            <button type="button" aria-haspopup="dialog" class="jacket" data-volume="06" aria-label="View Book 06, Civilization, in development, cover preview">
+              <img width="320" height="480" loading="lazy" decoding="async" src="/publications/series/civilization.svg" alt="Civilization by Goran Kovačević">
+            </button>
+          </li>
+          <li>
+            <button type="button" aria-haspopup="dialog" class="jacket" data-volume="07" aria-label="View Book 07, Mind, in development, cover preview">
+              <img width="320" height="480" loading="lazy" decoding="async" src="/publications/series/mind.svg" alt="Mind by Goran Kovačević">
+            </button>
+          </li>
+          <li>
+            <button type="button" aria-haspopup="dialog" class="jacket" data-volume="08" aria-label="View Book 08, Meaning, in development, cover preview">
+              <img width="320" height="480" loading="lazy" decoding="async" src="/publications/series/meaning.svg" alt="Meaning by Goran Kovačević">
+            </button>
+          </li>
+        </ul>
+        <p class="editions">
+          <span><a href="#book-01">Continuity</a> and <a href="#book-02">Matter</a> are available on Kindle.</span>
+          The other six books are in development. Covers 03–08 are previews.
         </p>
+        <div id="book-questions">
         <ul class="books">
           <li>
             <h3>
@@ -309,6 +357,21 @@
             <p>How does knowing our place in a system change what we choose to do?</p>
           </li>
         </ul>
+        </div>
+
+        <dialog class="series-dialog" aria-labelledby="volume-title" aria-describedby="volume-question">
+          <header class="s-header"><p class="eyebrow" id="volume-identifier"></p><button type="button" aria-label="Close book" id="close-book" autofocus>×</button></header>
+          <div class="s-body" aria-live="polite" aria-atomic="true">
+            <img id="volume-cover" width="320" height="480" alt="">
+            <div>
+              <h3 id="volume-title"></h3>
+              <p class="question" id="volume-question"></p>
+              <p class="edition" id="volume-edition"></p>
+              <div id="book-links"><a class="line" id="open-excerpt">Read the opening →</a><a class="btn" id="open-amazon" target="_blank" rel="noopener noreferrer">View on Amazon ↗</a></div>
+            </div>
+          </div>
+          <div class="s-nav"><button type="button" id="previous-book">← Previous</button><span class="s-position" id="volume-position"></span><button type="button" id="next-book">Next →</button></div>
+        </dialog>
       </section>
     </main>
     <footer class="site-footer">
@@ -401,5 +464,6 @@
     <script src="/site.js?v=20261211-magazine-01" defer></script>
     <script src="/analytics.js?v=20261211-01" defer></script>
     <script src="/publications/flow.js?v=1" defer></script>
+    <script src="/publications/series/shelf.js?v=1" defer></script>
   </body>
 </html>
